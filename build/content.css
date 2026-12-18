@@ -126,3 +126,50 @@
 
 /* "Fastest TTM" pillar badge shares its class with the time-to-market chart (.ttm{margin-top:22px}); keep it centred in its row */
 .pillar-badge.ttm{margin-top:0}
+/* r8 alignment: content inside stretched columns sits on the shared vertical centre */
+#problem.fp .paths>div:first-child{display:flex;flex-direction:column;justify-content:center}
+#problem.fp .paths>div:first-child>*{align-self:stretch}
+.feature-news>.pad{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+/* r8: abstract "what one fabric changes" matrix (replaces the 7-row comparison table) */
+.shift{display:grid;grid-template-columns:1.15fr repeat(3,1fr);grid-template-rows:auto auto auto;padding:0;overflow:hidden}
+.shift-col{display:grid;grid-row:span 3;grid-template-rows:subgrid;border-left:1px solid var(--line)}
+.shift-col:first-child{border-left:0}
+.shift-col>*{padding:24px 28px;margin:0}
+.shift-col>.tag{padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--teal);display:flex;align-items:center}
+.shift-key>.tag{color:var(--muted)}
+.shift .sc{color:var(--muted);font-size:15px;line-height:1.5;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.shift .su{background:rgba(9,222,171,.06);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.shift .su b{font-family:var(--h);font-weight:600;font-size:var(--fs-h4,20px);line-height:1.2;color:#fff}
+.shift .su small{font-size:13px;color:var(--muted);line-height:1.45}
+.shift .sk{display:grid;grid-template-columns:60px 1fr;column-gap:16px;align-items:center;align-content:center}
+.shift .sk .sg{grid-row:span 2;width:60px;height:36px}
+.shift .sk b{font-family:var(--h);font-weight:500;font-size:16px;color:var(--text);align-self:end}
+.shift .sk small{font-size:13px;color:var(--dim);align-self:start}
+.shift .sk.conv{color:var(--dim);border-bottom:1px solid var(--line)}
+.shift .sk.uni{color:var(--teal);background:rgba(9,222,171,.06)}
+@media (max-width:900px){
+  .shift{grid-template-columns:1fr;grid-template-rows:none}
+  .shift-col{grid-row:auto;grid-template-rows:none;display:block;border-left:0;border-top:1px solid var(--line)}
+  .shift-key{display:none}
+  .shift-col:nth-child(2){border-top:0}
+  .shift-col>*{padding:18px 22px}
+  .shift-col>.tag{border-bottom:0;padding-bottom:0}
+  .shift .sc,.shift .su{display:block;border-bottom:0}
+  .shift .sc::before,.shift .su::before{content:attr(data-l);display:block;font-family:var(--m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:var(--dim)}
+  .shift .su::before{color:var(--teal)}
+  .shift .su b{display:block;margin-bottom:6px}
+  .shift .su small{display:block}
+}
+/* r8: clean Markets page */
+.psec.mk .mk-pts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.psec.mk .mk-pts li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.psec.mk .mk-pts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--pc);transform:rotate(45deg)}
+.psec.mk .mk-pts b{color:var(--text);font-weight:600}
+.psec.mk .mk-prods{display:grid;gap:10px}
+.psec.mk .mk-prods>.tag{margin:0 0 4px}
+.psec.mk .wp-mark{display:block;height:20px;width:auto}
+.psec.mk .wp-tools{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px}
+.psec.mk .wp-tools .lockup.sm{font-size:12.5px}
+.psec.mk .wp-tools .lockup.sm img{width:16px;height:16px}
+@media (max-width:760px){.psec.mk .mk-prods>.card.hov{grid-template-columns:92px 1fr!important;gap:14px!important}
+  .psec.mk .mk-prods>.card.hov>div:first-child{display:block!important}}
