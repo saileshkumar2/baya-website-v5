@@ -21,8 +21,14 @@ RECOLOR = True
 # False = the section goes back to the zip's floating cards on the next build; nothing else changes. CSS: floorplan-problem.css
 FLOORPLAN_PROBLEM = True
 
+# change 18 (18 Dec, user: Sarmad's website feedback): new markets (Graphics, Medical; Infrastructure -> Networking & Telecom),
+# stronger AI positioning, AI-assisted FabricStudio and the Spec-to-Fabric workflow. False = the zip's copy on the next build.
+# Copy: content.py; styles: content.css.
+CONTENT = True
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v5_art  # noqa: E402  (our Iso Line redraws of the proposal's hardware diagrams)
+import content  # noqa: E402  (change 18)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, DIST = os.path.join(HERE, 'src'), os.path.join(HERE, 'dist')
@@ -760,6 +766,8 @@ def build():
       14 footer type on the sheet (type.css)                                                     [18 Dec]
       15 radar corner "isolate" (v3 interaction) in the v5 radar copy radar/baya-radar.js         [18 Dec]
       16 partner logos (partner_logos(), partners/)                                              [18 Dec]
+      17 floorplan grid trial on Home #problem (floorplan-problem.css, FLOORPLAN_PROBLEM)        [18 Dec]
+      18 content round: markets, AI positioning, FabricStudio, Spec-to-Fabric (content.py/.css, CONTENT) [18 Dec]
     plus changes.css / changes.js. Everything else is the zip byte for byte."""
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
@@ -779,6 +787,7 @@ def build():
            + '\n/* change 1: logo on the content edge in the tight 981-1199 range too */\n@media (min-width:981px) and (max-width:1199px){.nav-logo{padding-left:var(--in)}}\n'
            + '\n/* change 2: the radar on the zip page colours and insets */\n.c-radar,#benefits .bnf-head{--in:28px}@media (max-width:600px){.c-radar,#benefits .bnf-head{--in:20px}}\n.c-radar{--rk-bg:var(--bg);--rk-chip:var(--panel);--rk-chip-on:var(--bg)}\n'
            + (open(CHANGES_CSS).read() if os.path.exists(CHANGES_CSS) else '')
+           + ('\n' + open(os.path.join(HERE, 'content.css')).read() if CONTENT else '')   # change 18 (switch)
            + '\n' + open(TYPE_CSS).read()
            + ('\n' + open(os.path.join(HERE, 'floorplan-problem.css')).read() if FLOORPLAN_PROBLEM else ''))   # change 17 (switch); change 5: our type + eyebrow dot (last, so it wins over the zip and the radar tokens)
     open(os.path.join(DIST, 'assets', 'css', 'baya-v5.css'), 'w').write(css)
@@ -789,8 +798,11 @@ def build():
             open(fp, 'w').write(brand_colours(txt))
     with open(os.path.join(DIST, 'assets', 'js', 'site.js'), 'a') as f:
         f.write('\n' + radar_js() + ('\n' + open(CHANGES_JS).read() if os.path.exists(CHANGES_JS) else ''))
-    for p in PAGES:
-        html = open(os.path.join(SRC, p + '.html')).read()
+    for p in PAGES + (content.PAGES if CONTENT else []):
+        # change 18: the trend pages have no zip source; content.source() builds them in the zip's own page shell
+        html = content.source(p) if p in content.PAGES else open(os.path.join(SRC, p + '.html')).read()
+        if CONTENT:                       # change 18 (switch): first, so the new copy goes through every pass below
+            html = content.apply(p, html)
         html = html.replace('<link rel="stylesheet" href="assets/css/site.css">',
                             '<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/baya-v5.css">')
         html = header(html)
@@ -814,7 +826,7 @@ def build():
         if RECOLOR:
             html = protect_data(html, brand_colours)   # change 6 (never inside data: URIs)
         open(os.path.join(DIST, p + '.html'), 'w').write(html)
-    print('dist: %d pages (zip + changes 1-16, RECOLOR=%s)' % (len(PAGES), RECOLOR))
+    print('dist: %d pages (zip + changes 1-18, RECOLOR=%s, CONTENT=%s)' % (len(PAGES) + (len(content.PAGES) if CONTENT else 0), RECOLOR, CONTENT))
 
 
 if __name__ == '__main__':

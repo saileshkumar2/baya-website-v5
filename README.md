@@ -4,9 +4,9 @@
 >
 > | | |
 > |---|---|
-> | Latest build | 18 Dec 2026 (changes 1–17) |
+> | Latest build | 18 Dec 2026 (changes 1–18) |
 > | Staging | https://v4baya.wpenginepowered.com/ (WP Engine v4) |
-> | On staging | Changes 1–12. Changes 13–17 (split section head, radar isolate, partner logos, footer type, floorplan trial) are in this repo and go live with the next upload. |
+> | On staging | Changes 1–12. Changes 13–18 (split section head, radar isolate, partner logos, footer type, floorplan trial, content round) are in this repo and go live with the next upload. After uploading change 18, run Tools → Baya v5 setup → Apply once: it creates the three new industry-data pages. |
 >
 > Update this box with every deploy.
 
@@ -22,6 +22,12 @@
 These are at the top of `build/brand.py`. Set one to `False`, rebuild and redeploy to undo that change on its own.
 - `RECOLOR`: brand colours (#0086FF, #09DEAB, #EE5023) in place of the zip's colours.
 - `FLOORPLAN_PROBLEM`: the floorplan grid trial on Home "The numbers behind the bottleneck".
+- `CONTENT`: change 18, the content round from the 17 Dec website feedback (`content.py`, `content.css`, `trends.py`):
+  - **Markets:** Graphics & Visual Computing and Medical & Healthcare added; Infrastructure renamed Networking & Telecom (anchor `#infrastructure` kept). Updated in the nav, footer, Home grid, Markets page and the Products segment table.
+  - **AI positioning:** the Home hero, a new Home section "AI runs on data movement", Markets › AI Acceleration and the Technology hero.
+  - **FabricStudio:** repositioned as an AI-assisted development environment, with the new Spec-to-Fabric workflow (`/products/#spec-to-fabric`).
+  - **Dependability messaging:** Home "Why Baya" and its assurance strip, Technology "How we stand behind every design", Products and Company.
+  - **Three industry-data pages:** `/interconnect-complexity/`, `/silicon-time-to-market/` and `/first-silicon-success/`, linked from the Home trend cards and the Technology dropdown. Sources and verification: `build/qa/TRENDS-SOURCES.md`.
 
 ## How to contribute
 - **Comments and requests:** open an Issue. Include the page, the section, the screen width and a screenshot.

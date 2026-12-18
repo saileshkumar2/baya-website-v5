@@ -1,0 +1,425 @@
+"""change 18 (18 Dec 2026, user): content round from Sarmad Dahir's website feedback (17 Dec email).
+
+  A  Broader markets: Infrastructure becomes "Networking & Telecom" (anchor #infrastructure kept, so old links and the
+     /solutions/networking-infrastructure/ redirect still land on it), and two new segments: Graphics & Visual Computing
+     (#graphics) and Medical & Healthcare (#medical). Updated everywhere a market list appears: nav dropdown, footer, Home
+     markets grid, the Markets page (hero, sub-nav, sections, meta description) and the Products segment table and rows.
+  B  Stronger AI positioning: Baya as the enabler of next-generation AI architectures (moving data between compute,
+     memory and accelerators), not an AI chip company. Home hero lead, a new Home section "AI runs on data movement",
+     Markets > AI Acceleration lead, Technology hero lead.
+  C  FabricStudio as an AI-assisted development environment (AI coding agents such as Claude Code in VS Code analyze a
+     NoC configuration, find issues and propose fixes on FabricStudio's Python API).
+  D  The Spec-to-Fabric workflow inside FabricStudio (specs, design docs and requirements in plain language -> AI with
+     Baya skills -> FabricStudio Python -> verified NoC), with its own anchor #spec-to-fabric.
+
+src/ stays the zip byte for byte: every edit here is an exact-match replacement that must match the expected number of
+times, so a changed source fails loudly. Applied first in brand.build(), so the new copy goes through the same type, colour
+and link passes as the zip's own. Styles for the new blocks: content.css. Switch: CONTENT in brand.py.
+"""
+import re
+
+import os
+import trends
+
+SHELL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', 'technology.html')
+
+ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+
+# 24 px line icons in the zip's style (stroke by CSS: .feat .ico svg)
+ICO = {
+    'graphics': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>',
+    'medical': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',
+    'network': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M8 21h8M7 7a7 7 0 0 1 10 0M9.5 9.5a3.5 3.5 0 0 1 5 0"/><circle cx="12" cy="11" r="1"/></svg>',
+    'feed': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+    'scale': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M10 17.5h4M6.5 10v4M17.5 10v4"/></svg>',
+    'memory': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7v10M11 7v10M15 7v10M3 20h18M3 4h18"/></svg>',
+    'spark': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+}
+
+
+def rep(html, old, new, n=1, where=''):
+    """Replace old by new; old must occur exactly n times (n=None: at least once, all replaced)."""
+    c = html.count(old)
+    if (n is None and c == 0) or (n is not None and c != n):
+        raise SystemExit('content.py%s: expected %s match(es), found %d: %s' % (where, n or '>=1', c, old[:100]))
+    return html.replace(old, new)
+
+
+# ---------- A: markets, on every page (nav dropdown + footer) ----------
+def nav_footer(html, page):
+    w = ' [%s nav/footer]' % page
+    # nav dropdown: new order Data Center, AI Acceleration, Graphics, Networking & Telecom, Automotive, Medical, IoT
+    html = rep(html, '<a href="markets.html#ai-acceleration"><span class="mi">AI Acceleration</span></a>'
+                     '<a href="markets.html#infrastructure"><span class="mi">Infrastructure</span></a>',
+               '<a href="markets.html#ai-acceleration"><span class="mi">AI Acceleration</span></a>'
+               '<a href="markets.html#graphics"><span class="mi">Graphics &amp; Visual Computing</span></a>'
+               '<a href="markets.html#infrastructure"><span class="mi">Networking &amp; Telecom</span></a>', where=w)
+    html = rep(html, '<a href="markets.html#automotive"><span class="mi">Automotive &amp; Physical AI</span></a>',
+               '<a href="markets.html#automotive"><span class="mi">Automotive &amp; Physical AI</span></a>'
+               '<a href="markets.html#medical"><span class="mi">Medical &amp; Healthcare</span></a>', where=w)
+    # footer Markets column (and the same links in the Markets sub-nav, handled in markets())
+    foot = ('<h5>Markets</h5><a href="markets.html#data-center">Data Center</a><a href="markets.html#ai-acceleration">AI Acceleration</a>'
+            '<a href="markets.html#infrastructure">Infrastructure</a><a href="markets.html#automotive">Automotive &amp; Physical AI</a>'
+            '<a href="markets.html#iot">IoT &amp; Edge</a>')
+    html = rep(html, foot, '<h5>Markets</h5>' + SUBNAV, where=w)
+    # Technology dropdown: the industry-data pages behind the Home trend cards
+    html = rep(html, '<a href="technology.html#reliability"><span class="mi">RAS, FuSa, security &amp; quality</span></a></div>',
+               '<a href="technology.html#reliability"><span class="mi">RAS, FuSa, security &amp; quality</span></a>'
+               '<h6 class="mega-sub">Industry data</h6>' + ''.join('<a href="%s.html"><span class="mi">%s</span></a>' % t for t in TRENDS) + '</div>', where=w)
+    # Products dropdown: FabricStudio's subline (C)
+    html = rep(html, '<span class="mi">FabricStudio<small>Fabric architecture & design</small></span>',
+               '<span class="mi">FabricStudio<small>AI-assisted fabric design</small></span>', where=w)
+    return html
+
+
+TRENDS = [('interconnect-complexity', 'Interconnect complexity'), ('silicon-time-to-market', 'Silicon time to market'),
+          ('first-silicon-success', 'First-silicon success')]
+MARKETS = [('data-center', 'Data Center'), ('ai-acceleration', 'AI Acceleration'), ('graphics', 'Graphics &amp; Visual Computing'),
+           ('infrastructure', 'Networking &amp; Telecom'), ('automotive', 'Automotive &amp; Physical AI'),
+           ('medical', 'Medical &amp; Healthcare'), ('iot', 'IoT &amp; Edge')]
+LINKS = ''.join('<a href="markets.html#%s">%s</a>' % m for m in MARKETS)
+# the sticky sub-nav holds seven items on one line at desktop: short labels there (the sections carry the full names)
+SHORT = {'graphics': 'Graphics', 'automotive': 'Automotive &amp; Physical AI', 'medical': 'Medical'}
+SUBNAV = ''.join('<a href="markets.html#%s">%s</a>' % (i, SHORT.get(i, n)) for i, n in MARKETS)
+
+
+# ---------- A + B: Home ----------
+HOME_CARD = ('<a href="markets.html#{id}" class="card prod rv {d}" style="padding:24px"><div class="feat" style="padding:0;overflow:visible">'
+             '<div class="ico" style="margin-bottom:10px">{ico}</div></div><h3 style="font-size:18px">{name}</h3>'
+             '<p style="font-size:13.5px">{text}</p></a>')
+
+AI_CARD = ('<a href="{href}" class="cell rv {d}"><span class="cell-n">{n}</span><span class="cell-ico">{ico}</span><h3>{h}</h3><p>{p}</p>'
+           '<span class="link">{link}</span></a>')
+
+HOME_AI = ('<section id="ai" class="ai-band" style="padding-top:30px"><div class="wrap">\n'
+           '  <div class="split-head"><div class="sh-l"><div class="eyebrow rv">Enabling next-generation AI</div>'
+           '<h2 class="rv d1">AI runs on<br><span class="grad">data movement.</span></h2></div>'
+           '<div class="sh-r"><p class="lead rv d2">Every AI system, from training clusters to the edge, is limited by how fast data moves between '
+           'compute, memory and accelerators. Baya doesn\'t build AI chips. We build the fabric IP and AI-first software that let them '
+           'run at full utilization.</p><a class="btn btn-ghost rv d3" href="markets.html#ai-acceleration">AI acceleration</a></div></div>\n'
+           '  <div class="cell-grid card mt">'
+           + AI_CARD.format(href='products.html#chiffon-ai', d='d0', n='01', ico=ICO['feed'], h='Keep accelerators fed',
+                            p='Hardware multicast, deep virtual channels and weighted QoS sustain bandwidth through bursty collectives.', link='Chiffon-AI')
+           + AI_CARD.format(href='products.html#neurascale', d='d1', n='02', ico=ICO['scale'], h='Scale up and out',
+                            p='Non-blocking switching from 100 Tb/s to 1.6 Pb/s for scale-up pods and AI factories.', link='NeuraScale')
+           + AI_CARD.format(href='products.html#cashmere', d='d2', n='03', ico=ICO['memory'], h='Close the memory gap',
+                            p='Multi-level coherency and workload-driven cache design bring data closer to compute.', link='Cashmere')
+           + AI_CARD.format(href='products.html#spec-to-fabric', d='d3', n='04', ico=ICO['spark'], h='Design with AI',
+                            p='AI-assisted FabricStudio turns specs and requirements into verified fabric configurations.', link='Spec-to-Fabric')
+           + '</div>\n'
+           '  <div class="ai-std rv"><span class="tag">Built for AI interconnect standards</span><span class="chip">AXI</span><span class="chip">CHI</span>'
+           '<span class="chip">CXL</span><span class="chip">UCIe</span><span class="chip">UALink</span><span class="chip">CHI C2C</span>'
+           '<span class="chip">+ custom</span></div>\n'
+           '</div></section>\n\n')
+
+
+ASSURE = ('<div class="assure rv"><span class="tag">Behind every design</span><ul>'
+          '<li>Silicon-proven in customer tape-outs</li><li>Emulated with every customer design</li><li>Critical logic formally verified</li>'
+          '<li>Customized to your system</li><li>Expert engineers on every engagement</li>'
+          '<li>ISO 9001 certified · ISO 26262 development</li></ul></div>')
+
+
+def home(html):
+    w = ' [index]'
+    # B: hero lead
+    html = rep(html, 'Silicon-proven fabric IP and AI-first system software that take SoC and chiplet connectivity from concept to design to deployment.</p>',
+               'Silicon-proven fabric IP and AI-first system software that move data between compute, memory and accelerators, '
+               'for next-generation AI and every SoC and chiplet design, from concept to deployment.</p>', where=w)
+    # E: Why Baya says what customers can depend on (proven, emulated, formally verified, an expert team behind each design)
+    html = rep(html, '<div class="center"><div class="eyebrow rv">Why Baya</div><h2 class="rv d1">One focus: connectivity.<br><span class="grad">End to end.</span></h2></div>',
+               '<div class="center"><div class="eyebrow rv">Why Baya</div><h2 class="rv d1">One focus: connectivity.<br><span class="grad">Built to be depended on.</span></h2>'
+               '<p class="lead rv d2" style="margin:22px auto 0;max-width:760px">Deep, proprietary interconnect technology from a team that has built '
+               'fabrics for decades. Proven across customers, tape-outs and deployments, customized to your system, and backed by our architects '
+               'and applications engineers from first spec to silicon.</p></div>', where=w)
+    html = rep(html, '<h3>Reduced risk</h3><p>Proven in multiple tape-outs and test chips, and emulated with every customer design. Correct by construction and deadlock-free.</p></div></div></div>',
+               '<h3>Proven, not promised</h3><p>Silicon-proven in customer tape-outs and deployments. Every customer design is emulated, critical logic '
+               'is formally verified, and the fabric is deadlock-free by construction.</p></div></div></div>' + ASSURE, where=w)
+    # B: the AI section follows Why Baya, then the two pillars
+    html = rep(html, '<section id="products"><div class="gridbg">', HOME_AI + '<section id="products"><div class="gridbg">', where=w)
+    # F: the trend cards, corrected to what the sources support (research 18 Dec, qa/TRENDS-SOURCES.md)
+    html = rep(html, '<h3>8 new interconnect specs in 11 months</h3>', '<h3>6 major interconnect specs in 8 months</h3>', where=w)
+    html = rep(html, '<span class="chip" style="--i:0">AXI</span><span class="chip" style="--i:1">CHI</span><span class="chip" style="--i:2">PCIe 7</span>'
+                     '<span class="chip" style="--i:3">CXL 4</span><span class="chip" style="--i:4">UCIe 3</span><span class="chip" style="--i:5">UALink</span>'
+                     '<span class="chip" style="--i:6">Ultra Ethernet</span><span class="chip" style="--i:7">+ custom</span>',
+               '<span class="chip" style="--i:0">UALink 1.0</span><span class="chip" style="--i:1">PCIe 7</span><span class="chip" style="--i:2">Ultra Ethernet</span>'
+               '<span class="chip" style="--i:3">UCIe 3</span><span class="chip" style="--i:4">AXI-L</span><span class="chip" style="--i:5">CXL 4</span>'
+               '<span class="chip" style="--i:6">+ custom</span>', where=w)
+    html = rep(html, '<p class="src">More protocols and features, all connected correctly in one system. PCIe bandwidth doubles every 3 years; UCIe ships a new version yearly.</p>',
+               '<p class="src">April to November 2025, with UALink 2.0 and UCIe 4.0 in 2026. All must connect correctly in one system. '
+               'PCIe bandwidth doubles about every 3 years; UCIe ships a new version yearly.</p>', where=w)
+    html = rep(html, '<div class="t">What the market now expects</div>', '<div class="t">Fastest product cycles now, in some cases</div>', where=w)
+    html = rep(html, '<p class="src">Every month saved in design is a month earlier in market.</p>',
+               '<p class="src">Every month saved in design is a month earlier in market. Sources: SEMI, Dec 2026; Design &amp; Reuse.</p>', where=w)
+    # E: the problem section's three trend cards link to their data pages (change 18 trend pages)
+    for tag, slug in (('Complexity', 'interconnect-complexity'), ('Time to market', 'silicon-time-to-market'), ('Risk', 'first-silicon-success')):
+        a = html.index('<span class="tag">%s</span>' % tag); b = html.index('<p class="src">', a); c = html.index('</p>', b) + 4
+        html = html[:c] + '<a class="link trend-link" href="%s.html">See the data</a>' % slug + html[c:]
+    html = rep(html, 'WeaverPro + WeaveIP: the connectivity platform for every system, at every design step. Tell us what you\'re building.',
+               'WeaverPro + WeaveIP: the connectivity platform for every system, at every design step, with our experts behind every tape-out. '
+               'Tell us what you\'re building.', where=w)
+    # C: Two pillars, FabricStudio card
+    html = rep(html, '<p style="font-size:13.5px">Spec to WeaveIP, deadlock-free.</p>',
+               '<p style="font-size:13.5px">AI-assisted, spec to deadlock-free WeaveIP.</p>', where=w)
+    # A: markets grid. Lead names the breadth; six cards in pairs, IoT stays the full-width closer.
+    html = rep(html, '<p class="lead rv d2">The same silicon-proven transport scales from the lowest-power edge SoC to rack-scale AI switching.</p>',
+               '<p class="lead rv d2">The same silicon-proven transport scales from rack-scale AI switching to GPUs, telecom networks, '
+               'vehicles, medical devices and the lowest-power edge SoC.</p>', where=w)
+    html = rep(html, '<a href="markets.html#infrastructure" class="card prod rv d2" style="padding:24px">',
+               HOME_CARD.format(id='graphics', d='d2', ico=ICO['graphics'], name='Graphics &amp; Visual Computing',
+                                text='GPUs, chiplet graphics and XR, fed on time.')
+               + '<a href="markets.html#infrastructure" class="card prod rv d0" style="padding:24px">', where=w)
+    html = rep(html, '<h3 style="font-size:18px">Infrastructure</h3><p style="font-size:13.5px">Networking, 5G and packet processing.</p></a>'
+                     '<a href="markets.html#automotive" class="card prod rv d0" style="padding:24px">',
+               '<h3 style="font-size:18px">Networking &amp; Telecom</h3><p style="font-size:13.5px">5G and 6G, switching, SmartNICs and packet processing.</p></a>'
+               '<a href="markets.html#automotive" class="card prod rv d1" style="padding:24px">', where=w)
+    html = rep(html, '<p style="font-size:13.5px">Zonal compute, robotics and functional safety.</p></a>',
+               '<p style="font-size:13.5px">Zonal compute, robotics and functional safety.</p></a>'
+               + HOME_CARD.format(id='medical', d='d2', ico=ICO['medical'], name='Medical &amp; Healthcare',
+                                  text='Imaging, patient monitoring and point-of-care AI.'), where=w)
+    return html
+
+
+# ---------- A + B: Markets page ----------
+def card_for(html, product, tag):
+    """The zip's own 'Recommended products' card for a product (emblem SVG included), with its SVG ids made unique."""
+    m = re.search(r'<a href="products\.html#%s" class="card hov".*?</a>' % re.escape(product), html, re.S)
+    if not m:
+        raise SystemExit('content.py [markets]: no recommended card for ' + product)
+    return re.sub(r'\b(id="|url\(#|href="#)([\w-]+)', lambda q: q.group(1) + q.group(2) + '-' + tag, m.group(0))
+
+
+def market_section(html, id_, pc, rev, ico, kind, h2, lead, chips, products, feats):
+    cards = ''.join(card_for(html, p, id_) for p in products)
+    return ('<section id="%s" class="psec" style="--pc:var(--%s);--acc:var(--%s)"><div class="wrap">\n'
+            '  <div class="phead%s" style="align-items:start">\n'
+            '    <div><div class="feat rv" style="padding:0;overflow:visible"><div class="ico" style="width:54px;height:54px">%s</div></div>'
+            '<span class="pkind rv">%s</span><h2 class="rv d1">%s</h2><p class="lead rv d2">%s</p>\n'
+            '      <div class="chips rv d3" style="margin-top:22px">%s</div></div>\n'
+            '    <div class="rv d2" style="display:grid;gap:10px"><span class="tag" style="margin:0 0 4px">Recommended products</span>%s</div>\n'
+            '  </div>\n'
+            '  <div class="pfeats" style="margin-top:36px">%s</div>\n'
+            '</div></section>') % (
+        id_, pc, pc, ' rev' if rev else '', ico, kind, h2, lead, ''.join('<span class="chip">%s</span>' % c for c in chips), cards,
+        ''.join('<div class="pfeat rv d%d"><h4><i></i>%s</h4><p>%s</p></div>' % (i % 3, h, p) for i, (h, p) in enumerate(feats)))
+
+
+def markets(html):
+    w = ' [markets]'
+    html = rep(html, '<meta name="description" content="Baya Systems fabric IP and design software for data center, AI acceleration, infrastructure, automotive and physical AI, and IoT.">',
+               '<meta name="description" content="Baya Systems fabric IP and AI-first design software for data center, AI acceleration, graphics, '
+               'networking and telecom, automotive and physical AI, medical, and IoT and edge.">', where=w)
+    html = rep(html, 'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment.</p>',
+               'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment, '
+               'from the AI data center and telecom networks to vehicles, medical devices and the edge.</p>', where=w)
+    # sub-nav (the footer column has the same links; both become the new list)
+    old = ('<a href="markets.html#data-center">Data Center</a><a href="markets.html#ai-acceleration">AI Acceleration</a>'
+           '<a href="markets.html#infrastructure">Infrastructure</a><a href="markets.html#automotive">Automotive &amp; Physical AI</a>'
+           '<a href="markets.html#iot">IoT &amp; Edge</a>')
+    html = rep(html, '<span class="lbl">Markets</span>' + old, '<span class="lbl">Markets</span>' + SUBNAV, where=w)
+    # B: AI Acceleration names Baya's role (enabler, not an AI chip company)
+    html = rep(html, "As models grow, utilization, not peak FLOPS, sets performance. Baya's fabrics and design software remove connectivity bottlenecks across accelerators, memory hierarchies and chiplet systems.</p>",
+               "As models grow, utilization, not peak FLOPS, sets performance, and utilization depends on moving data between compute, "
+               "memory and accelerators. Baya doesn't build AI chips: our fabrics and design software remove the connectivity bottlenecks "
+               "inside them, across accelerators, memory hierarchies and chiplet systems.</p>", where=w)
+    # A: Infrastructure -> Networking & Telecom (same anchor); sections alternate sides, so it and Automotive swap sides
+    html = rep(html, '<section id="infrastructure" class="psec" style="--pc:var(--cyan);--acc:var(--cyan)"><div class="wrap">\n  <div class="phead" style="align-items:start">',
+               '<section id="infrastructure" class="psec" style="--pc:var(--cyan);--acc:var(--cyan)"><div class="wrap">\n  <div class="phead rev" style="align-items:start">', where=w)
+    html = rep(html, '<span class="pkind rv">Infrastructure</span>', '<span class="pkind rv">Networking &amp; Telecom</span>', where=w)
+    html = rep(html, '<p class="lead rv d2">Networking and communications infrastructure must move huge volumes of data within tight power, latency and thermal budgets.',
+               '<p class="lead rv d2">Telecom and networking infrastructure, from 5G and 6G radio access to switches, routers, SmartNICs and the core, '
+               'must move huge volumes of data within tight power, latency and thermal budgets.', where=w)
+    html = rep(html, '<span class="chip">5G &amp; Open RAN</span><span class="chip">Networking processors</span><span class="chip">Content delivery</span>'
+                     '<span class="chip">Edge communications</span><span class="chip">CPU &amp; accelerator platforms</span>',
+               '<span class="chip">5G, 6G &amp; Open RAN</span><span class="chip">Baseband &amp; DSP SoCs</span><span class="chip">Switch &amp; router silicon</span>'
+               '<span class="chip">SmartNICs &amp; DPUs</span><span class="chip">Networking processors</span><span class="chip">Edge communications</span>', where=w)
+    html = rep(html, '<section id="automotive" class="psec" style="--pc:var(--teal);--acc:var(--teal)"><div class="wrap">\n  <div class="phead rev" style="align-items:start">',
+               '<section id="automotive" class="psec" style="--pc:var(--teal);--acc:var(--teal)"><div class="wrap">\n  <div class="phead" style="align-items:start">', where=w)
+
+    graphics = market_section(
+        html, 'graphics', 'sky', False, ICO['graphics'], 'Graphics &amp; Visual Computing',
+        'Every pixel,<br><span class="grad">fed on time.</span>',
+        'GPUs, rendering engines and visual-computing SoCs stream textures, geometry and frames between shader cores, caches and memory. '
+        'As graphics goes multi-die and AI-assisted, the fabric decides sustained frame rates and power.',
+        ['Discrete &amp; integrated GPUs', 'Multi-die GPU chiplets', 'Gaming &amp; console SoCs', 'AR, VR &amp; XR devices', 'Video &amp; display pipelines'],
+        ['chiffon-ai', 'cashmere', 'd2d-ip'],
+        [('Sustained memory bandwidth', 'Channels from 8 to 2048 bits keep shader cores and caches fed from high-bandwidth memory.'),
+         ('Multicast for shared data', 'Hardware multicast delivers textures, weights and commands to many cores at once.'),
+         ('Coherent CPU-GPU memory', 'Multi-level coherency for unified-memory graphics and compute designs.'),
+         ('Multi-die scaling', 'Split large GPUs across chiplets, with every protocol over one UCIe link.'),
+         ('Real-time QoS', 'Weighted QoS keeps display and frame deadlines while compute traffic runs.'),
+         ('Faster exploration', 'Workload-driven simulation of render and compute traffic before RTL.')])
+    medical = market_section(
+        html, 'medical', 'teal', True, ICO['medical'], 'Medical &amp; Healthcare',
+        'Reliable silicon<br><span class="grad">for patient care.</span>',
+        'Medical imaging, patient monitoring and surgical robotics are bringing AI to the point of care. Their SoCs move high-resolution '
+        'sensor data through DSP and AI engines in real time, within tight power budgets and with the reliability clinical equipment demands.',
+        ['Medical imaging: CT, MRI, ultrasound', 'Patient monitoring', 'Surgical &amp; assistive robotics', 'Wearable medical devices', 'Diagnostic AI'],
+        ['calico', 'chiffon-ai', 'fabricstudio'],
+        [('Real-time imaging pipelines', 'High-bandwidth links among sensors, DSPs, AI accelerators and memory.'),
+         ('Deterministic latency', 'Isolated VCs and weighted QoS keep control and monitoring traffic on time.'),
+         ('Reliability built in', 'Fine-grained ECC, fault containment and telemetry for always-on equipment.'),
+         ('Safety collateral', 'Safety mechanisms and FuSa documentation, developed for ISO 26262, support your own safety case.'),
+         ('Low power at the edge', 'Lean fabrics for battery-powered wearable and portable devices.'),
+         ('On-device AI', 'Efficient AI fabrics for diagnostic inference at the point of care.')])
+    html = rep(html, '<section id="infrastructure" class="psec"', graphics + '<section id="infrastructure" class="psec"', where=w)
+    html = rep(html, '<section id="iot" class="psec"', medical + '<section id="iot" class="psec"', where=w)
+    # C: FabricStudio's recommendation cards say what it now is
+    html = rep(html, '<p style="font-size:12.5px;margin-top:6px">Fabric architecture & design</p>',
+               '<p style="font-size:12.5px;margin-top:6px">AI-assisted fabric design</p>', n=3, where=w)
+    return html
+
+
+# ---------- A + C + D: Products page ----------
+SEG = {  # fabric -> (Graphics, Medical) entries for the segment table and rows
+    'calico': ('High-bandwidth frame and texture traffic', 'Low-power imaging backbone'),
+    'cashmere': ('Coherent CPU-GPU memory', 'Lean coherency, high reliability'),
+    'chiffon-ai': ('Multicast to shader cores', 'On-device diagnostic AI'),
+    'neurascale': ('Multi-die GPU switching', 'Imaging data aggregation'),
+}
+
+S2F = ('<div id="spec-to-fabric" class="s2f card pad rv">'
+       '<div class="s2f-head"><div><span class="tag">New workflow · AI-assisted</span>'
+       '<h3 class="t-h3">Spec-to-Fabric</h3>'
+       '<p>Go from specifications, design documents and requirements to a verified NoC configuration in plain language. '
+       'An AI coding agent such as Claude Code, guided by Baya skills, writes the FabricStudio Python for you. FabricStudio checks and '
+       'simulates every result, and you review each step.</p></div>'
+       '<ul class="ticks"><li><span><b>Baya skills</b> point the agent to reference designs and documentation</span></li>'
+       '<li>The agent asks for what is missing when requirements are incomplete</li>'
+       '<li>Every design follows Baya\'s recommended design practices</li></ul></div>'
+       '<ol class="s2f-steps">'
+       '<li><b>01</b><h4>Describe</h4><p>Share specs, design docs and requirements, or just describe the system in a prompt.</p></li>'
+       '<li><b>02</b><h4>Clarify</h4><p>The agent asks for what is missing: bandwidth targets, protocols, clocks, floorplan.</p></li>'
+       '<li><b>03</b><h4>Generate</h4><p>Baya skills guide it to FabricStudio Python built from reference designs and best practices.</p></li>'
+       '<li><b>04</b><h4>Verify</h4><p>FabricStudio elaborates, checks deadlock freedom and simulates. Ask the agent to diagnose and fix.</p></li>'
+       '<li><b>05</b><h4>Deploy</h4><p>Generate WeaveIP: RTL, SystemC, DEF and integration collateral, as before.</p></li></ol>'
+       '<p class="src">Spec-to-Fabric extends FabricStudio\'s Python API and its AI integration available today. Baya skills roll out in phased releases.</p>'
+       '</div>')
+
+AI_WINDOW = ('<div class="card window rv"><div class="wbar"><i></i><i></i><i></i><span>VS Code · Claude Code · FabricStudio</span></div>'
+             '<div class="code" data-type><span class="c">❯ Check Example_Cashmere_8core.py: 8 CHI-E cores at 2 GHz,</span>\n'
+             '<span class="c">  4 MB shared cache. Find issues and fix them.</span>\n\n'
+             '<span class="k">●</span> Elaborated the fabric · deadlock-free ✓\n'
+             '<span class="k">●</span> Static analysis: home agent ha is the bottleneck\n'
+             '  <span class="s">64 contexts limit 8 cores below the 2 GHz target</span>\n'
+             '<span class="k">●</span> Proposed fix, following the Cashmere reference design:\n\n'
+             'home_agent = fsl.<span class="f">define_home_agent</span>(\n'
+             '    name=<span class="s">"ha"</span>, size=(<span class="n">2</span>, <span class="n">2</span>),\n'
+             '    cache_capacity=<span class="n">4</span> * fsl.MB, cache_associativity=<span class="n">8</span>,\n'
+             '    directory_capacity=<span class="n">1</span> * fsl.MB, num_contexts=<span class="n">128</span>)\n\n'
+             '<span class="c"># ✓ re-simulated · target bandwidth met · apply? (y/n)</span></div></div>')
+
+
+def products(html):
+    w = ' [products]'
+    # A: segment table: Infrastructure -> Networking & telecom; Graphics and Medical columns
+    html = rep(html, '<table class="spec fam" style="min-width:880px"><thead><tr><th>Fabric</th><th>Datacenter</th><th>AI acceleration</th>'
+                     '<th>Infrastructure</th><th>Automotive</th><th>Edge IoT</th></tr></thead>',
+               '<table class="spec fam" style="min-width:1180px"><thead><tr><th>Fabric</th><th>Datacenter</th><th>AI acceleration</th>'
+               '<th>Graphics</th><th>Networking &amp; telecom</th><th>Automotive</th><th>Medical</th><th>Edge IoT</th></tr></thead>', where=w)
+    a = html.index('<table class="spec fam"'); b = html.index('</table>', a)
+    table = html[a:b]
+
+    def row(m):
+        cells = re.findall(r'<td>(.*?)</td>', m.group(2))
+        g, med = SEG[m.group(1)]
+        assert len(cells) == 5, 'segment row changed in src: ' + m.group(1)
+        return m.group(0).replace(m.group(2), ''.join('<td>%s</td>' % c for c in cells[:2] + [g] + cells[2:4] + [med] + cells[4:]))
+    table, n = re.subn(r'<tr><td><a href="products\.html#([a-z-]+)">.*?</div></td>((?:<td>.*?</td>){5})</tr>', row, table, flags=re.S)
+    assert n == 4, 'content.py [products]: segment table rows: %d' % n
+    html = html[:a] + table + html[b:]
+    # A: the per-fabric segment rows (Calico, Cashmere and the third row) get the same seven segments
+    def segrow(m):
+        sec = html.rfind('<section id="', 0, m.start()); fam = re.match(r'<section id="([a-z-]+)"', html[sec:]).group(1)
+        items = re.findall(r'<div><span>(.*?)</span><b>(.*?)</b></div>', m.group(1))
+        assert [i[0] for i in items] == ['Datacenter', 'AI acceleration', 'Infrastructure', 'Automotive', 'Edge IoT'], 'segrow changed in src'
+        g, med = SEG.get(fam, (None, None))
+        items[2] = ('Networking &amp; telecom', items[2][1])
+        if g:
+            items = items[:2] + [('Graphics', g)] + items[2:4] + [('Medical', med)] + items[4:]
+        return '<div class="segrow rv' + (' seg7' if g else '') + '">' + ''.join('<div><span>%s</span><b>%s</b></div>' % i for i in items) + '</div>'
+    html, n = re.subn(r'<div class="segrow rv">((?:<div><span>.*?</span><b>.*?</b></div>){5})</div>', segrow, html)
+    assert n == 3, 'content.py [products]: segrows: %d' % n
+
+    # C: WeaverPro chapter
+    html = rep(html, '<span class="chip">Python API at every step</span><span class="chip">Workload-driven</span>',
+               '<span class="chip">AI-assisted in your IDE</span><span class="chip">Python API at every step</span><span class="chip">Workload-driven</span>', where=w)
+    html = rep(html, '<p>Turns the spec into a correct-by-construction, physically aware fabric.</p>',
+               '<p>Turns the spec, in plain language or Python, into a correct-by-construction, physically aware fabric.</p>', where=w)
+    # C: FabricStudio, positioned as an AI-assisted development environment
+    html = rep(html, '<span class="pkind rv">Fabric architecture &amp; design</span><h2 class="rv d1">From spec<br><span class="grad">to WeaveIP.</span></h2>'
+                     '<p class="lead rv d2">Python-first fabric design, now with a full web workspace. Explore topologies, analyze traffic statically, '
+                     'simulate cycle-accurately and generate deadlock-free WeaveIP with RTL, SystemC, DEF and integration collateral.</p>',
+               '<span class="pkind rv">AI-assisted fabric design</span><h2 class="rv d1">From spec to WeaveIP,<br><span class="grad">with AI at your side.</span></h2>'
+               '<p class="lead rv d2">An AI-assisted development environment for fabric design. AI coding agents such as Claude Code work inside '
+               'VS Code on FabricStudio\'s Python API: they analyze a NoC configuration, find issues and propose fixes. Explore topologies, '
+               'analyze traffic statically, simulate cycle-accurately and generate deadlock-free WeaveIP with RTL, SystemC, DEF and integration collateral.</p>', where=w)
+    html = rep(html, '<div><div class="n" style="color:var(--blue)">Python</div><div class="l">in, optimized fabric out</div></div>',
+               '<div><div class="n" style="color:var(--blue)">AI</div><div class="l">analyzes, diagnoses and fixes in your IDE</div></div>', where=w)
+    html = rep(html, '<h4><i></i>Capture</h4><p>Define fabrics in Python: CHI, AXI and VPS, parameterized and reusable.</p>',
+               '<h4><i></i>Capture</h4><p>Describe the fabric in plain language or Python: CHI, AXI and VPS, parameterized and reusable.</p>', where=w)
+    html = rep(html, '<h4><i></i>Analyze</h4><p>Flow, router and cost views pinpoint bottlenecks before RTL.</p>',
+               '<h4><i></i>Analyze</h4><p>Flow, router and cost views pinpoint bottlenecks before RTL; the AI agent explains them and proposes fixes.</p>', where=w)
+    # D: Spec-to-Fabric workflow, then the AI agent session next to the web workspace (replaces the plain notebook)
+    a = html.index('<div class="g2 mt-s"><div class="card window rv"><div class="wbar"><i></i><i></i><i></i><span>Example_Cashmere_8core.ipynb</span>')
+    b = html.index('<div class="card pad rv d1" style="display:flex;flex-direction:column;justify-content:center"><span class="tag">New web workspace</span>', a)
+    html = html[:a] + S2F + '<div class="g2 mt-s">' + AI_WINDOW + html[b:]
+    # E: what customers can depend on
+    html = rep(html, 'connecting CPUs, accelerators, memory, I/O and chiplets, as soft IP or a hardened fabric solution.</p>',
+               'connecting CPUs, accelerators, memory, I/O and chiplets, as soft IP or a hardened fabric solution. Silicon-proven in customer '
+               'tape-outs, customized to each design, and supported by our applications engineers through integration and bring-up.</p>', where=w)
+    html = rep(html, "Tell us your protocols, scale and node. We'll show you WeaveIP and WeaverPro on your architecture.",
+               "Tell us your protocols, scale and node. We'll show you WeaveIP and WeaverPro on your architecture, and stay with you through tape-out.", where=w)
+    html = rep(html, '<li>Design → Elaborate → Analyze → Simulate, blank canvas to RTL</li>',
+               '<li>Design → Elaborate → Analyze → Simulate, blank canvas to RTL</li><li>AI agents and your IDE work on the same live design</li>', where=w)
+    return html
+
+
+# ---------- B + E: Technology ----------
+STAND = ('<div class="mt-s rv"><span class="tag">How we stand behind every design</span></div>'
+         '<div class="cell-grid card">'
+         '<div class="cell"><span class="cell-n">01</span><h3>Formally verified</h3><p>Critical fabric logic is formally verified, and deadlock freedom is guaranteed by construction.</p></div>'
+         '<div class="cell"><span class="cell-n">02</span><h3>Emulated with your design</h3><p>Every customer configuration runs in emulation, with your traffic, before you commit to silicon.</p></div>'
+         '<div class="cell"><span class="cell-n">03</span><h3>Silicon-proven</h3><p>Proven across customer tape-outs, test chips and deployments, from AI accelerators to automotive.</p></div>'
+         '<div class="cell"><span class="cell-n">04</span><h3>Experts on your team</h3><p>Our architects and applications engineers customize, integrate and support every fabric through bring-up.</p></div>'
+         '</div>\n  ')
+
+
+def technology(html):
+    w = ' [technology]'
+    html = rep(html, 'from a single die to 256 chiplets. Less guesswork, less risk, less silicon.',
+               'from a single die to 256 chiplets: the data movement that next-generation AI architectures depend on. Less guesswork, less risk, less silicon.', where=w)
+    html = rep(html, '<div class="g3 mt-s">\n    <div class="card pad rv"><span class="tag" style="color:var(--teal)">Achieved</span>',
+               STAND + '<div class="g3 mt-s">\n    <div class="card pad rv"><span class="tag" style="color:var(--teal)">Achieved</span>', where=w)
+    return html
+
+
+# ---------- E: Company ----------
+def company(html):
+    return rep(html, 'We make that connectivity fast to design, efficient in silicon and right the first time.</p>',
+               'We make that connectivity fast to design, efficient in silicon and right the first time. Our engineers have spent decades '
+               'building interconnects, and every customer gets that team behind their design, from architecture to bring-up.</p>', where=' [company]')
+
+
+# ---------- F: the trend pages (data: trends.py) ----------
+PAGES = [t[0] for t in TRENDS]
+
+
+def source(slug):
+    """A trend page as the zip would have shipped it: the Technology page's shell (head, nav with Technology active, footer)
+    around the page's own <main>, title and description."""
+    shell = open(SHELL).read()
+    d = trends.PAGES[slug]
+    others = [(s, trends.PAGES[s]['card'][0], trends.PAGES[s]['card'][1]) for s in PAGES if s != slug]
+    a, b = shell.index('<main>') + 6, shell.index('</main>')
+    html = shell[:a] + trends.page(d, others) + shell[b:]
+    html = rep(html, '<title>Technology: Unified Fabric | Baya Systems</title>', '<title>%s</title>' % d['title'], where=' [%s]' % slug)
+    html = rep(html, '<meta property="og:title" content="Technology: Unified Fabric | Baya Systems">', '<meta property="og:title" content="%s">' % d['title'], where=' [%s]' % slug)
+    old = 'Software-defined unified fabric technology: one transport for coherent, non-coherent and custom protocols, scaling to 256 chiplets with best-in-class PPA.'
+    html = rep(html, 'content="%s"' % old, 'content="%s"' % d['desc'], n=2, where=' [%s]' % slug)
+    return rep(html, '<body data-page="technology">', '<body data-page="%s">' % slug, where=' [%s]' % slug)
+
+
+def apply(page, html):
+    html = nav_footer(html, page)
+    fn = {'index': home, 'markets': markets, 'products': products, 'technology': technology, 'company': company}.get(page)
+    return fn(html) if fn else html

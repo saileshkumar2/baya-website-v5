@@ -1,3 +1,15 @@
+> **18 Dec 2026, content round (change 18).** Sarmad's feedback plus the user's notes:
+> - **Markets:** Graphics and Medical added; Infrastructure renamed Networking & Telecom.
+> - **AI:** AI positioning, AI-assisted FabricStudio and the Spec-to-Fabric workflow.
+> - **Dependability:** messaging on Home, Technology, Products and Company.
+> - **Trend pages:** three industry-data pages behind the Home trend cards. The Complexity and Time-to-market cards were corrected to match their sources.
+>
+> Where it lives:
+> - Copy is in `content.py` (exact-match edits; the build stops if src changes) and the trend-page data is in `trends.py`.
+> - Styles are in `content.css`. The switch is `CONTENT` in brand.py.
+> - The trend pages use Technology's page shell and are added to `PAGES` in wp.py (created by the setup screen).
+> - Research notes are in `qa/TRENDS-SOURCES.md`.
+
 > **18 Dec 2026, radar/partners/footer round.** Change 14: footer type on the sheet (`type.css`). Change 15: the v3 radar "isolate" interaction in a v5 copy of the radar (`radar/baya-radar.js`, used by `radar_js()`). Change 16: official partner logos on the Partner ecosystem walls (`partners/`, `partner_logos()`). Backup: `Backups/2026-12-18/v5-before-radar-partners/`.
 
 > **18 Dec 2026, type/colour round.** brand.py now also applies change 5 (our fonts + hierarchy: `type.css`, `type_inline()`, `kpi_words()`, square eyebrow dot), change 6 (brand colour match, `brand_colours()`, one switch `RECOLOR` at the top of brand.py: set False to get the zip colours back with everything else kept), changes 7-12 (award names + SBT/Andes tiles, footer logo, dropdown logos, risk-chart labels, Baya favicon, diagram dots on their lines) and `changes.js` (radar autoplay). Release checks: `qa/CHECKLIST.md`. Backup: `Backups/2026-12-18/v5-before-type/`.

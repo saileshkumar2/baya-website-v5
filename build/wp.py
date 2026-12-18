@@ -16,10 +16,15 @@ SITE = os.path.join(W, 'site-v5'); THEME = os.path.join(SITE, 'wp-content/themes
 OUT = os.path.join(THEME, 'assets/v5')
 BASE = 'http://127.0.0.1:9401'
 PAGES = ['index', 'technology', 'products', 'markets', 'resources', 'news', 'company', 'careers', 'customer-support', 'contact']
+# change 18: the industry-data pages behind the Home trend cards (built by content.py; created by the setup screen)
+TREND_PAGES = {'interconnect-complexity': 'Interconnect Complexity', 'silicon-time-to-market': 'Silicon Time to Market',
+               'first-silicon-success': 'First-Silicon Success'}
+PAGES += list(TREND_PAGES)
 
 # proposal slug -> existing WP page id (None = create). index takes over the current front page.
 WP_PAGE = {'index': 2875, 'technology': 2168, 'products': 2808, 'markets': 1936, 'resources': 2615, 'news': None,
-           'company': None, 'careers': 2840, 'customer-support': 2827, 'contact': 2592}
+           'company': None, 'careers': 2840, 'customer-support': 2827, 'contact': 2592,
+           'interconnect-complexity': None, 'silicon-time-to-market': None, 'first-silicon-success': None}
 # 4.0 pages the proposal folds into sections: drafted, then 301 to the section (one hop).
 FOLD = {
     '/weaveip/': '/products/#weaveip', '/non-coherent-fabric/': '/products/#calico', '/coherent-fabric/': '/products/#cashmere',
@@ -105,7 +110,7 @@ def setup_spec(meta):
     """v5-setup.json for the theme's Tools → Baya v5 setup screen (inc/v5-setup.php): the same page plan as pages(), run inside WordPress."""
     paths = {v: k for k, v in {k: k.strip('/').split('/')[-1] for k in FOLD}.items()}
     spec = {'pages': [{'slug': p, 'id': WP_PAGE[p], 'wp_slug': 'home-next' if p == 'index' else p,
-                       'name': {'index': 'Home', 'customer-support': 'Customer Support'}.get(p, p.title()),
+                       'name': {'index': 'Home', 'customer-support': 'Customer Support', **TREND_PAGES}.get(p, p.title()),
                        'seo_title': meta[p]['title'], 'seo_desc': meta[p]['desc']} for p in PAGES],
             'fold': [{'id': i, 'slug': FOLD_SLUGS[i], 'path': paths.get(FOLD_SLUGS[i], '/' + FOLD_SLUGS[i] + '/')} for i in FOLD_IDS]}
     json.dump(spec, open(os.path.join(THEME, 'v5-setup.json'), 'w'), indent=1)
@@ -117,7 +122,7 @@ def pages(meta):
         t = meta[p]['title']
         short = re.sub(r'\s*\|\s*Baya Systems$', '', t)
         spec.append({'slug': p, 'id': WP_PAGE[p], 'wp_slug': 'home-next' if p == 'index' else p,
-                     'name': {'index': 'Home', 'customer-support': 'Customer Support'}.get(p, p.title()),
+                     'name': {'index': 'Home', 'customer-support': 'Customer Support', **TREND_PAGES}.get(p, p.title()),
                      'seo_title': t, 'seo_desc': meta[p]['desc']})
     php = '$spec = json_decode(' + repr(json.dumps(spec)) + ', true);\n' + r'''
 $fold = json_decode(''' + repr(json.dumps(FOLD_IDS)) + r''', true);
