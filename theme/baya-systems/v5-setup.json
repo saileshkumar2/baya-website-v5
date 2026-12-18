@@ -30,7 +30,7 @@
    "wp_slug": "markets",
    "name": "Markets",
    "seo_title": "Markets | Baya Systems",
-   "seo_desc": "Baya Systems fabric IP and design software for data center, AI acceleration, infrastructure, automotive and physical AI, and IoT."
+   "seo_desc": "Baya Systems fabric IP and AI-first design software for data center, AI acceleration, graphics, networking and telecom, automotive and physical AI, medical, and IoT and edge."
   },
   {
    "slug": "resources",
@@ -79,6 +79,30 @@
    "name": "Contact",
    "seo_title": "Contact | Baya Systems",
    "seo_desc": "Contact Baya Systems for product inquiries, partnerships, sales, press and support."
+  },
+  {
+   "slug": "interconnect-complexity",
+   "id": null,
+   "wp_slug": "interconnect-complexity",
+   "name": "Interconnect Complexity",
+   "seo_title": "Interconnect Complexity: Industry Data | Baya Systems",
+   "seo_desc": "Six major interconnect specifications in eight months, PCIe doubling every three years and UCIe revised yearly: the data behind rising SoC and chiplet interconnect complexity."
+  },
+  {
+   "slug": "silicon-time-to-market",
+   "id": null,
+   "wp_slug": "silicon-time-to-market",
+   "name": "Silicon Time to Market",
+   "seo_title": "Silicon Time to Market: Industry Data | Baya Systems",
+   "seo_desc": "AI silicon now ships on a yearly clock. NVIDIA, AMD and hyperscaler roadmaps, shrinking design cycles and the cost of being late: the data behind chip time to market."
+  },
+  {
+   "slug": "first-silicon-success",
+   "id": null,
+   "wp_slug": "first-silicon-success",
+   "name": "First-Silicon Success",
+   "seo_title": "First-Silicon Success: Industry Data | Baya Systems",
+   "seo_desc": "Only 5% of IC/ASIC projects reached first-silicon success in 2026, down from about 30% over two decades. The data, the causes and what it means for chip design."
   }
  ],
  "fold": [
