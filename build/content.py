@@ -117,6 +117,13 @@ ASSURE = ('<div class="assure rv"><span class="tag">Behind every design</span><u
 
 def home(html):
     w = ' [index]'
+    # 30-second story: the film is about what Baya brings (problem, Baya, unify, scale, software, hardened IP, outcomes)
+    html = rep(html, '<h2 class="rv d1">Data movement decides<br><span class="grad">what your silicon can do.</span></h2>',
+               '<h2 class="rv d1">What Baya brings<br><span class="grad">to your silicon.</span></h2>', where=w)
+    # NeuraScale band between Products and Markets removed (19 Dec 2026, user): no single product is singled out on Home
+    a = html.index('<section style="padding-top:20px"><div class="wrap"><a href="products.html#neurascale" class="card rv"')
+    b = html.index('</section>', a) + len('</section>')
+    html = html[:a] + html[b:].lstrip('\n')
     # B: hero lead
     html = rep(html, 'Silicon-proven fabric IP and AI-first system software that take SoC and chiplet connectivity from concept to design to deployment.</p>',
                'Silicon-proven fabric IP and AI-first system software that move data between compute, memory and accelerators, '
@@ -189,7 +196,7 @@ def card_for(html, product, tag):
 def market_section(html, id_, pc, rev, ico, kind, h2, lead, chips, products, feats):
     cards = ''.join(card_for(html, p, id_) for p in products)
     return ('<section id="%s" class="psec" style="--pc:var(--%s);--acc:var(--%s)"><div class="wrap">\n'
-            '  <div class="phead%s" style="align-items:start">\n'
+            '  <div class="phead%s" style="align-items:center">\n'
             '    <div><div class="feat rv" style="padding:0;overflow:visible"><div class="ico" style="width:54px;height:54px">%s</div></div>'
             '<span class="pkind rv">%s</span><h2 class="rv d1">%s</h2><p class="lead rv d2">%s</p>\n'
             '      <div class="chips rv d3" style="margin-top:22px">%s</div></div>\n'
@@ -407,7 +414,33 @@ def source(slug):
     return rep(html, '<body data-page="technology">', '<body data-page="%s">' % slug, where=' [%s]' % slug)
 
 
+# ---------- E: vertical alignment (19 Dec 2026, user) ----------
+# Every left/right pair centres vertically. The zip pins some of them to the top inline (Markets sections, Company and
+# Careers splits, Contact); those inline values change here, and content.css centres the heading/lead pairs (.split-head).
+def align(page, html):
+    w = ' [%s align]' % page
+    html = re.sub(r'(<div class="(?:split|phead)(?: rev)?" style="[^"]*?)align-items:start', r'\1align-items:center', html)
+    if page == 'contact':
+        html = rep(html, '<div class="g2" style="grid-template-columns:1.25fr 1fr;align-items:start">',
+                   '<div class="g2" style="grid-template-columns:1.25fr 1fr;align-items:center">', where=w)
+    if page == 'news':
+        html = rep(html, '<section id="newsletters" class="psec"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;',
+                   '<section id="newsletters" class="psec"><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;', where=w)
+    return html
+
+
+# Technology > "Same SoC, two ways to connect it": the meter labels swap text with the toggle and wrapped to a different
+# number of lines, so the box (and everything below it) jumped. Two invisible copies, one per wording, share the label's
+# grid cell, so the box always takes the taller wording's height (19 Dec 2026, user).
+def unify_steady(html):
+    html, n = re.subn(r'(<div class="l" data-ml data-sep="([^"]*)" data-uni="([^"]*)">[^<]*</div>)',
+                      r'\1<div class="l l-sz" aria-hidden="true">\2</div><div class="l l-sz" aria-hidden="true">\3</div>', html)
+    assert n == 4, 'content.py [technology]: unify labels: %d' % n
+    return html
+
+
 def apply(page, html):
     html = nav_footer(html, page)
     fn = {'index': home, 'markets': markets, 'products': products, 'technology': technology, 'company': company}.get(page)
-    return fn(html) if fn else html
+    html = align(page, fn(html) if fn else html)
+    return unify_steady(html) if page == 'technology' else html
