@@ -121,16 +121,16 @@ add_action( 'template_redirect', function () {
 // list read this (inc/seo.php), so each product keeps a citable URL (/products/#anchor) now that it has no page of its own.
 function baya_v5_products() {
 	return [
-		'weaveip'      => [ 'Product', 'WeaveIP', 'Silicon-proven system IP for the best PPA.' ],
+		'weaveip'      => [ 'Product', 'WeaveIP', 'Silicon-proven, formally verified system IP for on-chip fabrics.' ],
 		'calico'       => [ 'Product', 'Calico', 'Non-coherent fabric IP: a high-bandwidth SoC backbone.' ],
 		'cashmere'     => [ 'Product', 'Cashmere', 'Cache-coherent fabric IP: multi-level coherency at scale.' ],
 		'chiffon-ai'   => [ 'Product', 'Chiffon-AI', 'Custom-protocol AI fabric IP: your protocol, AI multicast built in.' ],
 		'neurascale'   => [ 'Product', 'NeuraScale', 'Scale-up/out switch fabric: non-blocking AI switching.' ],
 		'd2d-ip'       => [ 'Product', 'D2D IP', 'Die-to-die chiplet IP: every protocol over one UCIe link.' ],
 		'hardened'     => [ 'Product', 'Hardened Fabric', 'Hardened fabric solution, hardened in your node and flow.' ],
-		'weaverpro'    => [ 'SoftwareApplication', 'WeaverPro', 'AI-first system software for the fastest time to market.' ],
+		'weaverpro'    => [ 'SoftwareApplication', 'WeaverPro', 'AI-assisted system software, from spec to verified SoC.' ],
 		'fabricstudio' => [ 'SoftwareApplication', 'FabricStudio', 'Fabric architecture and design: spec to WeaveIP, deadlock-free.' ],
 		'cachestudio'  => [ 'SoftwareApplication', 'CacheStudio', 'Cache and memory architecture from real workloads.' ],
-		'systemstudio' => [ 'SoftwareApplication', 'SystemStudio', 'AI-first SoC integration: specs to a verified SoC at AI speed.' ],
+		'systemstudio' => [ 'SoftwareApplication', 'SystemStudio', 'AI-first SoC integration: from specs to a verified SoC.' ],
 	];
 }

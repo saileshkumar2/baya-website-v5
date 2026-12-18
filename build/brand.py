@@ -829,6 +829,7 @@ def build():
         html = kpi_words(html)            # change 5 (word KPIs stay Poppins)
         if CONTENT:                       # change 18 (r9): titles only, no eyebrows (content.titles)
             html = content.titles(p, html)
+            html = content.voice(p, html)   # r10: one neutral voice (content.voice)
         if RECOLOR:
             html = protect_data(html, brand_colours)   # change 6 (never inside data: URIs)
         open(os.path.join(DIST, p + '.html'), 'w').write(html)

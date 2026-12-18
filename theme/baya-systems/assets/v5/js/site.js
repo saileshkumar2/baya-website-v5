@@ -41,7 +41,7 @@ $$('[data-tabs]').forEach(g=>{const tabs=$$('[data-t]',g),root=g.closest('[data-
 
 /* PPI flow toggle */
 $$('[data-ppi]').forEach(w=>{const data={soft:{n:2,best:'Best for teams with physical-design capacity who want to own implementation.',list:['Configurable, human-readable RTL from the silicon-proven IP library','Integration and verification collateral, with simulation models and scripts','PD collateral: floorplan guidance, placement and DEF','Full control over implementation']},
-  ppi:{n:7,best:'Best for fastest time to market and best PPA, with your team focused on differentiating logic.',list:['Everything in soft IP, plus a fully hardened fabric in your node and libraries','Power grid, clock tree and scan inserted; placed, routed and timing-closed','Customized to your process and backend flow, ready to integrate','Hardened by the team that designed the micro-architecture']}};
+  ppi:{n:7,best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.',list:['Everything in soft IP, plus a fully hardened fabric in your node and libraries','Power grid, clock tree and scan inserted; placed, routed and timing-closed','Customized to your process and backend flow, ready to integrate','Hardened by the team that designed the micro-architecture']}};
   let cur='ppi',auto=null,tid=[];
   const set=(m,first)=>{cur=m;const d=data[m];$$('.pills button',w).forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.classList.remove('tick')});
     tid.forEach(clearTimeout);tid=[];const fbs=$$('.fb',w);
@@ -303,7 +303,7 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    if(t>o.logoAt){const img=getImg(o.logo||'logo.webp');const a=eo(cl((t-o.logoAt-.2)/.5));if(img.complete&&img.naturalWidth){const w=Math.min(W*.24,300),h=w*img.height/img.width;c.globalAlpha=a;c.drawImage(img,W/2-w/2,H*.66,w,h);c.globalAlpha=1}lab(c,o.tag||'bayasystems.com',W/2,H*.9,13*u,'#0086FF','center',a)}}
 };
 const FILMS={
- overview:[{d:2900,v:'compute'},{d:2700,v:'memory'},{d:2800,v:'energy'},{d:2900,v:'paths'},{d:2600,v:'clock'},{d:3300,v:'reveal'},{d:3000,v:'unify'},{d:3000,v:'scale'},{d:3200,v:'code'},{d:2900,v:'harden'},{d:3800,v:'slam',o:{words:['Fastest TTM.','Best PPA.','Zero risk.'],logoAt:2.1}}],
+ overview:[{d:2900,v:'compute'},{d:2700,v:'memory'},{d:2800,v:'energy'},{d:2900,v:'paths'},{d:2600,v:'clock'},{d:3300,v:'reveal'},{d:3000,v:'unify'},{d:3000,v:'scale'},{d:3200,v:'code'},{d:2900,v:'harden'},{d:3800,v:'slam',o:{words:['Faster design.','Efficient silicon.','Proven fabric.'],logoAt:2.1}}],
  fabric:[{d:3000,v:'unify'},{d:2900,v:'transport'},{d:2800,v:'grow'},{d:2700,v:'correct'},{d:3600,v:'slam',o:{words:['One fabric.','+66% performance.','−33% area.'],logoAt:2.1,logo:'weaveip.webp',tag:'WeaveIP · system IP'}}],
  weaverpro:[{d:3200,v:'code'},{d:2900,v:'analyze'},{d:3100,v:'sysmodel'},{d:3600,v:'slam',o:{words:['CacheStudio.','FabricStudio.','SystemStudio.'],logoAt:2.1,logo:'weaverpro.webp',tag:'WeaverPro · system software'}}]
 };

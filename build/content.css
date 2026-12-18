@@ -173,3 +173,5 @@
 .psec.mk .wp-tools .lockup.sm img{width:16px;height:16px}
 @media (max-width:760px){.psec.mk .mk-prods>.card.hov{grid-template-columns:92px 1fr!important;gap:14px!important}
   .psec.mk .mk-prods>.card.hov>div:first-child{display:block!important}}
+/* r10: the pillar row (logo · badge · facts) wraps on phones */
+@media (max-width:760px){div:has(>.pillar-badge){flex-wrap:wrap;row-gap:10px}div:has(>.pillar-badge)>.tag{flex-basis:100%;white-space:normal}}

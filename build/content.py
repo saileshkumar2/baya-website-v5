@@ -470,11 +470,11 @@ G_ONE = ('<svg class="sg" viewBox="0 0 60 36" aria-hidden="true"><g fill="none" 
          '<circle cx="8" cy="18" r="2.4"/><circle cx="30" cy="18" r="2.4"/><circle cx="52" cy="18" r="2.4"/>'
          '<circle cx="8" cy="30" r="2.4"/><circle cx="30" cy="30" r="2.4"/><circle cx="52" cy="30" r="2.4"/></g></svg>')
 SHIFT_COLS = [
-    ('Best PPA', 'Duplicated wires, fragmented bandwidth, bridged hops',
+    ('Performance, power, area', 'Duplicated wires, fragmented bandwidth, bridged hops',
      'Shared wires, direct paths', '66% higher performance · 33% lower area'),
-    ('Zero risk', 'Deadlock analysis for every fabric, and again for every bridge',
+    ('Correctness', 'Deadlock analysis for every fabric, and again for every bridge',
      'Correct by construction', 'Deadlock-free · key algorithms formally verified'),
-    ('Fastest TTM', 'An integration per fabric, and a new fabric per new standard',
+    ('Time to market', 'An integration per fabric, and a new fabric per new standard',
      'One fabric, every protocol', 'One SystemStudio flow · PD-aware · hardened option'),
 ]
 SHIFT = ('<div class="card shift mt-s rv" aria-label="What one fabric changes">'
@@ -559,7 +559,12 @@ def apply(page, html):
 # ---------- The Baya Platform: the 30-second film ends on the same words as the closing banner ----------
 def js(src):
     assert src.count("'Reduced risk.'") == 1, 'content.py [site.js]: film words changed in src'
-    return src.replace("'Reduced risk.'", "'Zero risk.'")
+    old = "words:['Fastest TTM.','Best PPA.','Reduced risk.']"
+    assert src.count(old) == 1, 'content.js: film closing words moved'
+    src = src.replace(old, "words:['Faster design.','Efficient silicon.','Proven fabric.']")   # r10: neutral voice
+    old = "best:'Best for fastest time to market and best PPA, with your team focused on differentiating logic.'"
+    assert src.count(old) == 1, 'content.js: hardened-fabric chooser text moved'
+    return src.replace(old, "best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.'")
 
 
 # ---------- r9: no eyebrows. The small label above each title goes; where it carried meaning, the title says it ----------
@@ -609,3 +614,237 @@ def titles(page, html):
     for old, new in RETITLE.get(page, []):
         html = rep(html, old, new, where=' [titles:%s]' % page)
     return EYEBROW.sub('', html)
+
+
+# ---------- r10: one neutral voice ----------
+# Plain description of what the products are and do; no superlatives ("best", "fastest", "zero risk",
+# "world-class", "industry-first", "perfect"), no slogans as section titles, no sales imperatives.
+# Product and technology sections keep descriptive sentence titles; corporate and content sections
+# (Company, Careers, News, Resources, Contact) use plain labels. Every closing band uses the same title.
+# Matches whole elements by their visible text, after every other change.
+_TAGS = re.compile(r'<(h1|h2|h3|h4|p|li|small|span|b)\b[^>]*>')
+
+
+def _plain(x):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', x.replace('<br>', ' / '))).strip()
+
+
+def retext(html, old, new, n=1, where=''):
+    """Replace the inner HTML of every h1-h4/p/li/small/span/b whose visible text is exactly `old` (n of them)."""
+    hits = []
+    for m in _TAGS.finditer(html):
+        end = html.find('</%s>' % m.group(1), m.end())
+        if end > 0 and _plain(html[m.end():end]).replace(' / ', ' ') == old.replace(' / ', ' '):   # line breaks don't count
+            hits.append((m.end(), end))
+    if (n is None and not hits) or (n is not None and len(hits) != n):
+        raise SystemExit('content.py [voice%s]: expected %s element(s) reading %r, found %d' % (where, n, old[:80], len(hits)))
+    for a, b in reversed(hits):
+        html = html[:a] + new + html[b:]
+    return html
+
+
+CLOSE_H2 = 'Discuss your design<br><span class="grad">with our engineers.</span>'
+VOICE_ALL = [  # nav, mega menu and footer: on every page
+    ('WeaveIP delivers the best PPA with zero risk, as soft IP or a hardened fabric solution. WeaverPro delivers the fastest TTM at AI speed, from spec to verified SoC.',
+     'WeaveIP is silicon-proven system IP, as soft IP or a hardened fabric solution. WeaverPro is AI-assisted system software, from spec to verified SoC.'),
+    ('Best PPA and zero risk', 'Silicon-proven system IP'),
+    ('Fastest TTM at AI speed', 'AI-assisted system software'),
+]
+VOICE_RAW = {'products': [('Best PPA and scale', 'PPA and scale')]}   # segment table cells
+VOICE = {
+    'index': [
+        ('The connectivity platform for every silicon.',
+         'Fabric IP and design software<br><span class="grad">for SoCs and chiplets.</span>'),
+        ('Any requirement. One platform. Silicon-proven fabric IP and AI-first system software that move data between compute, memory and accelerators, for next-generation AI and every SoC and chiplet design, from concept to deployment.',
+         'Baya Systems develops fabric IP and system software that move data between compute, memory and accelerators in SoC and '
+         'chiplet designs, from architecture to tape-out.'),
+        ('What Baya brings / to your silicon.', 'Our story,<br><span class="grad">in 30 seconds.</span>'),
+        ('Deep technology / you can depend on.', 'Interconnect technology,<br><span class="grad">proven in silicon.</span>'),
+        ('Proven fabric solutions for the most efficient, scalable data connectivity, with deep, proprietary interconnect know-how built in by a team behind many generations of successful interconnects. Proven on customer silicon, test chips and emulation, every key algorithm formally verified, and backed by passionate experts from concept to tape-out.',
+         "Baya's fabric technology comes from a team that has designed many generations of on-chip interconnects. It is proven on "
+         'customer silicon, test chips and emulation, its key algorithms are formally verified, and our engineers support each '
+         'design from concept to tape-out.'),
+        ('Fastest time to market', 'Shorter time to market'),
+        ('Best-in-class PPA', 'Performance, power and area'),
+        ('Proven, not promised', 'Verified and proven'),
+        ('Why you can depend on it', 'How it is validated'),
+        ('Generations of interconnect expertise', 'Generations of interconnect design'),
+        ('Experts with you from concept to tape-out', 'Engineering support from concept to tape-out'),
+        ('An acceleration layer / on deep technology.', 'AI as the interface<br>to proven technology.'),
+        ('WeaveIP for best PPA and zero risk. WeaverPro for fastest TTM at AI speed. Silicon-proven, formally verified fabric IP optimized for your workload, floorplan and node. System software with an AI layer that takes you from spec to verified SoC in a fraction of the time. Use either, or both together.',
+         '<b style="color:var(--text)">WeaveIP</b> is silicon-proven, formally verified fabric IP, optimized for each workload, '
+         'floorplan and node. <b style="color:var(--text)">WeaverPro</b> is system software with an AI layer that shortens the '
+         'path from specification to verified SoC. Each can be used on its own or together.'),
+        ('Best PPA · Zero risk', 'System IP'),
+        ('Fastest TTM · AI speed', 'System software'),
+        ('Specs to a verified SoC at AI speed.', 'From specs to a verified SoC.'),
+        ('Datacenter to edge, / one fabric foundation.', 'From data center<br><span class="grad">to edge.</span>'),
+        ('Fastest TTM. Best PPA. Zero risk.', CLOSE_H2),
+        ("WeaverPro + WeaveIP: the connectivity platform for every system, at every design step, with our experts beside you from concept to tape-out. Tell us what you're building.",
+         'Tell us about your protocols, scale and process node, and we will walk through how WeaveIP and WeaverPro apply to your system.'),
+    ],
+    'products': [
+        ('The Baya Platform. / Best PPA. Fastest TTM.', 'The Baya Platform.<br><span class="grad">System IP and system software.</span>'),
+        ('WeaveIP delivers the best PPA with zero risk: silicon-proven, formally verified system IP. WeaverPro delivers the fastest TTM at AI speed: system software with an AI layer, from spec to verified SoC. Use either on its own, or both, from concept to silicon.',
+         'Two product lines for on-chip connectivity. WeaveIP is silicon-proven, formally verified system IP. WeaverPro is system '
+         'software with an AI layer, from specification to verified SoC. Each can be used on its own or together.'),
+        ('Silicon-proven fabric IP. / Best PPA, zero risk.', 'Silicon-proven fabric IP.<br><span class="grad">Soft or hardened.</span>'),
+        ('Industry-first multi-level coherency: coherent clusters nest inside a second coherency level, scaling across clusters, sockets and chiplets. CHI, AXI and ACE-Lite agents share one fabric with a built-in system-level cache, QoS, RAS and security. Arm CHI-E, CHI-F and CHI-G compatible.',
+         'Multi-level coherency: coherent clusters nest inside a second coherency level, scaling across clusters, sockets and chiplets. '
+         'CHI, AXI and ACE-Lite agents share one fabric with a built-in system-level cache, QoS, RAS and security. Arm CHI-E, CHI-F and CHI-G compatible.'),
+        ('Non-blocking switch fabric IP for AI scale-up and scale-out. A distributed array of replicated, hardened tiles replaces the monolithic crossbar: low latency, mathematically proven non-blocking switching and perfect fairness, with UALink, Ultra Ethernet, UCIe and AMBA ports.',
+         'Non-blocking switch fabric IP for AI scale-up and scale-out. A distributed array of replicated, hardened tiles replaces the '
+         'monolithic crossbar: low latency, mathematically proven non-blocking switching and a fairness index of 1, with UALink, '
+         'Ultra Ethernet, UCIe and AMBA ports.'),
+        ('Tightest loaded latency', 'Low loaded latency'),
+        ('Perfect fairness: index = 1', 'Fairness index = 1'),
+        ('One software platform. / Fastest TTM at AI speed.', 'One software platform.<br><span class="grad">Three design steps.</span>'),
+        ('From spec to WeaveIP, / with AI at your side.', 'From spec to WeaveIP,<br><span class="grad">with AI assistance.</span>'),
+        ('SoC integration / at AI speed.', 'SoC integration,<br><span class="grad">from the spec.</span>'),
+        ('Turn specs and PRDs into verified SoCs fast, then drive verification, emulation, physical design and signoff. One executable model; every view generated. AI proposes, Python executes, and every change is validated continuously, with WeaveIP or any fabric.',
+         'Turn specs and PRDs into a verified SoC, then drive verification, emulation, physical design and signoff. One executable '
+         'model; every view generated. AI proposes, Python executes, and every change is validated continuously, with WeaveIP or any fabric.'),
+        ('Build on proven silicon. Design at AI speed.', CLOSE_H2),
+        ("Tell us your protocols, scale and node. We'll show you WeaveIP and WeaverPro on your architecture, and stay with you through tape-out.",
+         'Tell us about your protocols, scale and process node, and we will walk through WeaveIP and WeaverPro on your architecture.'),
+    ],
+    'technology': [
+        ('One software-defined fabric for coherent, non-coherent and custom traffic, from a single die to 256 chiplets: the data movement that next-generation AI architectures depend on. Less guesswork, less risk, less silicon.',
+         'One software-defined fabric for coherent, non-coherent and custom traffic, from a single die to 256 chiplets.'),
+        ('Built for the hardest systems in silicon.', 'The technology behind the fabric.'),
+        ('Software-based analysis and optimization guarantee performance on target workloads, with headroom for future ones.',
+         'Software-based analysis and optimization check performance on target workloads, with headroom for future ones.'),
+        ('Industry-first multi-level coherent fabric IP for UMA, NUMA or sub-NUMA systems.', 'Multi-level coherent fabric IP for UMA, NUMA or sub-NUMA systems.'),
+        ('Functional safety, certified', 'Functional safety'),
+        ('Experts on your team', 'Engineering support'),
+        ('A passionate team with generations of interconnect technology behind it, with you from concept to tape-out.',
+         'Engineers with generations of interconnect design experience support each design from concept to tape-out.'),
+        ('See what one fabric can do for your system.', CLOSE_H2),
+        ("Bring your workloads, protocols and floorplan. We'll show you the fabric.",
+         'Share your workloads, protocols and floorplan, and we will walk through a fabric for them.'),
+    ],
+    'markets': [
+        ('As SoCs and chiplet systems scale, efficient data movement across compute, memory, accelerators and I/O becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment, from the AI data center and telecom networks to vehicles and the edge.',
+         'As SoCs and chiplet systems scale, data movement across compute, memory, accelerators and I/O becomes a central design '
+         "problem. Baya's fabric IP and design software are used from the AI data center and telecom networks to vehicles and the edge."),
+        ("When CPUs, GPUs, memory and networking can't move data fast enough, expensive compute sits idle. Baya keeps it busy, from a server SoC to rack-scale AI.",
+         "When CPUs, GPUs, memory and networking can't move data fast enough, compute sits idle. Baya's fabrics connect it, from a server SoC to rack-scale AI."),
+        ('Moving data / at the speed of AI.', 'Moving data<br><span class="grad">inside AI accelerators.</span>'),
+        ("Utilization, not peak FLOPS, sets AI performance, and utilization depends on moving data. Baya doesn't build AI chips: we remove the connectivity bottlenecks inside them.",
+         "Utilization, not peak FLOPS, sets AI performance, and utilization depends on moving data. Baya doesn't build AI chips; "
+         'its fabrics connect the compute, memory and accelerators inside them.'),
+        ('Every pixel, / fed on time.', 'Sustained bandwidth<br><span class="grad">for graphics.</span>'),
+        ('Predictable latency, / packet after packet.', 'Predictable latency<br><span class="grad">for network silicon.</span>'),
+        ('Big intelligence. / Tiny power budget.', 'Edge AI<br><span class="grad">in tight power budgets.</span>'),
+    ],
+    'company': [
+        ('Weaving the foundation / of intelligent compute.', 'About <span class="grad">Baya Systems.</span>'),
+        ('Baya Systems builds the connectivity platform for every silicon: WeaveIP system IP and WeaverPro system software, taking SoC and chiplet data movement from concept to design to deployment.',
+         'Baya Systems develops WeaveIP system IP and WeaverPro system software for data movement in SoC and chiplet designs. '
+         'The company is headquartered in Santa Clara, with offices in Austin, Cambridge and Bengaluru.'),
+        ('AI and HPC systems combine CPUs, GPUs, accelerators and memory, putting enormous pressure on scalability, data movement, power, cost and software. Chiplets enable modular reuse but bring new integration problems that demand intelligent, scalable fabric. We make that connectivity fast to design, efficient in silicon and right the first time. Our team has built many generations of successful interconnect technology over decades, and every customer gets that team behind their design, from concept to tape-out.',
+         '<b style="color:var(--text)">Taming the complexity of next-generation design.</b> '
+         'AI and HPC systems combine CPUs, GPUs, accelerators and memory, which puts pressure on scalability, data movement, power, '
+         'cost and software. Chiplets enable modular reuse but bring new integration problems. We aim to make that connectivity '
+         'fast to design, efficient in silicon and right the first time. Our team has designed many generations of interconnect '
+         'technology and supports each customer design from concept to tape-out.'),
+        ("Built by people who've built this before.", 'Leadership'),
+        ('The team behind generations of industry-defining on-chip networks.', 'The team behind many generations of on-chip networks.'),
+        ('Our mission: taming the complexity / of next-generation design.', 'Our mission'),
+        ('A board of industry legends.', 'Board of directors'),
+        ('Backed by top-tier venture and strategic investors.', 'Investors'),
+        ('Built on open standards, with partners across the stack.', 'Partner ecosystem'),
+        ('Solve the defining / problem in compute.', 'Careers'),
+        ('Frontier semiconductor work, world-class peers, merit-based promotion.', 'Semiconductor work at the frontier, experienced colleagues and merit-based promotion.'),
+        ('Four offices. Three continents.', 'Offices'),
+        ('Quality, by design.', 'Quality'),
+        ('Help weave the future of intelligent compute.', 'Work with us'),
+        ('Join the team, or partner with us.', 'Join the team, or partner with Baya Systems.'),
+    ],
+    'careers': [
+        ('Learn from engineers who have built generations of industry-defining interconnects.',
+         'Learn from engineers who have built many generations of on-chip interconnects.'),
+        ('Weave the future / of intelligent compute.', 'Careers at <span class="grad">Baya Systems.</span>'),
+        ('Join the team building the connectivity platform behind the next generation of AI and compute silicon. Hard problems, world-class peers, and work that ships in real chips.',
+         'Join the team developing connectivity technology for AI and compute silicon: hard technical problems, experienced '
+         'colleagues and work that ships in production chips.'),
+        ('Ambitious work. / Good people.', 'Life at Baya'),
+        ('Do the best work / of your career.', 'Why join Baya'),
+        ('The defining problem', 'A central problem'),
+        ('World-class peers', 'Experienced colleagues'),
+        ('World-class peers and mentors', 'Experienced colleagues and mentors'),
+        ('Six values. / Every day.', 'Our values'),
+        ('We take care / of our people.', 'Benefits and wellbeing'),
+        ('Where great silicon / gets made.', 'Around the offices'),
+        ('Find your place / on the team.', 'Teams'),
+        ('A hiring process that is / simple, human and quick.', 'Hiring process'),
+        ('Four offices. / Three continents.', 'Offices'),
+        ('Ready to build what’s next?', 'Open roles'),
+    ],
+    'news': [
+        ('Press releases.', 'Press releases'),
+        ('Baya in the press.', 'In the news'),
+        ('Monthly newsletters.', 'Newsletters'),
+        ('Meet Baya around the world.', 'Events'),
+        ('Recognized across the industry.', 'Awards and recognition'),
+    ],
+    'resources': [
+        ('Blogs, white papers, webinars, videos and podcasts from the team building the connectivity platform for every silicon.',
+         'Blogs, white papers, webinars, videos and podcasts from the Baya Systems team.'),
+        ('Blog: perspectives from the team.', 'Blog'),
+        ('White papers: deep dives, with the data.', 'White papers'),
+        ('Webinars with our engineers.', 'Webinars'),
+        ('Watch Baya in motion.', 'Videos'),
+        ('Tech Threads: / Weaving the Intelligent Future.', 'Podcast: Tech Threads'),
+        ('A glossary of on-chip fabric.', 'Glossary'),
+    ],
+    'contact': [
+        ("Let's build / something great.", 'Contact <span class="grad">Baya Systems.</span>'),
+        ('Visit us.', 'Offices'),
+    ],
+    'customer-support': [
+        ("We're here / to help.", 'Customer <span class="grad">support.</span>'),
+        ('Technical issues, integration troubleshooting, product feedback or information requests: our team responds promptly through the Baya support portal.',
+         'Technical issues, integration troubleshooting, product feedback or information requests: our team responds through the Baya support portal.'),
+    ],
+    'first-silicon-success': [
+        ('Make the fabric / the part you can trust.', 'Reducing risk<br><span class="grad">in the fabric.</span>'),
+        ("The on-chip fabric touches every block on the die, so it is the one piece of the design you most need to be right. Baya's fabric is built and delivered so you can depend on it.",
+         'The on-chip fabric touches every block on the die, so it is a part of the design that must be right. Here is how Baya builds and validates its fabric.'),
+        ('Experts behind you', 'Engineering support'),
+        ('A passionate team of architects and applications engineers customizes and supports your fabric from concept to tape-out.',
+         'Architects and applications engineers customize and support each fabric from concept to tape-out.'),
+        ('Bet your tape-out on a proven fabric.', CLOSE_H2),
+        ('Tell us your protocols, scale and node. Our architects will show you WeaveIP on your design, emulated with your traffic.',
+         'Tell us about your protocols, scale and process node, and our architects will walk through WeaveIP on your design, emulated with your traffic.'),
+    ],
+    'interconnect-complexity': [
+        ("Bring your protocols. We'll bring the fabric.", CLOSE_H2),
+        ('Tell us which standards your design must carry today and tomorrow. Our architects will show you one fabric for all of them.',
+         'Tell us which standards your design must carry, now and in future versions, and our architects will walk through one fabric for all of them.'),
+    ],
+    'silicon-time-to-market': [
+        ('Take months out / of every design step.', 'Shortening<br><span class="grad">each design step.</span>'),
+        ('Ship on the yearly clock.', CLOSE_H2),
+        ('Tell us your next tape-out date. Our architects will show you how WeaverPro and WeaveIP take months out of the schedule.',
+         'Tell us your next tape-out date, and our architects will walk through where WeaverPro and WeaveIP can shorten the schedule.'),
+    ],
+}
+TITLE_TAGS = {
+    'index': ('Baya Systems | The Connectivity Platform for Every Silicon', 'Baya Systems | Fabric IP and Design Software for SoCs and Chiplets'),
+}
+
+
+def voice(page, html):
+    for old, new in VOICE_ALL:
+        html = retext(html, old, new, n=None, where=':all')
+    for old, new in VOICE.get(page, []):
+        html = retext(html, old, new, where=':' + page)
+    for old, new in VOICE_RAW.get(page, []):
+        html = rep(html, old, new, n=None, where=' [voice:raw]')
+    html = html.replace('Talk to an expert', 'Contact us')
+    if page in TITLE_TAGS:
+        html = rep(html, *TITLE_TAGS[page], n=None, where=' [voice:title]')
+    html = html.replace('The connectivity platform for every silicon, from concept to design to deployment.',
+                        'Fabric IP and design software for SoC and chiplet data movement, from architecture to tape-out.')
+    return html
