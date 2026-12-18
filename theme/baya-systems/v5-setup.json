@@ -84,9 +84,9 @@
    "slug": "interconnect-complexity",
    "id": null,
    "wp_slug": "interconnect-complexity",
-   "name": "Interconnect Complexity",
-   "seo_title": "Interconnect Complexity: Industry Data | Baya Systems",
-   "seo_desc": "Six major interconnect specifications in eight months, PCIe doubling every three years and UCIe revised yearly: the data behind rising SoC and chiplet interconnect complexity."
+   "name": "Protocol Complexity",
+   "seo_title": "Protocol Complexity: Industry Data | Baya Systems",
+   "seo_desc": "17 protocol releases in 20 months, from AMBA AXI and CHI to UCIe, PCIe, CXL, UALink, Ultra Ethernet, scale-up Ethernet and NVLink: the data behind rising SoC and chiplet interconnect complexity."
   },
   {
    "slug": "silicon-time-to-market",

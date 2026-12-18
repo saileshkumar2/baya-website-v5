@@ -40,8 +40,8 @@
   "desc": "Contact Baya Systems for product inquiries, partnerships, sales, press and support."
  },
  "interconnect-complexity": {
-  "title": "Interconnect Complexity: Industry Data | Baya Systems",
-  "desc": "Six major interconnect specifications in eight months, PCIe doubling every three years and UCIe revised yearly: the data behind rising SoC and chiplet interconnect complexity."
+  "title": "Protocol Complexity: Industry Data | Baya Systems",
+  "desc": "17 protocol releases in 20 months, from AMBA AXI and CHI to UCIe, PCIe, CXL, UALink, Ultra Ethernet, scale-up Ethernet and NVLink: the data behind rising SoC and chiplet interconnect complexity."
  },
  "silicon-time-to-market": {
   "title": "Silicon Time to Market: Industry Data | Baya Systems",

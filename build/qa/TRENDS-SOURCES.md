@@ -89,3 +89,30 @@ The pages paraphrase their sources and quote none of them verbatim.
 **Cited as "a widely cited McKinsey study":** six months late costs ~33% of after-tax profit. It is Reinertsen-era work, and no primary McKinsey page was found.
 
 **Not used:** Musk's 9-month Tesla AI chip target, and AI-EDA speed-up claims from Synopsys and Cadence (vendor marketing).
+
+### Update 19 Dec 2026: "Protocol complexity" (card and page renamed; slug kept)
+
+Card now reads **17 protocol releases in 20 months** (Apr 8, 2025 to Dec 9, 2026). Counted, each with its source in `trends.py`:
+
+| Date | Release | Source |
+|---|---|---|
+| Apr 8, 2025 | UALink 200G 1.0 | UALink Consortium (Business Wire) |
+| May 18, 2025 | NVLink Fusion | NVIDIA newsroom |
+| Jun 11, 2025 | PCI Express 7.0 | PCI-SIG (Business Wire) |
+| Jun 11, 2025 | Ultra Ethernet 1.0 | Linux Foundation / UEC spec history |
+| Aug 5, 2025 | UCIe 3.0 | UCIe Consortium (Business Wire) |
+| Aug 27, 2025 | AMBA AXI Issue L (AXI-L) | Arm IHI 0022L release history |
+| Sep 5, 2025 | Scale-Up Ethernet (SUE) 1.0.0 | OCP (approved date) |
+| Sep 22, 2025 | AMBA CHI Issue H | Arm IHI 0050H (datePublished) |
+| Nov 18, 2025 | CXL 4.0 | CXL Consortium |
+| Jan 5, 2026 | NVLink 6 (Vera Rubin, CES) | NVIDIA Technical Blog; TechCrunch |
+| Mar 2026 | OCP ESUN 1.0 | OCP news (Broadcom says Feb 2026) |
+| Apr 7, 2026 | UALink 2.0 (four specs) | UALink Consortium (Business Wire) |
+| Jul 2026 | AMBA CHI C2C Issue B | Arm Community blog, republished Design & Reuse Jul 16, 2026 ("recently published") |
+| Oct 8, 2026 | OCP SUE-T 1.0.0 | OCP (effective date) |
+| Oct 12, 2026 | Ultra Ethernet 1.1 | UEC specification history |
+| Nov 12, 2026 | UCIe 4.0 | HPCwire; UCIe Consortium |
+| Dec 9, 2026 | IEEE 802.3dj (1.6 TbE) | TechRepublic; IEEE SA Standards Board approval |
+
+Not counted: PCIe 8.0 draft 0.5 (May 2026), point releases (UEC 1.0.1–1.0.3, CHI G.b), HBM4 (memory, noted separately).
+Check before launch: the CHI C2C Issue B month and the ESUN 1.0 month are the least certain dates.
