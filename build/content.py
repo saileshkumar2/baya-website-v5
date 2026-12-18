@@ -560,3 +560,52 @@ def apply(page, html):
 def js(src):
     assert src.count("'Reduced risk.'") == 1, 'content.py [site.js]: film words changed in src'
     return src.replace("'Reduced risk.'", "'Zero risk.'")
+
+
+# ---------- r9: no eyebrows. The small label above each title goes; where it carried meaning, the title says it ----------
+RETITLE = {
+    'index': [
+        ('<h2 class="rv d1">Explore the problem<br><span class="grad">we solve.</span></h2>',
+         '<h2 class="rv d1">The numbers behind<br><span class="grad">the bottleneck.</span></h2>'),
+        ('<h2 class="rv d1">WeaveIP for best PPA and zero risk.<br><span class="grad">WeaverPro for fastest TTM at AI speed.</span></h2><p class="lead rv d2">',
+         '<h2 class="rv d1">The Baya <span class="grad">Platform.</span></h2><p class="lead rv d2">'
+         '<b style="color:var(--text)">WeaveIP for best PPA and zero risk. WeaverPro for fastest TTM at AI speed.</b> '),
+    ],
+    'products': [
+        ('<h2 class="rv d1">Silicon-proven<br>fabric IP. <span class="grad">Delivered your way.</span></h2>',
+         '<h2 class="rv d1">Silicon-proven fabric IP.<br><span class="grad">Best PPA, zero risk.</span></h2>'),
+        ('<h2 class="rv d1">One software platform.<br><span class="grad">Three design steps.</span></h2>',
+         '<h2 class="rv d1">One software platform.<br><span class="grad">Fastest TTM at AI speed.</span></h2>'),
+    ],
+    'technology': [
+        ('<h2 class="rv d1">System. Chiplet. Link.</h2>',
+         '<h2 class="rv d1">Scalable in every dimension.<br><span class="grad">System. Chiplet. Link.</span></h2>'),
+    ],
+    'company': [
+        ('<h2 class="rv d1">Taming the complexity of<br><span class="grad">next-generation design.</span></h2>',
+         '<h2 class="rv d1">Our mission: taming the complexity<br><span class="grad">of next-generation design.</span></h2>'),
+        ('<h2 class="rv d1">Guided by industry legends.</h2>', '<h2 class="rv d1">A board of industry legends.</h2>'),
+    ],
+    'careers': [
+        ('<h2 class="rv d1">Simple, human,<br><span class="grad">and quick.</span></h2>',
+         '<h2 class="rv d1">A hiring process that is<br><span class="grad">simple, human and quick.</span></h2>'),
+    ],
+    'news': [
+        ('<h2 class="rv d1">Announcements.</h2>', '<h2 class="rv d1">Press releases.</h2>'),
+        ('<h2 class="rv d1">Monthly momentum.</h2>', '<h2 class="rv d1">Monthly newsletters.</h2>'),
+    ],
+    'resources': [
+        ('<h2 class="rv d1">Perspectives from the team.</h2>', '<h2 class="rv d1">Blog: perspectives from the team.</h2>'),
+        ('<h2 class="rv d1">Deep dives, with the data.</h2>', '<h2 class="rv d1">White papers: deep dives, with the data.</h2>'),
+        ('<h2 class="rv d1">Watch the engineers.</h2>', '<h2 class="rv d1">Webinars with our engineers.</h2>'),
+        ('<h2 class="rv d1">The language of on-chip fabric.</h2>', '<h2 class="rv d1">A glossary of on-chip fabric.</h2>'),
+    ],
+}
+EYEBROW = re.compile(r'<div class="eyebrow[^"]*">[^<]*</div>(?=\s*<h[12][\s>])')
+
+
+def titles(page, html):
+    """Final pass (after every other change): drop the eyebrow above each h1/h2, then retitle where it carried meaning."""
+    for old, new in RETITLE.get(page, []):
+        html = rep(html, old, new, where=' [titles:%s]' % page)
+    return EYEBROW.sub('', html)

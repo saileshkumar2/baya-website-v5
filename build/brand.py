@@ -827,6 +827,8 @@ def build():
         html = partner_logos(html)        # change 16
         html = type_inline(html)          # change 5 (inline sizes -> sheet styles)
         html = kpi_words(html)            # change 5 (word KPIs stay Poppins)
+        if CONTENT:                       # change 18 (r9): titles only, no eyebrows (content.titles)
+            html = content.titles(p, html)
         if RECOLOR:
             html = protect_data(html, brand_colours)   # change 6 (never inside data: URIs)
         open(os.path.join(DIST, p + '.html'), 'w').write(html)
