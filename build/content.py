@@ -470,11 +470,11 @@ G_ONE = ('<svg class="sg" viewBox="0 0 60 36" aria-hidden="true"><g fill="none" 
          '<circle cx="8" cy="18" r="2.4"/><circle cx="30" cy="18" r="2.4"/><circle cx="52" cy="18" r="2.4"/>'
          '<circle cx="8" cy="30" r="2.4"/><circle cx="30" cy="30" r="2.4"/><circle cx="52" cy="30" r="2.4"/></g></svg>')
 SHIFT_COLS = [
-    ('Performance, power, area', 'Duplicated wires, fragmented bandwidth, bridged hops',
+    ('Best PPA', 'Duplicated wires, fragmented bandwidth, bridged hops',
      'Shared wires, direct paths', '66% higher performance · 33% lower area'),
-    ('Correctness', 'Deadlock analysis for every fabric, and again for every bridge',
+    ('Zero risk', 'Deadlock analysis for every fabric, and again for every bridge',
      'Correct by construction', 'Deadlock-free · key algorithms formally verified'),
-    ('Time to market', 'An integration per fabric, and a new fabric per new standard',
+    ('Fastest TTM', 'An integration per fabric, and a new fabric per new standard',
      'One fabric, every protocol', 'One SystemStudio flow · PD-aware · hardened option'),
 ]
 SHIFT = ('<div class="card shift mt-s rv" aria-label="What one fabric changes">'
@@ -561,7 +561,7 @@ def js(src):
     assert src.count("'Reduced risk.'") == 1, 'content.py [site.js]: film words changed in src'
     old = "words:['Fastest TTM.','Best PPA.','Reduced risk.']"
     assert src.count(old) == 1, 'content.js: film closing words moved'
-    src = src.replace(old, "words:['Faster design.','Efficient silicon.','Proven fabric.']")   # r10: neutral voice
+    src = src.replace(old, "words:['Fastest TTM.','Best PPA.','Zero risk.']")   # the closing banner's words
     old = "best:'Best for fastest time to market and best PPA, with your team focused on differentiating logic.'"
     assert src.count(old) == 1, 'content.js: hardened-fabric chooser text moved'
     return src.replace(old, "best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.'")
@@ -645,19 +645,10 @@ def retext(html, old, new, n=1, where=''):
 
 CLOSE_H2 = 'Discuss your design<br><span class="grad">with our engineers.</span>'
 VOICE_ALL = [  # nav, mega menu and footer: on every page
-    ('WeaveIP delivers the best PPA with zero risk, as soft IP or a hardened fabric solution. WeaverPro delivers the fastest TTM at AI speed, from spec to verified SoC.',
-     'WeaveIP is silicon-proven system IP, as soft IP or a hardened fabric solution. WeaverPro is AI-assisted system software, from spec to verified SoC.'),
-    ('Best PPA and zero risk', 'Silicon-proven system IP'),
-    ('Fastest TTM at AI speed', 'AI-assisted system software'),
 ]
 VOICE_RAW = {'products': [('Best PPA and scale', 'PPA and scale')]}   # segment table cells
 VOICE = {
     'index': [
-        ('The connectivity platform for every silicon.',
-         'Fabric IP and design software<br><span class="grad">for SoCs and chiplets.</span>'),
-        ('Any requirement. One platform. Silicon-proven fabric IP and AI-first system software that move data between compute, memory and accelerators, for next-generation AI and every SoC and chiplet design, from concept to deployment.',
-         'Baya Systems develops fabric IP and system software that move data between compute, memory and accelerators in SoC and '
-         'chiplet designs, from architecture to tape-out.'),
         ('What Baya brings / to your silicon.', 'Our story,<br><span class="grad">in 30 seconds.</span>'),
         ('Deep technology / you can depend on.', 'Interconnect technology,<br><span class="grad">proven in silicon.</span>'),
         ('Proven fabric solutions for the most efficient, scalable data connectivity, with deep, proprietary interconnect know-how built in by a team behind many generations of successful interconnects. Proven on customer silicon, test chips and emulation, every key algorithm formally verified, and backed by passionate experts from concept to tape-out.',
@@ -671,24 +662,9 @@ VOICE = {
         ('Generations of interconnect expertise', 'Generations of interconnect design'),
         ('Experts with you from concept to tape-out', 'Engineering support from concept to tape-out'),
         ('An acceleration layer / on deep technology.', 'AI as the interface<br>to proven technology.'),
-        ('WeaveIP for best PPA and zero risk. WeaverPro for fastest TTM at AI speed. Silicon-proven, formally verified fabric IP optimized for your workload, floorplan and node. System software with an AI layer that takes you from spec to verified SoC in a fraction of the time. Use either, or both together.',
-         '<b style="color:var(--text)">WeaveIP</b> is silicon-proven, formally verified fabric IP, optimized for each workload, '
-         'floorplan and node. <b style="color:var(--text)">WeaverPro</b> is system software with an AI layer that shortens the '
-         'path from specification to verified SoC. Each can be used on its own or together.'),
-        ('Best PPA · Zero risk', 'System IP'),
-        ('Fastest TTM · AI speed', 'System software'),
-        ('Specs to a verified SoC at AI speed.', 'From specs to a verified SoC.'),
         ('Datacenter to edge, / one fabric foundation.', 'From data center<br><span class="grad">to edge.</span>'),
-        ('Fastest TTM. Best PPA. Zero risk.', CLOSE_H2),
-        ("WeaverPro + WeaveIP: the connectivity platform for every system, at every design step, with our experts beside you from concept to tape-out. Tell us what you're building.",
-         'Tell us about your protocols, scale and process node, and we will walk through how WeaveIP and WeaverPro apply to your system.'),
     ],
     'products': [
-        ('The Baya Platform. / Best PPA. Fastest TTM.', 'The Baya Platform.<br><span class="grad">System IP and system software.</span>'),
-        ('WeaveIP delivers the best PPA with zero risk: silicon-proven, formally verified system IP. WeaverPro delivers the fastest TTM at AI speed: system software with an AI layer, from spec to verified SoC. Use either on its own, or both, from concept to silicon.',
-         'Two product lines for on-chip connectivity. WeaveIP is silicon-proven, formally verified system IP. WeaverPro is system '
-         'software with an AI layer, from specification to verified SoC. Each can be used on its own or together.'),
-        ('Silicon-proven fabric IP. / Best PPA, zero risk.', 'Silicon-proven fabric IP.<br><span class="grad">Soft or hardened.</span>'),
         ('Industry-first multi-level coherency: coherent clusters nest inside a second coherency level, scaling across clusters, sockets and chiplets. CHI, AXI and ACE-Lite agents share one fabric with a built-in system-level cache, QoS, RAS and security. Arm CHI-E, CHI-F and CHI-G compatible.',
          'Multi-level coherency: coherent clusters nest inside a second coherency level, scaling across clusters, sockets and chiplets. '
          'CHI, AXI and ACE-Lite agents share one fabric with a built-in system-level cache, QoS, RAS and security. Arm CHI-E, CHI-F and CHI-G compatible.'),
@@ -698,7 +674,6 @@ VOICE = {
          'Ultra Ethernet, UCIe and AMBA ports.'),
         ('Tightest loaded latency', 'Low loaded latency'),
         ('Perfect fairness: index = 1', 'Fairness index = 1'),
-        ('One software platform. / Fastest TTM at AI speed.', 'One software platform.<br><span class="grad">Three design steps.</span>'),
         ('From spec to WeaveIP, / with AI at your side.', 'From spec to WeaveIP,<br><span class="grad">with AI assistance.</span>'),
         ('SoC integration / at AI speed.', 'SoC integration,<br><span class="grad">from the spec.</span>'),
         ('Turn specs and PRDs into verified SoCs fast, then drive verification, emulation, physical design and signoff. One executable model; every view generated. AI proposes, Python executes, and every change is validated continuously, with WeaveIP or any fabric.',
@@ -738,10 +713,6 @@ VOICE = {
         ('Big intelligence. / Tiny power budget.', 'Edge AI<br><span class="grad">in tight power budgets.</span>'),
     ],
     'company': [
-        ('Weaving the foundation / of intelligent compute.', 'About <span class="grad">Baya Systems.</span>'),
-        ('Baya Systems builds the connectivity platform for every silicon: WeaveIP system IP and WeaverPro system software, taking SoC and chiplet data movement from concept to design to deployment.',
-         'Baya Systems develops WeaveIP system IP and WeaverPro system software for data movement in SoC and chiplet designs. '
-         'The company is headquartered in Santa Clara, with offices in Austin, Cambridge and Bengaluru.'),
         ('AI and HPC systems combine CPUs, GPUs, accelerators and memory, putting enormous pressure on scalability, data movement, power, cost and software. Chiplets enable modular reuse but bring new integration problems that demand intelligent, scalable fabric. We make that connectivity fast to design, efficient in silicon and right the first time. Our team has built many generations of successful interconnect technology over decades, and every customer gets that team behind their design, from concept to tape-out.',
          '<b style="color:var(--text)">Taming the complexity of next-generation design.</b> '
          'AI and HPC systems combine CPUs, GPUs, accelerators and memory, which puts pressure on scalability, data movement, power, '
@@ -764,7 +735,6 @@ VOICE = {
     'careers': [
         ('Learn from engineers who have built generations of industry-defining interconnects.',
          'Learn from engineers who have built many generations of on-chip interconnects.'),
-        ('Weave the future / of intelligent compute.', 'Careers at <span class="grad">Baya Systems.</span>'),
         ('Join the team building the connectivity platform behind the next generation of AI and compute silicon. Hard problems, world-class peers, and work that ships in real chips.',
          'Join the team developing connectivity technology for AI and compute silicon: hard technical problems, experienced '
          'colleagues and work that ships in production chips.'),
@@ -789,8 +759,6 @@ VOICE = {
         ('Recognized across the industry.', 'Awards and recognition'),
     ],
     'resources': [
-        ('Blogs, white papers, webinars, videos and podcasts from the team building the connectivity platform for every silicon.',
-         'Blogs, white papers, webinars, videos and podcasts from the Baya Systems team.'),
         ('Blog: perspectives from the team.', 'Blog'),
         ('White papers: deep dives, with the data.', 'White papers'),
         ('Webinars with our engineers.', 'Webinars'),
@@ -803,7 +771,6 @@ VOICE = {
         ('Visit us.', 'Offices'),
     ],
     'customer-support': [
-        ("We're here / to help.", 'Customer <span class="grad">support.</span>'),
         ('Technical issues, integration troubleshooting, product feedback or information requests: our team responds promptly through the Baya support portal.',
          'Technical issues, integration troubleshooting, product feedback or information requests: our team responds through the Baya support portal.'),
     ],
@@ -831,7 +798,6 @@ VOICE = {
     ],
 }
 TITLE_TAGS = {
-    'index': ('Baya Systems | The Connectivity Platform for Every Silicon', 'Baya Systems | Fabric IP and Design Software for SoCs and Chiplets'),
 }
 
 
@@ -845,6 +811,4 @@ def voice(page, html):
     html = html.replace('Talk to an expert', 'Contact us')
     if page in TITLE_TAGS:
         html = rep(html, *TITLE_TAGS[page], n=None, where=' [voice:title]')
-    html = html.replace('The connectivity platform for every silicon, from concept to design to deployment.',
-                        'Fabric IP and design software for SoC and chiplet data movement, from architecture to tape-out.')
     return html
