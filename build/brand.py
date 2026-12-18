@@ -402,7 +402,7 @@ def radar_js():
 
 def radar(html):
     """Swap the proposal radar card ([data-bnf]) for the 4.0 radar; keep the section copy, the card title and the five stat cards."""
-    a = html.index('<div class="card bnf mt-s rv" data-bnf>'); b = html.index('<div class="card mt-s rv tablewrap">', a)
+    a = html.index('<div class="card bnf mt-s rv" data-bnf>'); b = html.index('<div class="card shift mt-s rv"' if '<div class="card shift mt-s rv"' in html else '<div class="card mt-s rv tablewrap">', a)   # change 18 swaps the table for .shift
     old = html[a:b]
     head = re.search(r'<div class="bnf-head"><div>(.*?)</div>', old, re.S).group(1)
     stats = re.search(r'<div class="bnf-stats">.*?</div></div>\s*(?=</div>\s*$)', old.rstrip(), re.S)

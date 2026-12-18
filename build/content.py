@@ -234,19 +234,86 @@ def card_for(html, product, tag):
     return re.sub(r'\b(id="|url\(#|href="#)([\w-]+)', lambda q: q.group(1) + q.group(2) + '-' + tag, m.group(0))
 
 
-def market_section(html, id_, pc, rev, ico, kind, h2, lead, chips, products, feats):
-    cards = ''.join(card_for(html, p, id_) for p in products)
-    return ('<section id="%s" class="psec" style="--pc:var(--%s);--acc:var(--%s)"><div class="wrap">\n'
-            '  <div class="phead%s" style="align-items:center">\n'
+WEAVERPRO_TOOLS = (('ic-fabric', 'Fabric', 'Studio'), ('ic-cache', 'Cache', 'Studio'), ('ic-system', 'System', 'Studio'))
+
+
+def weaverpro_card(html, tag):
+    """One card for the WeaverPro suite: FabricStudio's emblem, the WeaverPro wordmark and its three studios."""
+    c = card_for(html, 'fabricstudio', tag + '-wp')
+    head, body = c.split('<div><span class="lockup sm">', 1)
+    head = head.replace('href="products.html#fabricstudio"', 'href="products.html#weaverpro"')
+    tools = ''.join('<span class="lockup sm"><img src="assets/img/%s.webp" alt=""><span class="nm"><b>%s</b><span>%s</span></span></span>' % t
+                    for t in WEAVERPRO_TOOLS)
+    return (head + '<div><img class="wp-mark" src="assets/img/weaverpro.webp" alt="WeaverPro" width="700" height="117">'
+            '<div class="wp-tools">' + tools + '</div></div></a>')
+
+
+# The Markets page, redone clean: per market a headline, one short lead, three points and the products that fit.
+# No chips, no six-point grids, no generic "benefits across every market" band.
+MARKET_PAGE = [
+    ('data-center', 'blue', 'Data Center', 'The fabric behind<br><span class="grad">the AI data center.</span>',
+     "When CPUs, GPUs, memory and networking can't move data fast enough, expensive compute sits idle. "
+     'Baya keeps it busy, from a server SoC to rack-scale AI.',
+     [('Scale up and out', 'non-blocking switching from one chiplet to the rack.'),
+      ('Coherent at scale', 'multi-level coherency across CPUs and accelerators.'),
+      ('Predictable under load', 'QoS and congestion isolation bound tail latency.')],
+     ['cashmere', 'calico', 'neurascale']),
+    ('ai-acceleration', 'violet', 'AI Acceleration', 'Moving data<br><span class="grad">at the speed of AI.</span>',
+     'Utilization, not peak FLOPS, sets AI performance, and utilization depends on moving data. '
+     "Baya doesn't build AI chips: we remove the connectivity bottlenecks inside them.",
+     [('Built for AI traffic', 'custom protocols, hardware multicast and deep virtual channels.'),
+      ('Memory kept fed', 'channels from 8 to 2048 bits between compute, caches and HBM.'),
+      ('Chiplet-ready', 'every protocol across dies over one UCIe link.')],
+     ['chiffon-ai', 'neurascale', 'd2d-ip']),
+    ('graphics', 'sky', 'Graphics &amp; Visual Computing', 'Every pixel,<br><span class="grad">fed on time.</span>',
+     'GPUs and visual-computing SoCs stream textures, geometry and frames between shader cores, caches and memory. '
+     'The fabric decides sustained frame rate and power.',
+     [('Sustained bandwidth', 'shader cores and caches fed from high-bandwidth memory.'),
+      ('Coherent CPU-GPU memory', 'for unified-memory graphics and compute.'),
+      ('Real-time QoS', 'display and frame deadlines kept while compute runs.')],
+     ['chiffon-ai', 'cashmere', 'calico']),
+    ('infrastructure', 'cyan', 'Networking &amp; Telecom', 'Predictable latency,<br><span class="grad">packet after packet.</span>',
+     'From 5G and 6G radio access to switches, SmartNICs and the core, network silicon must move huge volumes of data '
+     'within tight power, latency and thermal budgets.',
+     [('Line-rate bandwidth', 'high-radix switching that scales across dies.'),
+      ('Deterministic latency', 'built-in QoS and congestion isolation.'),
+      ('Lower power per bit', 'one shared transport and fewer hops.')],
+     ['calico', 'neurascale', 'cashmere']),
+    ('automotive', 'teal', 'Automotive &amp; Physical AI', 'Deterministic compute<br><span class="grad">for vehicles and robots.</span>',
+     'Software-defined vehicles and robots centralize compute, AI perception and sensors. '
+     'Data movement now governs responsiveness and safety.',
+     [('Functional safety', 'ISO 26262 development, with the safety-case evidence to match.'),
+      ('Mixed criticality', 'isolated channels keep safety-critical traffic deterministic.'),
+      ('Zonal to central', 'one fabric from zonal controllers to central compute.')],
+     ['calico', 'cashmere', 'weaverpro']),
+    ('iot', 'amber', 'IoT &amp; Edge', 'Big intelligence.<br><span class="grad">Tiny power budget.</span>',
+     'Industrial, gateway and consumer devices process data near its source, in tight power, area and cost budgets. '
+     'The same transport that scales up also scales down.',
+     [('Power and area first', 'right-sized fabrics for constrained devices.'),
+      ('Heterogeneous compute', 'CPUs, DSPs, NPUs and MCUs on one fabric.'),
+      ('Real-time control', 'weighted QoS for deterministic loops.')],
+     ['calico', 'cashmere', 'weaverpro']),
+]
+
+
+def market_sections(html):
+    icons = {i: (ICO[i] if i in ICO else re.search(
+        r'<section id="%s" class="psec".*?<div class="ico" style="width:54px;height:54px">(.*?)</div></div>' % i, html, re.S).group(1))
+        for i, *_ in MARKET_PAGE}
+    out = []
+    for k, (id_, pc, kind, h2, lead, pts, prods) in enumerate(MARKET_PAGE):
+        cards = ''.join(weaverpro_card(html, id_) if p == 'weaverpro' else card_for(html, p, id_) for p in prods)
+        out.append(
+            '<section id="%s" class="psec mk" style="--pc:var(--%s);--acc:var(--%s)"><div class="wrap">\n'
+            '  <div class="phead%s">\n'
             '    <div><div class="feat rv" style="padding:0;overflow:visible"><div class="ico" style="width:54px;height:54px">%s</div></div>'
             '<span class="pkind rv">%s</span><h2 class="rv d1">%s</h2><p class="lead rv d2">%s</p>\n'
-            '      <div class="chips rv d3" style="margin-top:22px">%s</div></div>\n'
-            '    <div class="rv d2" style="display:grid;gap:10px"><span class="tag" style="margin:0 0 4px">Recommended products</span>%s</div>\n'
-            '  </div>\n'
-            '  <div class="pfeats" style="margin-top:36px">%s</div>\n'
-            '</div></section>') % (
-        id_, pc, pc, ' rev' if rev else '', ico, kind, h2, lead, ''.join('<span class="chip">%s</span>' % c for c in chips), cards,
-        ''.join('<div class="pfeat rv d%d"><h4><i></i>%s</h4><p>%s</p></div>' % (i % 3, h, p) for i, (h, p) in enumerate(feats)))
+            '      <ul class="mk-pts rv d3">%s</ul></div>\n'
+            '    <div class="mk-prods rv d2"><span class="tag">Recommended products</span>%s</div>\n'
+            '  </div>\n</div></section>\n' % (
+                id_, pc, pc, ' rev' if k % 2 else '', icons[id_], kind, h2, lead,
+                ''.join('<li><b>%s</b> %s</li>' % (h if h.endswith('.') else h + ':', t) for h, t in pts), cards))
+    return ''.join(out)
 
 
 def markets(html):
@@ -257,51 +324,15 @@ def markets(html):
     html = rep(html, 'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment.</p>',
                'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment, '
                'from the AI data center and telecom networks to vehicles and the edge.</p>', where=w)
-    # sub-nav (the footer column has the same links; both become the new list)
     old = ('<a href="markets.html#data-center">Data Center</a><a href="markets.html#ai-acceleration">AI Acceleration</a>'
            '<a href="markets.html#infrastructure">Infrastructure</a><a href="markets.html#automotive">Automotive &amp; Physical AI</a>'
            '<a href="markets.html#iot">IoT &amp; Edge</a>')
     html = rep(html, '<span class="lbl">Markets</span>' + old, '<span class="lbl">Markets</span>' + SUBNAV, where=w)
-    # B: AI Acceleration names Baya's role (enabler, not an AI chip company)
-    html = rep(html, "As models grow, utilization, not peak FLOPS, sets performance. Baya's fabrics and design software remove connectivity bottlenecks across accelerators, memory hierarchies and chiplet systems.</p>",
-               "As models grow, utilization, not peak FLOPS, sets performance, and utilization depends on moving data between compute, "
-               "memory and accelerators. Baya doesn't build AI chips: our fabrics and design software remove the connectivity bottlenecks "
-               "inside them, across accelerators, memory hierarchies and chiplet systems.</p>", where=w)
-    # A: Infrastructure -> Networking & Telecom (same anchor); sections alternate sides, so it and Automotive swap sides
-    html = rep(html, '<section id="infrastructure" class="psec" style="--pc:var(--cyan);--acc:var(--cyan)"><div class="wrap">\n  <div class="phead" style="align-items:start">',
-               '<section id="infrastructure" class="psec" style="--pc:var(--cyan);--acc:var(--cyan)"><div class="wrap">\n  <div class="phead rev" style="align-items:start">', where=w)
-    html = rep(html, '<span class="pkind rv">Infrastructure</span>', '<span class="pkind rv">Networking &amp; Telecom</span>', where=w)
-    html = rep(html, '<p class="lead rv d2">Networking and communications infrastructure must move huge volumes of data within tight power, latency and thermal budgets.',
-               '<p class="lead rv d2">Telecom and networking infrastructure, from 5G and 6G radio access to switches, routers, SmartNICs and the core, '
-               'must move huge volumes of data within tight power, latency and thermal budgets.', where=w)
-    html = rep(html, '<span class="chip">5G &amp; Open RAN</span><span class="chip">Networking processors</span><span class="chip">Content delivery</span>'
-                     '<span class="chip">Edge communications</span><span class="chip">CPU &amp; accelerator platforms</span>',
-               '<span class="chip">5G, 6G &amp; Open RAN</span><span class="chip">Baseband &amp; DSP SoCs</span><span class="chip">Switch &amp; router silicon</span>'
-               '<span class="chip">SmartNICs &amp; DPUs</span><span class="chip">Networking processors</span><span class="chip">Edge communications</span>', where=w)
-    html = rep(html, '<section id="automotive" class="psec" style="--pc:var(--teal);--acc:var(--teal)"><div class="wrap">\n  <div class="phead rev" style="align-items:start">',
-               '<section id="automotive" class="psec" style="--pc:var(--teal);--acc:var(--teal)"><div class="wrap">\n  <div class="phead" style="align-items:start">', where=w)
-
-    graphics = market_section(
-        html, 'graphics', 'sky', False, ICO['graphics'], 'Graphics &amp; Visual Computing',
-        'Every pixel,<br><span class="grad">fed on time.</span>',
-        'GPUs, rendering engines and visual-computing SoCs stream textures, geometry and frames between shader cores, caches and memory. '
-        'As graphics goes multi-die and AI-assisted, the fabric decides sustained frame rates and power.',
-        ['Discrete &amp; integrated GPUs', 'Multi-die GPU chiplets', 'Gaming &amp; console SoCs', 'AR, VR &amp; XR devices', 'Video &amp; display pipelines'],
-        ['chiffon-ai', 'cashmere', 'd2d-ip'],
-        [('Sustained memory bandwidth', 'Channels from 8 to 2048 bits keep shader cores and caches fed from high-bandwidth memory.'),
-         ('Multicast for shared data', 'Hardware multicast delivers textures, weights and commands to many cores at once.'),
-         ('Coherent CPU-GPU memory', 'Multi-level coherency for unified-memory graphics and compute designs.'),
-         ('Multi-die scaling', 'Split large GPUs across chiplets, with every protocol over one UCIe link.'),
-         ('Real-time QoS', 'Weighted QoS keeps display and frame deadlines while compute traffic runs.'),
-         ('Faster exploration', 'Workload-driven simulation of render and compute traffic before RTL.')])
-    html = rep(html, '<section id="infrastructure" class="psec"', graphics + '<section id="infrastructure" class="psec"', where=w)
-    # sections alternate sides: with Graphics added, IoT moves to the other side
-    html = rep(html, '<section id="iot" class="psec" style="--pc:var(--amber);--acc:var(--amber)"><div class="wrap">\n  <div class="phead"',
-               '<section id="iot" class="psec" style="--pc:var(--amber);--acc:var(--amber)"><div class="wrap">\n  <div class="phead rev"', where=w)
-    # C: FabricStudio's recommendation cards say what it now is
-    html = rep(html, '<p style="font-size:12.5px;margin-top:6px">Fabric architecture & design</p>',
-               '<p style="font-size:12.5px;margin-top:6px">AI-assisted fabric design</p>', n=2, where=w)
-    return html
+    # every market section and the "Benefits across every market" band are replaced by the clean sections
+    i = html.index('<section id="data-center" class="psec"')
+    j = html.index('<section class="cta-band">')
+    assert html[i:j].count('Benefits across every market') == 1, 'markets: benefits band moved'
+    return html[:i] + market_sections(html) + html[j:]
 
 
 # ---------- A + C + D: Products page ----------
@@ -427,6 +458,33 @@ STAND = ('<div class="mt-s rv"><span class="tag">How we stand behind every desig
          '<div class="cell"><span class="cell-n">04</span><h3>Experts on your team</h3><p>A passionate team with generations of interconnect technology behind it, with you from concept to tape-out.</p></div>'
          '</div>\n  ')
 
+# The 7-row Challenge/Conventional/Baya table becomes one abstract matrix: the platform's three outcomes, before and after.
+G_MANY = ('<svg class="sg" viewBox="0 0 60 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2">'
+          '<path d="M6 8L16 8L11 17Z"/><path d="M26 22L36 22L31 31Z"/><path d="M44 6L54 6L49 15Z"/></g>'
+          '<g fill="currentColor"><circle cx="6" cy="8" r="2"/><circle cx="16" cy="8" r="2"/><circle cx="11" cy="17" r="2"/>'
+          '<circle cx="26" cy="22" r="2"/><circle cx="36" cy="22" r="2"/><circle cx="31" cy="31" r="2"/>'
+          '<circle cx="44" cy="6" r="2"/><circle cx="54" cy="6" r="2"/><circle cx="49" cy="15" r="2"/></g></svg>')
+G_ONE = ('<svg class="sg" viewBox="0 0 60 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2">'
+         '<path d="M8 6H52M8 18H52M8 30H52M8 6V30M30 6V30M52 6V30"/></g><g fill="currentColor">'
+         '<circle cx="8" cy="6" r="2.4"/><circle cx="30" cy="6" r="2.4"/><circle cx="52" cy="6" r="2.4"/>'
+         '<circle cx="8" cy="18" r="2.4"/><circle cx="30" cy="18" r="2.4"/><circle cx="52" cy="18" r="2.4"/>'
+         '<circle cx="8" cy="30" r="2.4"/><circle cx="30" cy="30" r="2.4"/><circle cx="52" cy="30" r="2.4"/></g></svg>')
+SHIFT_COLS = [
+    ('Best PPA', 'Duplicated wires, fragmented bandwidth, bridged hops',
+     'Shared wires, direct paths', '66% higher performance · 33% lower area'),
+    ('Zero risk', 'Deadlock analysis for every fabric, and again for every bridge',
+     'Correct by construction', 'Deadlock-free · key algorithms formally verified'),
+    ('Fastest TTM', 'An integration per fabric, and a new fabric per new standard',
+     'One fabric, every protocol', 'One SystemStudio flow · PD-aware · hardened option'),
+]
+SHIFT = ('<div class="card shift mt-s rv" aria-label="What one fabric changes">'
+         '<div class="shift-col shift-key"><span class="tag">What one fabric changes</span>'
+         '<div class="sk conv">' + G_MANY + '<b>Separate fabrics</b><small>one per traffic class and protocol</small></div>'
+         '<div class="sk uni">' + G_ONE + '<b>One WeaveIP fabric</b><small>every traffic class, every protocol</small></div></div>'
+         + ''.join('<div class="shift-col"><span class="tag">%s</span><p class="sc" data-l="Separate fabrics">%s</p>'
+                   '<div class="su" data-l="One WeaveIP fabric"><b>%s</b><small>%s</small></div></div>' % c for c in SHIFT_COLS)
+         + '</div>')
+
 
 def technology(html):
     w = ' [technology]'
@@ -434,7 +492,10 @@ def technology(html):
                'from a single die to 256 chiplets: the data movement that next-generation AI architectures depend on. Less guesswork, less risk, less silicon.', where=w)
     html = rep(html, '<div class="g3 mt-s">\n    <div class="card pad rv"><span class="tag" style="color:var(--teal)">Achieved</span>',
                STAND + '<div class="g3 mt-s">\n    <div class="card pad rv"><span class="tag" style="color:var(--teal)">Achieved</span>', where=w)
-    return html
+    i = html.index('<div class="card mt-s rv tablewrap"><table class="cmp2">')
+    j = html.index('</table></div>', i) + len('</table></div>')
+    assert html.count('class="cmp2"') == 1 and 'Wire efficiency' in html[i:j]
+    return html[:i] + SHIFT + html[j:]
 
 
 # ---------- E: Company ----------
