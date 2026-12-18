@@ -17,7 +17,7 @@ OUT = os.path.join(THEME, 'assets/v5')
 BASE = 'http://127.0.0.1:9401'
 PAGES = ['index', 'technology', 'products', 'markets', 'resources', 'news', 'company', 'careers', 'customer-support', 'contact']
 # change 18: the industry-data pages behind the Home trend cards (built by content.py; created by the setup screen)
-TREND_PAGES = {'interconnect-complexity': 'Interconnect Complexity', 'silicon-time-to-market': 'Silicon Time to Market',
+TREND_PAGES = {'interconnect-complexity': 'Protocol Complexity', 'silicon-time-to-market': 'Silicon Time to Market',
                'first-silicon-success': 'First-Silicon Success'}
 PAGES += list(TREND_PAGES)
 

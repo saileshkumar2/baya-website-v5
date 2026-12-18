@@ -798,6 +798,10 @@ def build():
             open(fp, 'w').write(brand_colours(txt))
     with open(os.path.join(DIST, 'assets', 'js', 'site.js'), 'a') as f:
         f.write('\n' + radar_js() + ('\n' + open(CHANGES_JS).read() if os.path.exists(CHANGES_JS) else ''))
+    if CONTENT:   # change 18: the 30-second film ends on the closing banner's words (content.js)
+        fp = os.path.join(DIST, 'assets', 'js', 'site.js')
+        txt = open(fp).read()
+        open(fp, 'w').write(content.js(txt))
     for p in PAGES + (content.PAGES if CONTENT else []):
         # change 18: the trend pages have no zip source; content.source() builds them in the zip's own page shell
         html = content.source(p) if p in content.PAGES else open(os.path.join(SRC, p + '.html')).read()
