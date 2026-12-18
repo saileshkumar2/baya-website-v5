@@ -20,9 +20,9 @@
 @media (max-width:600px){.cell-grid{grid-template-columns:1fr}.cell{border-left:0}.cell+.cell{border-top:1px solid var(--line)}}
 
 /* Products: segment rows with seven segments (Calico, Cashmere, Chiffon-AI) */
-.segrow.seg7{grid-template-columns:repeat(7,minmax(0,1fr))}
-@media (max-width:1199px){.segrow.seg7{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:760px){.segrow.seg7{grid-template-columns:1fr 1fr}}
+.segrow.seg6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1199px){.segrow.seg6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.segrow.seg6{grid-template-columns:1fr 1fr}}
 
 /* Products > FabricStudio: Spec-to-Fabric workflow */
 .s2f{margin-top:28px;border-top:2px solid var(--pc,var(--blue))}
