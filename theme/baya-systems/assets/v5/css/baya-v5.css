@@ -465,6 +465,9 @@ section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 72px)}
 .tstack>.card{min-width:0}
 .trend-grid>*{min-width:0}
 
+/* Claude Code session window on Products: a transcript, so wrap rather than scroll */
+.code.chat{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+
 
 /* ==========================================================================================================================
    change 5 (18 Dec 2026, user): our fonts and hierarchy on the zip, from Website/docs/Typography Rules.md (strict sheet, v1.0).

@@ -95,3 +95,6 @@
 .tstack{display:grid;gap:14px}
 .tstack>.card{min-width:0}
 .trend-grid>*{min-width:0}
+
+/* Claude Code session window on Products: a transcript, so wrap rather than scroll */
+.code.chat{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}

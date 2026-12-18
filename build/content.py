@@ -296,16 +296,17 @@ S2F = ('<div id="spec-to-fabric" class="s2f card pad rv">'
        '</div>')
 
 AI_WINDOW = ('<div class="card window rv"><div class="wbar"><i></i><i></i><i></i><span>VS Code · Claude Code · FabricStudio</span></div>'
-             '<div class="code" data-type><span class="c">❯ Check Example_Cashmere_8core.py: 8 CHI-E cores at 2 GHz,</span>\n'
-             '<span class="c">  4 MB shared cache. Find issues and fix them.</span>\n\n'
+             '<div class="code chat" data-type><span class="c">❯ Check Example_Cashmere_8core.py: 8 CHI-E cores at 2 GHz, 4 MB shared cache. Find issues and fix them.</span>\n\n'
              '<span class="k">●</span> Elaborated the fabric · deadlock-free ✓\n'
-             '<span class="k">●</span> Static analysis: home agent ha is the bottleneck\n'
-             '  <span class="s">64 contexts limit 8 cores below the 2 GHz target</span>\n'
+             '<span class="k">●</span> Static analysis: home agent ha is the bottleneck. <span class="s">64 contexts limit 8 cores below the 2 GHz target.</span>\n'
              '<span class="k">●</span> Proposed fix, following the Cashmere reference design:\n\n'
-             'home_agent = fsl.<span class="f">define_home_agent</span>(\n'
-             '    name=<span class="s">"ha"</span>, size=(<span class="n">2</span>, <span class="n">2</span>),\n'
-             '    cache_capacity=<span class="n">4</span> * fsl.MB, cache_associativity=<span class="n">8</span>,\n'
-             '    directory_capacity=<span class="n">1</span> * fsl.MB, num_contexts=<span class="n">128</span>)\n\n'
+             'ha = fsl.<span class="f">define_home_agent</span>(\n'
+             '  name=<span class="s">"ha"</span>,\n'
+             '  size=(<span class="n">2</span>, <span class="n">2</span>),\n'
+             '  cache_capacity=<span class="n">4</span>*fsl.MB,\n'
+             '  cache_associativity=<span class="n">8</span>,\n'
+             '  directory_capacity=<span class="n">1</span>*fsl.MB,\n'
+             '  num_contexts=<span class="n">128</span>)\n\n'
              '<span class="c"># ✓ re-simulated · target bandwidth met · apply? (y/n)</span></div></div>')
 
 
