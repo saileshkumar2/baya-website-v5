@@ -1,5 +1,5 @@
 > **18 Dec 2026, content round (change 18).** Sarmad's feedback plus the user's notes:
-> - **Markets:** Graphics and Medical added; Infrastructure renamed Networking & Telecom.
+> - **Markets:** Graphics added (six markets); Infrastructure renamed Networking & Telecom.
 > - **AI:** AI positioning, AI-assisted FabricStudio and the Spec-to-Fabric workflow.
 > - **Dependability:** messaging on Home, Technology, Products and Company.
 > - **Trend pages:** three industry-data pages behind the Home trend cards. The Complexity and Time-to-market cards were corrected to match their sources.

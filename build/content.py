@@ -1,8 +1,8 @@
 """change 18 (18 Dec 2026, user): content round from Sarmad Dahir's website feedback (17 Dec email).
 
   A  Broader markets: Infrastructure becomes "Networking & Telecom" (anchor #infrastructure kept, so old links and the
-     /solutions/networking-infrastructure/ redirect still land on it), and two new segments: Graphics & Visual Computing
-     (#graphics) and Medical & Healthcare (#medical). Updated everywhere a market list appears: nav dropdown, footer, Home
+     /solutions/networking-infrastructure/ redirect still land on it), and a new segment: Graphics & Visual Computing
+     (#graphics), six markets in all. Updated everywhere a market list appears: nav dropdown, footer, Home
      markets grid, the Markets page (hero, sub-nav, sections, meta description) and the Products segment table and rows.
   B  Stronger AI positioning: Baya as the enabler of next-generation AI architectures (moving data between compute,
      memory and accelerators), not an AI chip company. Home hero lead, a new Home section "AI runs on data movement",
@@ -28,7 +28,6 @@ ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width
 # 24 px line icons in the zip's style (stroke by CSS: .feat .ico svg)
 ICO = {
     'graphics': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>',
-    'medical': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',
     'network': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M8 21h8M7 7a7 7 0 0 1 10 0M9.5 9.5a3.5 3.5 0 0 1 5 0"/><circle cx="12" cy="11" r="1"/></svg>',
     'feed': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
     'scale': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4M10 17.5h4M6.5 10v4M17.5 10v4"/></svg>',
@@ -48,15 +47,12 @@ def rep(html, old, new, n=1, where=''):
 # ---------- A: markets, on every page (nav dropdown + footer) ----------
 def nav_footer(html, page):
     w = ' [%s nav/footer]' % page
-    # nav dropdown: new order Data Center, AI Acceleration, Graphics, Networking & Telecom, Automotive, Medical, IoT
+    # nav dropdown: new order Data Center, AI Acceleration, Graphics, Networking & Telecom, Automotive, IoT
     html = rep(html, '<a href="markets.html#ai-acceleration"><span class="mi">AI Acceleration</span></a>'
                      '<a href="markets.html#infrastructure"><span class="mi">Infrastructure</span></a>',
                '<a href="markets.html#ai-acceleration"><span class="mi">AI Acceleration</span></a>'
                '<a href="markets.html#graphics"><span class="mi">Graphics &amp; Visual Computing</span></a>'
                '<a href="markets.html#infrastructure"><span class="mi">Networking &amp; Telecom</span></a>', where=w)
-    html = rep(html, '<a href="markets.html#automotive"><span class="mi">Automotive &amp; Physical AI</span></a>',
-               '<a href="markets.html#automotive"><span class="mi">Automotive &amp; Physical AI</span></a>'
-               '<a href="markets.html#medical"><span class="mi">Medical &amp; Healthcare</span></a>', where=w)
     # footer Markets column (and the same links in the Markets sub-nav, handled in markets())
     foot = ('<h5>Markets</h5><a href="markets.html#data-center">Data Center</a><a href="markets.html#ai-acceleration">AI Acceleration</a>'
             '<a href="markets.html#infrastructure">Infrastructure</a><a href="markets.html#automotive">Automotive &amp; Physical AI</a>'
@@ -76,10 +72,10 @@ TRENDS = [('interconnect-complexity', 'Interconnect complexity'), ('silicon-time
           ('first-silicon-success', 'First-silicon success')]
 MARKETS = [('data-center', 'Data Center'), ('ai-acceleration', 'AI Acceleration'), ('graphics', 'Graphics &amp; Visual Computing'),
            ('infrastructure', 'Networking &amp; Telecom'), ('automotive', 'Automotive &amp; Physical AI'),
-           ('medical', 'Medical &amp; Healthcare'), ('iot', 'IoT &amp; Edge')]
+           ('iot', 'IoT &amp; Edge')]
 LINKS = ''.join('<a href="markets.html#%s">%s</a>' % m for m in MARKETS)
-# the sticky sub-nav holds seven items on one line at desktop: short labels there (the sections carry the full names)
-SHORT = {'graphics': 'Graphics', 'automotive': 'Automotive &amp; Physical AI', 'medical': 'Medical'}
+# the sticky sub-nav holds six items on one line at desktop: short labels there (the sections carry the full names)
+SHORT = {'graphics': 'Graphics', 'automotive': 'Automotive &amp; Physical AI'}
 SUBNAV = ''.join('<a href="markets.html#%s">%s</a>' % (i, SHORT.get(i, n)) for i, n in MARKETS)
 
 
@@ -160,22 +156,24 @@ def home(html):
     # C: Two pillars, FabricStudio card
     html = rep(html, '<p style="font-size:13.5px">Spec to WeaveIP, deadlock-free.</p>',
                '<p style="font-size:13.5px">AI-assisted, spec to deadlock-free WeaveIP.</p>', where=w)
-    # A: markets grid. Lead names the breadth; six cards in pairs, IoT stays the full-width closer.
+    # A: markets grid. Lead names the breadth; six equal cards in three pairs (IoT drops its full-width row).
     html = rep(html, '<p class="lead rv d2">The same silicon-proven transport scales from the lowest-power edge SoC to rack-scale AI switching.</p>',
                '<p class="lead rv d2">The same silicon-proven transport scales from rack-scale AI switching to GPUs, telecom networks, '
-               'vehicles, medical devices and the lowest-power edge SoC.</p>', where=w)
+               'vehicles and the lowest-power edge SoC.</p>', where=w)
     html = rep(html, '<a href="markets.html#infrastructure" class="card prod rv d2" style="padding:24px">',
                HOME_CARD.format(id='graphics', d='d2', ico=ICO['graphics'], name='Graphics &amp; Visual Computing',
                                 text='GPUs, chiplet graphics and XR, fed on time.')
-               + '<a href="markets.html#infrastructure" class="card prod rv d0" style="padding:24px">', where=w)
+               + '<a href="markets.html#infrastructure" class="card prod rv d1" style="padding:24px">', where=w)
     html = rep(html, '<h3 style="font-size:18px">Infrastructure</h3><p style="font-size:13.5px">Networking, 5G and packet processing.</p></a>'
                      '<a href="markets.html#automotive" class="card prod rv d0" style="padding:24px">',
                '<h3 style="font-size:18px">Networking &amp; Telecom</h3><p style="font-size:13.5px">5G and 6G, switching, SmartNICs and packet processing.</p></a>'
-               '<a href="markets.html#automotive" class="card prod rv d1" style="padding:24px">', where=w)
-    html = rep(html, '<p style="font-size:13.5px">Zonal compute, robotics and functional safety.</p></a>',
-               '<p style="font-size:13.5px">Zonal compute, robotics and functional safety.</p></a>'
-               + HOME_CARD.format(id='medical', d='d2', ico=ICO['medical'], name='Medical &amp; Healthcare',
-                                  text='Imaging, patient monitoring and point-of-care AI.'), where=w)
+               '<a href="markets.html#automotive" class="card prod rv d0" style="padding:24px">', where=w)
+    html = rep(html, '<a href="markets.html#iot" class="card prod rv" style="padding:24px;grid-column:1/-1;flex-direction:row;align-items:center;gap:18px">'
+                     '<div class="feat" style="padding:0;overflow:visible"><div class="ico" style="margin:0">',
+               '<a href="markets.html#iot" class="card prod rv d1" style="padding:24px">'
+               '<div class="feat" style="padding:0;overflow:visible"><div class="ico" style="margin-bottom:10px">', where=w)
+    html = rep(html, '<div><h3 style="font-size:18px">IoT &amp; Edge</h3><p style="font-size:13.5px">Lowest power and area for intelligent devices.</p></div></a>',
+               '<h3 style="font-size:18px">IoT &amp; Edge</h3><p style="font-size:13.5px">Lowest power and area for intelligent devices.</p></a>', where=w)
     return html
 
 
@@ -207,10 +205,10 @@ def markets(html):
     w = ' [markets]'
     html = rep(html, '<meta name="description" content="Baya Systems fabric IP and design software for data center, AI acceleration, infrastructure, automotive and physical AI, and IoT.">',
                '<meta name="description" content="Baya Systems fabric IP and AI-first design software for data center, AI acceleration, graphics, '
-               'networking and telecom, automotive and physical AI, medical, and IoT and edge.">', where=w)
+               'networking and telecom, automotive and physical AI, and IoT and edge.">', where=w)
     html = rep(html, 'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment.</p>',
                'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment, '
-               'from the AI data center and telecom networks to vehicles, medical devices and the edge.</p>', where=w)
+               'from the AI data center and telecom networks to vehicles and the edge.</p>', where=w)
     # sub-nav (the footer column has the same links; both become the new list)
     old = ('<a href="markets.html#data-center">Data Center</a><a href="markets.html#ai-acceleration">AI Acceleration</a>'
            '<a href="markets.html#infrastructure">Infrastructure</a><a href="markets.html#automotive">Automotive &amp; Physical AI</a>'
@@ -248,33 +246,22 @@ def markets(html):
          ('Multi-die scaling', 'Split large GPUs across chiplets, with every protocol over one UCIe link.'),
          ('Real-time QoS', 'Weighted QoS keeps display and frame deadlines while compute traffic runs.'),
          ('Faster exploration', 'Workload-driven simulation of render and compute traffic before RTL.')])
-    medical = market_section(
-        html, 'medical', 'teal', True, ICO['medical'], 'Medical &amp; Healthcare',
-        'Reliable silicon<br><span class="grad">for patient care.</span>',
-        'Medical imaging, patient monitoring and surgical robotics are bringing AI to the point of care. Their SoCs move high-resolution '
-        'sensor data through DSP and AI engines in real time, within tight power budgets and with the reliability clinical equipment demands.',
-        ['Medical imaging: CT, MRI, ultrasound', 'Patient monitoring', 'Surgical &amp; assistive robotics', 'Wearable medical devices', 'Diagnostic AI'],
-        ['calico', 'chiffon-ai', 'fabricstudio'],
-        [('Real-time imaging pipelines', 'High-bandwidth links among sensors, DSPs, AI accelerators and memory.'),
-         ('Deterministic latency', 'Isolated VCs and weighted QoS keep control and monitoring traffic on time.'),
-         ('Reliability built in', 'Fine-grained ECC, fault containment and telemetry for always-on equipment.'),
-         ('Safety collateral', 'Safety mechanisms and FuSa documentation, developed for ISO 26262, support your own safety case.'),
-         ('Low power at the edge', 'Lean fabrics for battery-powered wearable and portable devices.'),
-         ('On-device AI', 'Efficient AI fabrics for diagnostic inference at the point of care.')])
     html = rep(html, '<section id="infrastructure" class="psec"', graphics + '<section id="infrastructure" class="psec"', where=w)
-    html = rep(html, '<section id="iot" class="psec"', medical + '<section id="iot" class="psec"', where=w)
+    # sections alternate sides: with Graphics added, IoT moves to the other side
+    html = rep(html, '<section id="iot" class="psec" style="--pc:var(--amber);--acc:var(--amber)"><div class="wrap">\n  <div class="phead"',
+               '<section id="iot" class="psec" style="--pc:var(--amber);--acc:var(--amber)"><div class="wrap">\n  <div class="phead rev"', where=w)
     # C: FabricStudio's recommendation cards say what it now is
     html = rep(html, '<p style="font-size:12.5px;margin-top:6px">Fabric architecture & design</p>',
-               '<p style="font-size:12.5px;margin-top:6px">AI-assisted fabric design</p>', n=3, where=w)
+               '<p style="font-size:12.5px;margin-top:6px">AI-assisted fabric design</p>', n=2, where=w)
     return html
 
 
 # ---------- A + C + D: Products page ----------
-SEG = {  # fabric -> (Graphics, Medical) entries for the segment table and rows
-    'calico': ('High-bandwidth frame and texture traffic', 'Low-power imaging backbone'),
-    'cashmere': ('Coherent CPU-GPU memory', 'Lean coherency, high reliability'),
-    'chiffon-ai': ('Multicast to shader cores', 'On-device diagnostic AI'),
-    'neurascale': ('Multi-die GPU switching', 'Imaging data aggregation'),
+SEG = {  # fabric -> Graphics entry for the segment table and rows
+    'calico': 'High-bandwidth frame and texture traffic',
+    'cashmere': 'Coherent CPU-GPU memory',
+    'chiffon-ai': 'Multicast to shader cores',
+    'neurascale': 'Multi-die GPU switching',
 }
 
 S2F = ('<div id="spec-to-fabric" class="s2f card pad rv">'
@@ -312,32 +299,32 @@ AI_WINDOW = ('<div class="card window rv"><div class="wbar"><i></i><i></i><i></i
 
 def products(html):
     w = ' [products]'
-    # A: segment table: Infrastructure -> Networking & telecom; Graphics and Medical columns
+    # A: segment table: Infrastructure -> Networking & telecom; Graphics column
     html = rep(html, '<table class="spec fam" style="min-width:880px"><thead><tr><th>Fabric</th><th>Datacenter</th><th>AI acceleration</th>'
                      '<th>Infrastructure</th><th>Automotive</th><th>Edge IoT</th></tr></thead>',
-               '<table class="spec fam" style="min-width:1180px"><thead><tr><th>Fabric</th><th>Datacenter</th><th>AI acceleration</th>'
-               '<th>Graphics</th><th>Networking &amp; telecom</th><th>Automotive</th><th>Medical</th><th>Edge IoT</th></tr></thead>', where=w)
+               '<table class="spec fam" style="min-width:1030px"><thead><tr><th>Fabric</th><th>Datacenter</th><th>AI acceleration</th>'
+               '<th>Graphics</th><th>Networking &amp; telecom</th><th>Automotive</th><th>Edge IoT</th></tr></thead>', where=w)
     a = html.index('<table class="spec fam"'); b = html.index('</table>', a)
     table = html[a:b]
 
     def row(m):
         cells = re.findall(r'<td>(.*?)</td>', m.group(2))
-        g, med = SEG[m.group(1)]
+        g = SEG[m.group(1)]
         assert len(cells) == 5, 'segment row changed in src: ' + m.group(1)
-        return m.group(0).replace(m.group(2), ''.join('<td>%s</td>' % c for c in cells[:2] + [g] + cells[2:4] + [med] + cells[4:]))
+        return m.group(0).replace(m.group(2), ''.join('<td>%s</td>' % c for c in cells[:2] + [g] + cells[2:]))
     table, n = re.subn(r'<tr><td><a href="products\.html#([a-z-]+)">.*?</div></td>((?:<td>.*?</td>){5})</tr>', row, table, flags=re.S)
     assert n == 4, 'content.py [products]: segment table rows: %d' % n
     html = html[:a] + table + html[b:]
-    # A: the per-fabric segment rows (Calico, Cashmere and the third row) get the same seven segments
+    # A: the per-fabric segment rows (Calico, Cashmere and the third row) get the same six segments
     def segrow(m):
         sec = html.rfind('<section id="', 0, m.start()); fam = re.match(r'<section id="([a-z-]+)"', html[sec:]).group(1)
         items = re.findall(r'<div><span>(.*?)</span><b>(.*?)</b></div>', m.group(1))
         assert [i[0] for i in items] == ['Datacenter', 'AI acceleration', 'Infrastructure', 'Automotive', 'Edge IoT'], 'segrow changed in src'
-        g, med = SEG.get(fam, (None, None))
+        g = SEG.get(fam)
         items[2] = ('Networking &amp; telecom', items[2][1])
         if g:
-            items = items[:2] + [('Graphics', g)] + items[2:4] + [('Medical', med)] + items[4:]
-        return '<div class="segrow rv' + (' seg7' if g else '') + '">' + ''.join('<div><span>%s</span><b>%s</b></div>' % i for i in items) + '</div>'
+            items = items[:2] + [('Graphics', g)] + items[2:]
+        return '<div class="segrow rv' + (' seg6' if g else '') + '">' + ''.join('<div><span>%s</span><b>%s</b></div>' % i for i in items) + '</div>'
     html, n = re.subn(r'<div class="segrow rv">((?:<div><span>.*?</span><b>.*?</b></div>){5})</div>', segrow, html)
     assert n == 3, 'content.py [products]: segrows: %d' % n
 
