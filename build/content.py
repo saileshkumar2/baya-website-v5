@@ -271,7 +271,7 @@ MARKET_PAGE = [
      [('Sustained bandwidth', 'shader cores and caches fed from high-bandwidth memory.'),
       ('Coherent CPU-GPU memory', 'for unified-memory graphics and compute.'),
       ('Real-time QoS', 'display and frame deadlines kept while compute runs.')],
-     ['chiffon-ai', 'cashmere', 'calico']),
+     ['calico', 'cashmere', 'weaverpro']),
     ('infrastructure', 'cyan', 'Networking &amp; Telecom', 'Predictable latency,<br><span class="grad">packet after packet.</span>',
      'From 5G and 6G radio access to switches, SmartNICs and the core, network silicon must move huge volumes of data '
      'within tight power, latency and thermal budgets.',
