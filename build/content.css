@@ -216,3 +216,7 @@
 /* r19: Home proof strip; three columns sized to their content so no item wraps */
 @media (min-width:1101px){#technology .assure ul{grid-template-columns:repeat(3,max-content);justify-content:space-between}}
 @media (min-width:981px) and (max-width:1100px){#technology .assure ul{grid-template-columns:repeat(2,max-content);column-gap:48px}}
+
+/* r20: film controls keep the time on one line on phones */
+.film-ctl [data-tm]{white-space:nowrap;flex-shrink:0}
+@media (max-width:640px){.film-ctl{gap:10px;padding:12px 14px}.film-ctl .dots{display:none}}

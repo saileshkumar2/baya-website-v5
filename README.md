@@ -29,6 +29,7 @@ These are at the top of `build/brand.py`. Set one to `False`, rebuild and redepl
   - **Dependability messaging:** Home "Why Baya" and its assurance strip, Technology "How we stand behind every design", Products and Company.
   - **Three industry-data pages:** `/interconnect-complexity/`, `/silicon-time-to-market/` and `/first-silicon-success/`, linked from the Home trend cards and the Technology dropdown. Sources and verification: `build/qa/TRENDS-SOURCES.md`.
   - **History of network-on-chip:** `/noc-history/` (`build/nochistory.py`), an educational page linked from Resources (era rail before the Glossary, "Read more") and the Resources dropdown. Sources and verification: `build/qa/NOC-HISTORY-SOURCES.md`.
+  - **30-second film:** the Home and Resources overview film is written in `build/film.js` (scenes drawn on canvas); `content.js()` injects it into `site.js`. Edit the scenes and timings there, then rebuild.
 
 ## How to contribute
 - **Comments and requests:** open an Issue. Include the page, the section, the screen width and a screenshot.
