@@ -1279,8 +1279,9 @@ TECH = (
      'scales from rack-scale AI switching to GPUs, telecom networks, vehicles and the lowest-power edge SoC.</p>',
      # r31 (site owner): the same message in three short sentences, without repeating the segment list
      '<h2 class="rv d1">Adopted by leaders<br><span class="grad">in every market.</span></h2><p class="lead rv d2">Leading silicon '
-     "teams in every segment build on Baya's fabric. The most advanced, feature-rich fabric platform, yet efficient by design. "
-     'The best solution for any requirement and any silicon.</p>'),  # the six market cards beside it name the segments
+     # r32 (site owner): deployed by leaders in each market, with the features each segment needs and the performance and efficiency to match
+     "teams in each of these markets have deployed Baya's fabric. It brings the features each segment demands, from high-radix "
+     'switching to functional safety and the lowest power at the edge, with the performance and efficiency to match.</p>'),
 )
 
 
