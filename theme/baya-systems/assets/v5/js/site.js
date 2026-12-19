@@ -236,16 +236,16 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    const p=eio(cl(t/1.6));c.save();c.fillStyle=`rgba(238,80,35,${.13+.06*Math.sin(t*8)})`;c.beginPath();for(let i=0;i<=90*p;i++){const q=i/90;c.lineTo(lerp(x0,x1,q),y0-Math.pow(q,3.1)*H*.5)}for(let i=Math.floor(90*p);i>=0;i--){const q=i/90;c.lineTo(lerp(x0,x1,q),y0-q*H*.06)}c.fill();
    c.lineWidth=5*u;c.strokeStyle='#ffc531';c.shadowColor='#ffc531';c.shadowBlur=14*u;c.beginPath();c.moveTo(x0,y0);c.lineTo(lerp(x0,x1,p),y0-p*H*.06);c.stroke();c.restore();
    big(c,'+7%',lerp(x0,x1,p)-10*u,y0-p*H*.06-18*u,34*u,'#ffc531','right',cl((t-.5)/.3));
-   kt(c,'Memory crawls. The gap widens *50% a year.*',W*.5,H*.24,46*u,t-.15);lab(c,'02 · Bandwidth',W*.5,H*.13,13*u,'#0086FF','center')},
+   kt(c,'Data movement crawls. The gap widens *50% a year.*',W*.5,H*.24,46*u,t-.15);lab(c,'02 · Bandwidth',W*.5,H*.13,13*u,'#0086FF','center')},
  energy(c,W,H,t,k,st,u){const cx=W*.64,cy=H*.66,R=eo(cl((t-.35)/1.5))*H*.29;c.save();const g=c.createRadialGradient(cx,cy,0,cx,cy,Math.max(1,R));g.addColorStop(0,'rgba(238,80,35,.5)');g.addColorStop(1,'rgba(238,80,35,.06)');c.fillStyle=g;c.beginPath();c.arc(cx,cy,R,0,TAU);c.fill();c.strokeStyle='rgba(238,80,35,.85)';c.lineWidth=2*u;c.shadowColor='#EE5023';c.shadowBlur=20*u;c.stroke();c.restore();
    lab(c,'03 · Energy',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Moving data costs *more than computing on it.*',W*.5,H*.24,46*u,t-.1);
    glowDot(c,W*.2,cy,4*u,'#0086FF',14*u);lab(c,'32-bit add · 0.1 pJ',W*.2,cy+34*u,12*u,'#7cc4ff','center',cl(t/.4));
    const n=Math.round(1+6399*eio(cl((t-.4)/1.4)));big(c,n.toLocaleString()+'×',cx,cy+30*u,92*u,'#fff','center',cl((t-.3)/.2));lab(c,'DRAM read · 640 pJ',cx,cy+64*u,12*u,'#ffb3c0','center',cl((t-.6)/.3))},
  paths(c,W,H,t,k,st,u){lab(c,'04 · Chiplets & scale',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Every chiplet *multiplies* the paths.',W*.5,H*.24,46*u,t-.1);
-   const n=Math.round(4*Math.pow(8,eio(cl((t-.2)/2.2)))),sh=n,cx=W*.73,cy=H*.64,R=H*.28,P=[];for(let i=0;i<sh;i++){const a=i/sh*TAU+t*.25;P.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}
-   c.save();c.globalAlpha=Math.max(.1,Math.min(.55,8/sh));c.strokeStyle=grad(c,cx-R,cx+R,['#0086FF','#09DEAB']);c.lineWidth=.8*u;c.beginPath();for(let i=0;i<sh;i++)for(let j=i+1;j<sh;j++){c.moveTo(...P[i]);c.lineTo(...P[j])}c.stroke();c.restore();
+   const n=Math.round(4*Math.pow(16,eio(cl((t-.2)/1.8)))),sh=n,cx=W*.73,cy=H*.64,R=H*.28,P=[];for(let i=0;i<sh;i++){const a=i/sh*TAU+t*.25;P.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}
+   c.save();c.globalAlpha=Math.max(.06,Math.min(.55,6/sh));c.strokeStyle=grad(c,cx-R,cx+R,['#0086FF','#09DEAB']);c.lineWidth=(sh>32?.55:.8)*u;c.beginPath();for(let i=0;i<sh;i++)for(let j=i+1;j<sh;j++){c.moveTo(...P[i]);c.lineTo(...P[j])}c.stroke();c.restore();
    P.forEach(q=>glowDot(c,q[0],q[1],Math.max(2.2,5.5-sh/18)*u,'#e9effc',6));
-   big(c,(n*(n-1)/2).toLocaleString(),W*.07,H*.62,92*u,'grad');lab(c,n.toLocaleString()+' agents → paths to keep coherent',W*.07,H*.62+34*u,13*u,'#97a7c8')},
+   big(c,(n*(n-1)/2).toLocaleString(),W*.07,H*.62,92*u,'grad');lab(c,n.toLocaleString()+' chiplets → paths to keep coherent',W*.07,H*.62+34*u,13*u,'#97a7c8')},
  clock(c,W,H,t,k,st,u){lab(c,'05 · Time & risk',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Less time. *More risk.*',W*.5,H*.24,56*u,t-.1);
    const x0=W*.07,bw=W*.62,p=eio(cl((t-.4)/1.2));[['Concept to tape-out',lerp(1,.3,p),p<.5?'2–3 years':'9 months','#ffc531'],['First-silicon success',lerp(.33,.05,p),Math.round(lerp(33,5,p))+'%','#EE5023']].forEach(([l,f,v,col],i)=>{const y=H*(.47+i*.22);
      lab(c,l,x0,y-12*u,12*u,'#97a7c8');c.fillStyle='rgba(255,255,255,.05)';rr(c,x0,y,bw,40*u,8*u);c.fill();c.save();c.fillStyle=col;c.shadowColor=col;c.shadowBlur=16*u;rr(c,x0,y,Math.max(4,bw*f),40*u,8*u);c.fill();c.restore();big(c,v,x0+bw+20*u,y+32*u,38*u,col)})},
@@ -265,11 +265,11 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
      for(let q=0;q<14;q++){const tt=(t*.7+q*.13)%1;glowDot(c,cx-bw/2+tt*bw,cy-bh/2+(q%5)*bh/4,3.2*u,cols[q%10],12*u)}}
    const names=['Calico','Cashmere','Chiffon-AI','NeuraScale','Unified D2D','Hardened Fabric'],ni=Math.floor(cl((t-1.4)/1.4)*names.length);if(t>1.4){c.font=`600 ${15*u}px ${HF}`;c.textAlign='center';const s=names.join('   ·   ');c.fillStyle='rgba(151,167,200,.6)';c.fillText(s,cx,H*.92);
      let acc=0;const full=c.measureText(s).width;names.forEach((nm,j)=>{const w=c.measureText(nm).width;if(j===Math.min(ni,5)){c.fillStyle='#fff';c.textAlign='left';c.fillText(nm,cx-full/2+acc,H*.92);c.textAlign='center'}acc+=w+c.measureText('   ·   ').width})}},
- scale(c,W,H,t,k,st,u){const steps=[[4,'400 Tb/s'],[16,'1.6 Pb/s'],[64,'6.4 Pb/s']],si=Math.min(2,Math.floor(t/.85)),n=steps[si][0],LAY={4:[2,2],16:[4,4],64:[8,8]},[cols,rows]=LAY[n];
+ scale(c,W,H,t,k,st,u){const steps=[[1,'100 Tb/s'],[2,'200 Tb/s'],[4,'400 Tb/s'],[16,'1.6 Pb/s']],si=Math.min(3,Math.floor(t/.62)),n=steps[si][0],LAY={1:[1,1],2:[2,1],4:[2,2],16:[4,4]},[cols,rows]=LAY[n];
    kt(c,'NeuraScale: *scales with every chiplet.*',W*.5,H*.17,44*u,t-.05);big(c,steps[si][1],W*.07,H*.58,64*u,'amber','left');lab(c,n+(n>1?' chiplets':' chiplet')+' · non-blocking',W*.07,H*.58+28*u,13*u,'#ffc9a6','left');
    st.si=si;
    const area={x:W*.47,y:H*.27,w:W*.47,h:H*.66},s=Math.min(area.w/(cols+(cols-1)*.22),area.h/(rows+(rows-1)*.22)),g=s*.22,tw=cols*s+(cols-1)*g,th=rows*s+(rows-1)*g,x0=area.x+(area.w-tw)/2,y0=area.y+(area.h-th)/2;
-   if(!st.ch)st.ch=[...Array(64)].map(()=>({x:W/2,y:H*.6,s:0}));st.ch.forEach((q,i)=>{const on=i<n,cq=i%cols,cr=Math.floor(i/cols);const tx=on?x0+cq*(s+g):q.x,ty=on?y0+cr*(s+g):q.y,ts=on?s:0;q.x=lerp(q.x,tx,.3);q.y=lerp(q.y,ty,.3);q.s=lerp(q.s,ts,.3);
+   if(!st.ch)st.ch=[...Array(16)].map(()=>({x:W/2,y:H*.6,s:0}));st.ch.forEach((q,i)=>{const on=i<n,cq=i%cols,cr=Math.floor(i/cols);const tx=on?x0+cq*(s+g):q.x,ty=on?y0+cr*(s+g):q.y,ts=on?s:0;q.x=lerp(q.x,tx,.3);q.y=lerp(q.y,ty,.3);q.s=lerp(q.s,ts,.3);
      if(q.s>2){chip(c,q.x,q.y,q.s,t);if(on&&cq<cols-1){c.fillStyle='#ffc531';c.fillRect(q.x+q.s,q.y+q.s*.32,g,Math.max(2,q.s*.035));c.fillRect(q.x+q.s,q.y+q.s*.64,g,Math.max(2,q.s*.035))}if(on&&cr<rows-1){c.fillStyle='#ffc531';c.fillRect(q.x+q.s*.32,q.y+q.s,Math.max(2,q.s*.035),g);c.fillRect(q.x+q.s*.64,q.y+q.s,Math.max(2,q.s*.035),g)}}})},
  code(c,W,H,t,k,st,u){kt(c,'WeaverPro: *from Python to verified fabric.*',W*.5,H*.15,44*u,t-.05);const px=W*.06,py=H*.26,pw=W*.42,ph=H*.64;c.fillStyle='rgba(8,18,44,.9)';c.strokeStyle='rgba(126,166,255,.25)';c.lineWidth=1;rr(c,px,py,pw,ph,12*u);c.fill();c.stroke();
    ['#ff5f57','#febc2e','#28c840'].forEach((cc,i)=>glowDot(c,px+18*u+i*16*u,py+16*u,4*u,cc,0));c.font=`${14*u}px ${MF}`;let chars=Math.floor((t-.2)*165);c.textAlign='left';
