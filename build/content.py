@@ -1012,6 +1012,82 @@ FINAL_PAGE['resources'].append(('<a href="resources.html#podcasts">Podcasts</a><
 # the Resources dropdown on every page links the new page
 FINAL_RAW.append(('<a href="resources.html#glossary"><span class="mi">Glossary</span></a>',
                   '<a href="noc-history.html"><span class="mi">History of NoC</span></a><a href="resources.html#glossary"><span class="mi">Glossary</span></a>'))
+# r14 (site owner): glossary terms the latest architecture specifications use often, merged into the A-Z (public-safe wording)
+GLOSSARY_ADD = [
+    # transport and packet fabric
+    ('Arbitration', 'How a router or other shared resource selects which of several competing requesters uses an output in a given cycle, according to priority and fairness rules.'),
+    ('Credit-based flow control', 'A flow-control method in which a sender transmits only while it holds credits for free buffer space at the receiver; the receiver returns credits as space frees.'),
+    ('Header', 'The control portion of a packet, carrying routing and identification information that fabric components use to forward it.'),
+    ('Payload', 'The data portion of a packet, which the fabric transports without interpreting its contents.'),
+    ('Route', 'The sequence of routers and links a packet traverses from its source to its destination.'),
+    ('Source routing', 'A routing method in which the route is decided where a packet enters the fabric and carried with it; each router follows that information.'),
+    ('Ingress / Egress', 'The points at which traffic enters (ingress) and leaves (egress) the fabric through a bridge.'),
+    ('Wormhole switching', 'A forwarding technique in which a router passes a packet’s flits onward as they arrive, without waiting for the whole packet.'),
+    ('Store-and-forward', 'A buffering mode in which a component holds a packet, or part of it, before forwarding it, trading latency for a gap-free flit stream.'),
+    ('VOQ (Virtual output queue)', 'An input-buffer organization with a separate queue per output, so a blocked output does not stall traffic headed elsewhere (head-of-line blocking).'),
+    ('Width conversion', 'Changing the data width between fabric components by combining narrow flits into wide ones, or splitting wide flits into narrow ones.'),
+    ('Load balancing', 'Distributing traffic across parallel links or paths between the same points, to increase usable bandwidth and reduce congestion.'),
+    ('Ordering', 'The rules that determine whether transactions or packets arrive in the order they were sent; fabrics typically guarantee order within a defined channel or class.'),
+    ('Die-to-die (D2D)', 'A connection between separate dies in one package, used to extend an on-chip fabric across chiplets over an interface such as UCIe.'),
+    ('Chiplet', 'A die designed to be combined with other dies in one package so that together they act as a single larger system.'),
+    # AMBA memory-mapped traffic
+    ('Initiator', 'A component that starts transactions by sending requests into the fabric, such as a processor, accelerator or DMA engine.'),
+    ('Target', 'A component that receives requests from the fabric and returns responses, such as a memory controller or peripheral.'),
+    ('Manager / Subordinate', 'AMBA terms for the two sides of an interface: the manager issues requests and the subordinate responds.'),
+    ('Transaction', 'A complete exchange between an initiator and a target, made up of a request and its response, such as a read or a write.'),
+    ('Outstanding transaction', 'A transaction that has been issued but has not yet received its response; supporting many at once hides latency and sustains bandwidth.'),
+    ('Burst', 'An AXI transaction that moves several consecutive data beats from a single address request.'),
+    ('Address map', 'The set of address ranges, with their attributes and destinations, that the fabric uses to decide where each request goes.'),
+    ('Address interleaving', 'Spreading one address range across several targets, such as memory channels, using a function of the address, to balance load and bandwidth.'),
+    ('APB', 'Advanced Peripheral Bus: a simple, low-power AMBA protocol for low-bandwidth peripherals and configuration registers.'),
+    ('AXI-Lite', 'A reduced subset of AXI for single-beat transfers, typically used for register access.'),
+    ('ACE-Lite', 'AXI Coherency Extensions Lite: an AMBA protocol that lets a component without a snooped cache read and write shared memory coherently.'),
+    # coherency
+    ('Cache coherency', 'The guarantee that all agents sharing memory observe one consistent value for each address, even when copies are held in several caches.'),
+    ('Cache line', 'The fixed-size block of memory that caches store and coherency protocols track as a single unit.'),
+    ('Snoop', 'A request from a home node to a caching agent to query, return or invalidate its copy of a cache line, keeping caches coherent.'),
+    ('Snoop filter', 'A directory, usually at the home node, that records which agents may hold a cache line, so snoops are sent only where needed.'),
+    ('Point of coherency', 'The point in a system, usually a home node, where all accesses to an address are ordered and every agent sees the same data.'),
+    ('IO coherency', 'One-way coherency in which an agent without its own coherent cache, such as an accelerator or I/O device, sees data coherent with processor caches.'),
+    ('SLC (System level cache)', 'A shared cache in the interconnect, in front of memory, that serves all requesters and reduces memory traffic and latency.'),
+    ('Subordinate node', 'In CHI, a node that completes requests from a home node, typically a memory controller or other memory-mapped target.'),
+    ('DVM (Distributed virtual memory)', 'AMBA messages that broadcast translation and cache maintenance operations to all processors and system MMUs sharing virtual memory.'),
+    ('CHI C2C', 'An Arm AMBA specification that carries CHI coherent traffic between chips or chiplets over a chip-to-chip or die-to-die link.'),
+    ('Retry', 'A CHI flow-control mechanism in which a busy completer declines a request and later grants a credit that allows the requester to resend it.'),
+    # reliability and safety
+    ('Parity', 'Check bits added to data or control signals so hardware can detect corruption during transport or storage.'),
+    ('ECC (Error-correcting code)', 'Redundant check bits that let hardware detect and correct errors in stored or transported data.'),
+    ('Poison', 'A marker carried with data known to be corrupt, so the consumer can detect and contain the error instead of using bad data.'),
+    ('Interrupt', 'A signal raised by a fabric component to notify system software of an event, such as an error or a counter overflow.'),
+    ('FuSa (Functional safety)', 'The discipline of designing hardware so that faults are detected and handled to keep a system safe, commonly in line with ISO 26262.'),
+]
+
+
+def glossary(html):
+    """Merge GLOSSARY_ADD into the Resources glossary: one sorted A-Z, letter index rebuilt, no duplicate terms."""
+    a = html.index('<div class="az">')
+    b = html.index('</section>', a)
+    body = html[a:b]
+    terms = re.findall(r'<dl><dt>(.*?)</dt><dd>(.*?)</dd></dl>', body)
+    have = {t.lower() for t, _ in terms}
+    for t, d in GLOSSARY_ADD:
+        assert t.lower() not in have, 'content.py [glossary]: %s already defined' % t
+        have.add(t.lower())
+    terms = sorted(terms + list(GLOSSARY_ADD), key=lambda x: re.sub(r'[^a-z0-9]', '', x[0].lower()))
+    letters = []
+    for t, d in terms:
+        L = t[0].upper()
+        if not letters or letters[-1][0] != L:
+            letters.append((L, []))
+        letters[-1][1].append((t, d))
+    az = '<div class="az">%s</div>' % ''.join('<a href="#g-%s">%s</a>' % (L, L) for L, _ in letters)
+    blocks = ''.join('<div id="g-%s" style="font-family:var(--h);font-size:30px;font-weight:600;color:var(--cyan);margin:30px 0 0">%s</div>'
+                     '<div class="gloss">%s</div>' % (L, L, ''.join('<dl><dt>%s</dt><dd>%s</dd></dl>' % x for x in items)) for L, items in letters)
+    # the section ends: ...last gloss</div></div>(wrap)
+    end = body.rindex('</div>')            # closes .wrap
+    return html[:a] + az + blocks + body[end:] + html[b:]
+
+
 _seen = set()
 
 
@@ -1023,6 +1099,8 @@ def final(page, html):
         if old in html:
             _seen.add(old)
         html = html.replace(old, new)
+    if page == 'resources' and GLOSSARY_ADD:
+        html = glossary(html)
     for t in FINAL_PAGE.get(page, []):   # (old, new) or (old, new, count)
         html = rep(html, t[0], t[1], n=t[2] if len(t) > 2 else 1, where=' [final:%s]' % page)
     return html
