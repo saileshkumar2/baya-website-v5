@@ -830,9 +830,12 @@ def build():
         if CONTENT:                       # change 18 (r9): titles only, no eyebrows (content.titles)
             html = content.titles(p, html)
             html = content.voice(p, html)   # r10: one neutral voice (content.voice)
+            html = content.final(p, html)   # r11: Unified D2D, 2x perf per area, four proofs
         if RECOLOR:
             html = protect_data(html, brand_colours)   # change 6 (never inside data: URIs)
         open(os.path.join(DIST, p + '.html'), 'w').write(html)
+    if CONTENT:
+        content.final_check()
     print('dist: %d pages (zip + changes 1-18, RECOLOR=%s, CONTENT=%s)' % (len(PAGES) + (len(content.PAGES) if CONTENT else 0), RECOLOR, CONTENT))
 
 
