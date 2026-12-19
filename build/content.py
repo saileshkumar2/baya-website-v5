@@ -1266,10 +1266,11 @@ TECH = (
     ('<p class="lead rv d2"><b style="color:var(--text);font-weight:500">Any requirement. One platform.</b> Silicon-proven fabric IP and '
      'AI-first system software that connect compute, memory and accelerators in any SoC or chiplet design.</p>',
      # r28 (site owner): no product names (the WeaveIP and WeaverPro marks sit right below); the essence of the solution
-     '<p class="lead hero-lines rv d2"><b>Data movement now defines every chip.</b>'
-     '<span>Baya builds the fabric that moves it, for any protocol, topology and scale.</span>'
-     '<span>Designed at AI speed, proven in silicon, ready for tape-out.</span>'
-     '<span>Best PPA. Fastest time to market. Zero risk.</span></p>'),
+     # r29 (site owner): depth of the technology, its architecture, how it is built, and the proof
+     '<p class="lead hero-lines rv d2"><b>The most advanced fabric technology, from decades of interconnect expertise.</b>'
+     '<span>Unified for any protocol, scalable to many chiplets, with the best PPA.</span>'
+     '<span>Software-defined, AI-accelerated and correct by construction.</span>'
+     '<span>Proven in customer silicon and test chips.</span></p>'),
     # r20 (site owner): the markets section names market segments and the adoption by leading teams in each
     ('<h2 class="rv d1">From data center<br><span class="grad">to edge.</span></h2><p class="lead rv d2">The same silicon-proven transport '
      'scales from rack-scale AI switching to GPUs, telecom networks, vehicles and the lowest-power edge SoC.</p>',
