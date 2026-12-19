@@ -52,10 +52,10 @@ Object.assign(S,{
      cap(c,'2–3 years',bx,H*.37-10*u,u,a*(1-cl((t-1.2)/.3))*.9+.1,'rgba(151,167,200,.8)','left',10)}
    big(c,f>.6?'2–3 yrs':'9 months',X[1],ny,NS,'#ffc531','center',a);cap(c,mob(c)?'concept to tape-out':'fastest concept to tape-out',X[1],ny+28*u,u,a);if(!mob(c))cap(c,'silicon on a yearly clock',X[1],ny+46*u,u,a,'rgba(151,167,200,.7)');
    /* risk: first-silicon success falls */
-   a=cl((t-.8)/.3);const sx=X[2]-W*.09,sw=W*.18,sy=H*.33,sh=H*.17,pts=[[0,33],[.6,24],[1,14]],e=eio(cl((t-.9)/1));
-   if(a>0){c.save();c.globalAlpha=a;c.strokeStyle='#ff5d7a';c.lineWidth=3*u;c.shadowColor='#ff5d7a';c.shadowBlur=12*u;c.beginPath();const M=40;for(let i=0;i<=M*e;i++){const q=i/M,v=q<.6?lerp(33,24,q/.6):lerp(24,14,(q-.6)/.4);const yy=sy+sh*(1-(v-10)/25);i?c.lineTo(sx+q*sw,yy):c.moveTo(sx,yy)}c.stroke();c.restore();
-     pts.forEach(([q,v])=>{if(q<=e+.001)glowDot(c,sx+q*sw,sy+sh*(1-(v-10)/25),3.5*u,'#ffb3c0',8*u)})}
-   const v=Math.round(e<.6?lerp(33,24,e/.6):lerp(24,14,(e-.6)/.4));big(c,v+'%',X[2],ny,NS,'#ff8aa0','center',a);cap(c,'first-silicon success',X[2],ny+28*u,u,a);if(!mob(c))cap(c,'33% in 2016 · 14% in 2024',X[2],ny+46*u,u,a,'rgba(151,167,200,.7)')},
+   a=cl((t-.8)/.3);const sx=X[2]-W*.09,sw=W*.18,sy=H*.33,sh=H*.17,pts=[[0,33],[.6,24],[.8,14],[1,5]],e=eio(cl((t-.9)/1));
+   if(a>0){c.save();c.globalAlpha=a;c.strokeStyle='#ff5d7a';c.lineWidth=3*u;c.shadowColor='#ff5d7a';c.shadowBlur=12*u;c.beginPath();const M=40,f2=q=>q<.6?lerp(33,24,q/.6):q<.8?lerp(24,14,(q-.6)/.2):lerp(14,5,(q-.8)/.2);for(let i=0;i<=M*e;i++){const q=i/M,v=f2(q);const yy=sy+sh*(1-(v-3)/32);i?c.lineTo(sx+q*sw,yy):c.moveTo(sx,yy)}c.stroke();c.restore();
+     pts.forEach(([q,v])=>{if(q<=e+.001)glowDot(c,sx+q*sw,sy+sh*(1-(v-3)/32),3.5*u,'#ffb3c0',8*u)})}
+   const v=Math.round(e<.6?lerp(33,24,e/.6):e<.8?lerp(24,14,(e-.6)/.2):lerp(14,5,(e-.8)/.2));big(c,v+'%',X[2],ny,NS,'#ff8aa0','center',a);cap(c,'first-silicon success',X[2],ny+28*u,u,a);if(!mob(c))cap(c,'33% in 2016 · 5% in 2026',X[2],ny+46*u,u,a,'rgba(151,167,200,.7)')},
 
  /* 3 · The Baya Platform: WeaveIP and WeaverPro, in the Home pillar words */
  v4platform(c,W,H,t,k,st,u){ttl(c,W,H,'The Baya *Platform.*',t,u);

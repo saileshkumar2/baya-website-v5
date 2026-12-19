@@ -590,6 +590,11 @@ section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 72px)}
 .film-ctl [data-tm]{white-space:nowrap;flex-shrink:0}
 @media (max-width:640px){.film-ctl{gap:10px;padding:12px 14px}.film-ctl .dots{display:none}}
 
+/* r21: every sub-navigation fits its bar; Products (eleven links) drops its redundant label on desktop */
+.subnav-in{gap:2px}
+.subnav .subnav-in a{font-size:14px;padding:7px 11px}
+@media (min-width:1025px){.subnav-in:has(a[href$="#weaveip"]) .lbl{display:none}}
+
 
 /* ==========================================================================================================================
    change 5 (18 Dec 2026, user): our fonts and hierarchy on the zip, from Website/docs/Typography Rules.md (strict sheet, v1.0).
