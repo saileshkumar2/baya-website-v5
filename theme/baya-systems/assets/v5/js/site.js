@@ -226,7 +226,7 @@ function particlesFrom(img,W,H,maxW){try{const w=Math.round(maxW),h=Math.round(w
   for(let yy=0;yy<h;yy+=step)for(let xx=0;xx<w;xx+=step){const i=(yy*w+xx)*4;if(d[i+3]>140)pts.push({x:xx-w/2,y:yy-h/2,c:`rgb(${d[i]},${d[i+1]},${d[i+2]})`,sx:(Math.random()-.5)*W*1.6,sy:(Math.random()-.5)*H*1.6,dl:Math.random()*.35})}return {pts,w,h}}catch(e){return null}}
 
 const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 scale */
- compute(c,W,H,t,k,st,u){lab(c,'01 · The new bottleneck',W*.07,H*.13,13*u,'#0086FF');kt(c,'Compute keeps *compounding.*',W*.07,H*.24,56*u,t-.1,{align:'left'});
+ compute(c,W,H,t,k,st,u){lab(c,'01 · The new bottleneck',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Compute keeps *compounding.*',W*.5,H*.24,56*u,t-.1);
    const x0=W*.07,x1=W*.96,y0=H*.9,p=eio(cl((t-.2)/2.1)),N=90,pts=[];for(let i=0;i<=N*p;i++){const q=i/N;pts.push([lerp(x0,x1,q),y0-Math.pow(q,3.1)*H*.5])}
    if(pts.length>1){c.save();c.lineWidth=5*u;c.strokeStyle=grad(c,x0,x1,['#0086FF','#9b7dff','#EE5023']);c.shadowColor='#EE5023';c.shadowBlur=18*u;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke();c.restore();const e=pts[pts.length-1];glowDot(c,e[0],e[1],7*u,'#fff',26*u);
      if(!st.sp)st.sp=[];if(Math.random()<.9)st.sp.push({x:e[0],y:e[1],vx:-Math.random()*3*u,vy:Math.random()*2*u,l:1});st.sp=st.sp.filter(q=>(q.l-=.03)>0);st.sp.forEach(q=>{q.x+=q.vx;q.y+=q.vy;c.globalAlpha=q.l;glowDot(c,q.x,q.y,2*u,'#EE5023',8);c.globalAlpha=1});
@@ -235,17 +235,17 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    const p=eio(cl(t/1.6));c.save();c.fillStyle=`rgba(238,80,35,${.13+.06*Math.sin(t*8)})`;c.beginPath();for(let i=0;i<=90*p;i++){const q=i/90;c.lineTo(lerp(x0,x1,q),y0-Math.pow(q,3.1)*H*.5)}for(let i=Math.floor(90*p);i>=0;i--){const q=i/90;c.lineTo(lerp(x0,x1,q),y0-q*H*.06)}c.fill();
    c.lineWidth=5*u;c.strokeStyle='#ffc531';c.shadowColor='#ffc531';c.shadowBlur=14*u;c.beginPath();c.moveTo(x0,y0);c.lineTo(lerp(x0,x1,p),y0-p*H*.06);c.stroke();c.restore();
    big(c,'+7%',lerp(x0,x1,p)-10*u,y0-p*H*.06-18*u,34*u,'#ffc531','right',cl((t-.5)/.3));
-   kt(c,'Memory crawls. The gap widens *50% a year.*',W*.07,H*.24,46*u,t-.15,{align:'left'});lab(c,'02 · Bandwidth',W*.07,H*.13,13*u,'#0086FF')},
+   kt(c,'Memory crawls. The gap widens *50% a year.*',W*.5,H*.24,46*u,t-.15);lab(c,'02 · Bandwidth',W*.5,H*.13,13*u,'#0086FF','center')},
  energy(c,W,H,t,k,st,u){const cx=W*.64,cy=H*.66,R=eo(cl((t-.35)/1.5))*H*.29;c.save();const g=c.createRadialGradient(cx,cy,0,cx,cy,Math.max(1,R));g.addColorStop(0,'rgba(238,80,35,.5)');g.addColorStop(1,'rgba(238,80,35,.06)');c.fillStyle=g;c.beginPath();c.arc(cx,cy,R,0,TAU);c.fill();c.strokeStyle='rgba(238,80,35,.85)';c.lineWidth=2*u;c.shadowColor='#EE5023';c.shadowBlur=20*u;c.stroke();c.restore();
-   lab(c,'03 · Energy',W*.5,H*.11,13*u,'#0086FF','center');kt(c,'Moving data costs *more than computing on it.*',W*.5,H*.21,46*u,t-.1);
+   lab(c,'03 · Energy',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Moving data costs *more than computing on it.*',W*.5,H*.24,46*u,t-.1);
    glowDot(c,W*.2,cy,4*u,'#0086FF',14*u);lab(c,'32-bit add · 0.1 pJ',W*.2,cy+34*u,12*u,'#7cc4ff','center',cl(t/.4));
    const n=Math.round(1+6399*eio(cl((t-.4)/1.4)));big(c,n.toLocaleString()+'×',cx,cy+30*u,92*u,'#fff','center',cl((t-.3)/.2));lab(c,'DRAM read · 640 pJ',cx,cy+64*u,12*u,'#ffb3c0','center',cl((t-.6)/.3))},
- paths(c,W,H,t,k,st,u){lab(c,'04 · Chiplets & scale',W*.07,H*.13,13*u,'#0086FF');kt(c,'Every chiplet *multiplies* the paths.',W*.07,H*.24,46*u,t-.1,{align:'left'});
+ paths(c,W,H,t,k,st,u){lab(c,'04 · Chiplets & scale',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Every chiplet *multiplies* the paths.',W*.5,H*.24,46*u,t-.1);
    const n=Math.round(4*Math.pow(8,eio(cl((t-.2)/2.2)))),sh=n,cx=W*.73,cy=H*.64,R=H*.28,P=[];for(let i=0;i<sh;i++){const a=i/sh*TAU+t*.25;P.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}
    c.save();c.globalAlpha=Math.max(.1,Math.min(.55,8/sh));c.strokeStyle=grad(c,cx-R,cx+R,['#0086FF','#09DEAB']);c.lineWidth=.8*u;c.beginPath();for(let i=0;i<sh;i++)for(let j=i+1;j<sh;j++){c.moveTo(...P[i]);c.lineTo(...P[j])}c.stroke();c.restore();
    P.forEach(q=>glowDot(c,q[0],q[1],Math.max(2.2,5.5-sh/18)*u,'#e9effc',6));
    big(c,(n*(n-1)/2).toLocaleString(),W*.07,H*.62,92*u,'grad');lab(c,n.toLocaleString()+' agents → paths to keep coherent',W*.07,H*.62+34*u,13*u,'#97a7c8')},
- clock(c,W,H,t,k,st,u){lab(c,'05 · Time & risk',W*.07,H*.13,13*u,'#0086FF');kt(c,'Less time. *More risk.*',W*.07,H*.24,56*u,t-.1,{align:'left'});
+ clock(c,W,H,t,k,st,u){lab(c,'05 · Time & risk',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Less time. *More risk.*',W*.5,H*.24,56*u,t-.1);
    const x0=W*.07,bw=W*.62,p=eio(cl((t-.4)/1.2));[['Concept to tape-out',lerp(1,.3,p),p<.5?'2–3 years':'9 months','#ffc531'],['First-silicon success',lerp(.33,.05,p),Math.round(lerp(33,5,p))+'%','#EE5023']].forEach(([l,f,v,col],i)=>{const y=H*(.47+i*.22);
      lab(c,l,x0,y-12*u,12*u,'#97a7c8');c.fillStyle='rgba(255,255,255,.05)';rr(c,x0,y,bw,40*u,8*u);c.fill();c.save();c.fillStyle=col;c.shadowColor=col;c.shadowBlur=16*u;rr(c,x0,y,Math.max(4,bw*f),40*u,8*u);c.fill();c.restore();big(c,v,x0+bw+20*u,y+32*u,38*u,col)})},
  reveal(c,W,H,t,k,st,u){const img=getImg('logo.webp');if(img.complete&&img.naturalWidth&&!st.lp)st.lp=particlesFrom(img,W,H,Math.min(W*.42,520))||'none';const cx=W*.5,cy=H*.42;
@@ -262,10 +262,10 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    const pop=bk(cl((t-1.25)/.45));if(pop>0){const bw=W*.5*pop,bh=H*.36*pop,nx=8,ny=4;c.save();c.strokeStyle=grad(c,cx-bw/2,cx+bw/2,['#0086FF','#09DEAB']);c.lineWidth=2.4*u;c.shadowColor='#0086FF';c.shadowBlur=14*u;
      for(let q=0;q<=ny;q++){c.beginPath();c.moveTo(cx-bw/2,cy-bh/2+q*bh/ny);c.lineTo(cx+bw/2,cy-bh/2+q*bh/ny);c.stroke()}for(let q=0;q<=nx;q++){c.beginPath();c.moveTo(cx-bw/2+q*bw/nx,cy-bh/2);c.lineTo(cx-bw/2+q*bw/nx,cy+bh/2);c.stroke()}c.restore();
      for(let q=0;q<14;q++){const tt=(t*.7+q*.13)%1;glowDot(c,cx-bw/2+tt*bw,cy-bh/2+(q%5)*bh/4,3.2*u,cols[q%10],12*u)}}
-   const names=['Calico','Cashmere','Chiffon-AI','NeuraScale','D2D IP','Hardened fabric'],ni=Math.floor(cl((t-1.4)/1.4)*names.length);if(t>1.4){c.font=`600 ${15*u}px ${HF}`;c.textAlign='center';const s=names.join('   ·   ');c.fillStyle='rgba(151,167,200,.6)';c.fillText(s,cx,H*.92);
+   const names=['Calico','Cashmere','Chiffon-AI','NeuraScale','Unified D2D','Hardened fabric'],ni=Math.floor(cl((t-1.4)/1.4)*names.length);if(t>1.4){c.font=`600 ${15*u}px ${HF}`;c.textAlign='center';const s=names.join('   ·   ');c.fillStyle='rgba(151,167,200,.6)';c.fillText(s,cx,H*.92);
      let acc=0;const full=c.measureText(s).width;names.forEach((nm,j)=>{const w=c.measureText(nm).width;if(j===Math.min(ni,5)){c.fillStyle='#fff';c.textAlign='left';c.fillText(nm,cx-full/2+acc,H*.92);c.textAlign='center'}acc+=w+c.measureText('   ·   ').width})}},
  scale(c,W,H,t,k,st,u){const steps=[[1,'100 Tb/s'],[2,'200 Tb/s'],[4,'400 Tb/s'],[16,'1.6 Pb/s']],si=Math.min(3,Math.floor(t/.62)),n=steps[si][0],LAY={1:[1,1],2:[2,1],4:[2,2],16:[4,4]},[cols,rows]=LAY[n];
-   kt(c,'NeuraScale: *just add chiplets.*',W*.07,H*.17,44*u,t-.05,{align:'left'});big(c,steps[si][1],W*.07,H*.58,64*u,'amber','left');lab(c,n+(n>1?' chiplets':' chiplet')+' · non-blocking',W*.07,H*.58+28*u,13*u,'#ffc9a6','left');
+   kt(c,'NeuraScale: *just add chiplets.*',W*.5,H*.17,44*u,t-.05);big(c,steps[si][1],W*.07,H*.58,64*u,'amber','left');lab(c,n+(n>1?' chiplets':' chiplet')+' · non-blocking',W*.07,H*.58+28*u,13*u,'#ffc9a6','left');
    if(st.si!==si){st.si=si;st.shake=4*u}
    const area={x:W*.47,y:H*.27,w:W*.47,h:H*.66},s=Math.min(area.w/(cols+(cols-1)*.22),area.h/(rows+(rows-1)*.22)),g=s*.22,tw=cols*s+(cols-1)*g,th=rows*s+(rows-1)*g,x0=area.x+(area.w-tw)/2,y0=area.y+(area.h-th)/2;
    if(!st.ch)st.ch=[...Array(16)].map(()=>({x:W/2,y:H*.6,s:0}));st.ch.forEach((q,i)=>{const on=i<n,cq=i%cols,cr=Math.floor(i/cols);const tx=on?x0+cq*(s+g):q.x,ty=on?y0+cr*(s+g):q.y,ts=on?s:0;q.x=lerp(q.x,tx,.3);q.y=lerp(q.y,ty,.3);q.s=lerp(q.s,ts,.3);
@@ -287,7 +287,7 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    c.lineWidth=3*u;for(let i=0;i<N;i++){const a=P[i],b=P[(i+1)%N],broken=!bad&&i===2;c.strokeStyle=bad?`rgba(238,80,35,${.6+.4*Math.sin(t*14)})`:broken?'rgba(255,255,255,.08)':'#09DEAB';c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()}
    P.forEach(p=>{c.fillStyle='#0b1838';c.strokeStyle=bad?'#EE5023':'#09DEAB';c.lineWidth=2*u;rr(c,p[0]-12*u,p[1]-12*u,24*u,24*u,5*u);c.fill();c.stroke()});
    if(bad)lab(c,'cycle detected',cx,cy+5*u,13*u,'#EE5023','center');else{const a=bk(cl((t-1.3)/.4));c.save();c.translate(cx,cy);c.scale(a,a);glowDot(c,0,0,30*u,'rgba(9,222,171,.25)',20*u);c.strokeStyle='#09DEAB';c.lineWidth=4*u;c.beginPath();c.moveTo(-12*u,0);c.lineTo(-3*u,9*u);c.lineTo(14*u,-10*u);c.stroke();c.restore();if(!st.sh){st.sh=1;st.shake=6*u}}},
- grow(c,W,H,t,k,st,u){kt(c,'From one die to *256 chiplets.*',W*.07,H*.17,46*u,t-.05,{align:'left'});const n=Math.round(Math.pow(256,eio(cl((t-.2)/1.8)))),side=Math.ceil(Math.sqrt(n)),area=Math.min(W*.5,H*.62),s=Math.min(area/side,area*.42),x0=W*.62-Math.min(area,s*side)/2,y0=H*.3;
+ grow(c,W,H,t,k,st,u){kt(c,'From one die to *256 chiplets.*',W*.5,H*.17,46*u,t-.05);const n=Math.round(Math.pow(256,eio(cl((t-.2)/1.8)))),side=Math.ceil(Math.sqrt(n)),area=Math.min(W*.5,H*.62),s=Math.min(area/side,area*.42),x0=W*.62-Math.min(area,s*side)/2,y0=H*.3;
    big(c,String(n),W*.07,H*.62,110*u,'grad');lab(c,'chiplets on one fabric',W*.07,H*.62+30*u,13*u,'#97a7c8');
    for(let i=0;i<n;i++){const q=i%side,r=Math.floor(i/side);c.fillStyle=i===n-1?'#ffc531':'rgba(238,80,35,.75)';c.globalAlpha=.85;rr(c,x0+q*s+s*.08,y0+r*s+s*.08,s*.84,s*.84,Math.max(1,s*.12));c.fill()}c.globalAlpha=1},
  analyze(c,W,H,t,k,st,u){kt(c,'See every bottleneck *before RTL.*',W*.5,H*.15,44*u,t-.05);const nx=7,ny=4,gx=W*.14,gy=H*.32,gw=W*.72,gh=H*.52;if(!st.h)st.h=[...Array(nx*ny*2)].map(()=>Math.random());
@@ -304,7 +304,7 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
 };
 const FILMS={
  overview:[{d:2900,v:'compute'},{d:2700,v:'memory'},{d:2800,v:'energy'},{d:2900,v:'paths'},{d:2600,v:'clock'},{d:3300,v:'reveal'},{d:3000,v:'unify'},{d:3000,v:'scale'},{d:3200,v:'code'},{d:2900,v:'harden'},{d:3800,v:'slam',o:{words:['Fastest TTM.','Best PPA.','Zero risk.'],logoAt:2.1}}],
- fabric:[{d:3000,v:'unify'},{d:2900,v:'transport'},{d:2800,v:'grow'},{d:2700,v:'correct'},{d:3600,v:'slam',o:{words:['One fabric.','+66% performance.','−33% area.'],logoAt:2.1,logo:'weaveip.webp',tag:'WeaveIP · system IP'}}],
+ fabric:[{d:3000,v:'unify'},{d:2900,v:'transport'},{d:2800,v:'grow'},{d:2700,v:'correct'},{d:3600,v:'slam',o:{words:['One fabric.','2× performance','per silicon area.'],logoAt:2.1,logo:'weaveip.webp',tag:'WeaveIP · system IP'}}],
  weaverpro:[{d:3200,v:'code'},{d:2900,v:'analyze'},{d:3100,v:'sysmodel'},{d:3600,v:'slam',o:{words:['CacheStudio.','FabricStudio.','SystemStudio.'],logoAt:2.1,logo:'weaverpro.webp',tag:'WeaverPro · system software'}}]
 };
 function mountFilm(el){const scenes=FILMS[el.dataset.film]||FILMS.overview,total=scenes.reduce((a,s)=>a+s.d,0);

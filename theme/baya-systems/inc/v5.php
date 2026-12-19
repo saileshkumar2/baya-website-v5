@@ -126,7 +126,7 @@ function baya_v5_products() {
 		'cashmere'     => [ 'Product', 'Cashmere', 'Cache-coherent fabric IP: multi-level coherency at scale.' ],
 		'chiffon-ai'   => [ 'Product', 'Chiffon-AI', 'Custom-protocol AI fabric IP: your protocol, AI multicast built in.' ],
 		'neurascale'   => [ 'Product', 'NeuraScale', 'Scale-up/out switch fabric: non-blocking AI switching.' ],
-		'd2d-ip'       => [ 'Product', 'D2D IP', 'Die-to-die chiplet IP: every protocol over one UCIe link.' ],
+		'd2d-ip'       => [ 'Product', 'Unified D2D', 'Die-to-die chiplet IP: every protocol over one UCIe link.' ],
 		'hardened'     => [ 'Product', 'Hardened Fabric', 'Hardened fabric solution, hardened in your node and flow.' ],
 		'weaverpro'    => [ 'SoftwareApplication', 'WeaverPro', 'AI-assisted system software, from spec to verified SoC.' ],
 		'fabricstudio' => [ 'SoftwareApplication', 'FabricStudio', 'Fabric architecture and design: spec to WeaveIP, deadlock-free.' ],

@@ -471,7 +471,7 @@ G_ONE = ('<svg class="sg" viewBox="0 0 60 36" aria-hidden="true"><g fill="none" 
          '<circle cx="8" cy="30" r="2.4"/><circle cx="30" cy="30" r="2.4"/><circle cx="52" cy="30" r="2.4"/></g></svg>')
 SHIFT_COLS = [
     ('Best PPA', 'Duplicated wires, fragmented bandwidth, bridged hops',
-     'Shared wires, direct paths', '66% higher performance · 33% lower area'),
+     'Shared wires, direct paths', '2× higher performance per silicon area'),
     ('Zero risk', 'Deadlock analysis for every fabric, and again for every bridge',
      'Correct by construction', 'Deadlock-free · key algorithms formally verified'),
     ('Fastest TTM', 'An integration per fabric, and a new fabric per new standard',
@@ -562,6 +562,23 @@ def js(src):
     old = "words:['Fastest TTM.','Best PPA.','Reduced risk.']"
     assert src.count(old) == 1, 'content.js: film closing words moved'
     src = src.replace(old, "words:['Fastest TTM.','Best PPA.','Zero risk.']")   # the closing banner's words
+    for a, b in (("words:['One fabric.','+66% performance.','−33% area.']", "words:['One fabric.','2× performance','per silicon area.']"),
+                 ("'D2D IP'", "'Unified D2D'")):
+        assert src.count(a) == 1, 'content.js: ' + a
+        src = src.replace(a, b)
+    # r11: every film scene's chapter label and title share one centred layout (03 Energy was the only centred one)
+    n0 = len(re.findall(r"lab\(c,'0\d · [^']*',W\*\.07,H\*\.13,13\*u,'#0086FF'\)", src))
+    assert n0 == 4, 'content.js: film chapter labels moved (%d)' % n0
+    src = re.sub(r"lab\(c,('0\d · [^']*'),W\*\.07,H\*\.13,13\*u,'#0086FF'\)", r"lab(c,\1,W*.5,H*.13,13*u,'#0086FF','center')", src)
+    a = "lab(c,'03 · Energy',W*.5,H*.11,13*u,'#0086FF','center')"
+    assert src.count(a) == 1, 'content.js: energy label moved'
+    src = src.replace(a, "lab(c,'03 · Energy',W*.5,H*.13,13*u,'#0086FF','center')")
+    a = "kt(c,'Moving data costs *more than computing on it.*',W*.5,H*.21,"
+    assert src.count(a) == 1, 'content.js: energy title moved'
+    src = src.replace(a, "kt(c,'Moving data costs *more than computing on it.*',W*.5,H*.24,")
+    n1 = len(re.findall(r"kt\(c,('[^']*'),W\*\.07,(H\*\.\d+),(\d+\*u),(t-\.\d+),\{align:'left'\}\)", src))
+    assert n1 == 6, 'content.js: left-aligned film titles moved (%d)' % n1
+    src = re.sub(r"kt\(c,('[^']*'),W\*\.07,(H\*\.\d+),(\d+\*u),(t-\.\d+),\{align:'left'\}\)", r"kt(c,\1,W*.5,\2,\3,\4)", src)
     old = "best:'Best for fastest time to market and best PPA, with your team focused on differentiating logic.'"
     assert src.count(old) == 1, 'content.js: hardened-fabric chooser text moved'
     return src.replace(old, "best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.'")
@@ -812,3 +829,37 @@ def voice(page, html):
     if page in TITLE_TAGS:
         html = rep(html, *TITLE_TAGS[page], n=None, where=' [voice:title]')
     return html
+
+
+# ---------- r11: Unified D2D, one performance claim, the four proofs ----------
+PERF_N = re.compile(r'<div class="n([^"]*)"( style="[^"]*")?>66% · 33%</div><div class="l">higher performance, lower area vs\. standard designs</div>')
+FINAL_RAW = [  # every page, in order; each must match at least once somewhere (checked in final_check)
+    ('<b>D2D</b><span> IP</span>', '<b>Unified</b><span> D2D</span>'),
+    ('D2D IP', 'Unified D2D'),
+    ('66% higher performance · 33% lower area · soft or hardened', '2× higher performance per silicon area · soft or hardened'),
+]
+FINAL_PAGE = {'index': [
+    ('<div class="l">chiplets on one coherent fabric</div>', '<div class="l">chiplet scalability</div>'),
+    ('<div class="l">in tape-outs, test chips and emulation of every customer design</div>',
+     '<div class="l">tape-outs · test chips<br>emulation · formal</div>'),
+]}
+_seen = set()
+
+
+def final(page, html):
+    """Last pass: product name and headline claims."""
+    html = PERF_N.sub(lambda m: '<div class="n%s"%s data-count="2" data-suffix="×">2×</div><div class="l">higher performance per silicon area</div>'
+                      % (m.group(1), m.group(2) or ''), html)
+    for old, new in FINAL_RAW:
+        if old in html:
+            _seen.add(old)
+        html = html.replace(old, new)
+    for old, new in FINAL_PAGE.get(page, []):
+        html = rep(html, old, new, where=' [final:%s]' % page)
+    return html
+
+
+def final_check():
+    missing = [o for o, _ in FINAL_RAW if o not in _seen]
+    if missing:
+        raise SystemExit('content.py [final]: never matched: %s' % missing)
