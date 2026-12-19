@@ -1132,6 +1132,32 @@ def home_order(html):
     return html[:d] + block + '\n\n' + html[d:]
 
 
+# r18 (site owner): Home #problem states the problem Baya solves instead of "the numbers behind the bottleneck": a claim,
+# the three performance limits, a bridge, the three program risks; The Baya Platform then answers both halves
+PROBLEM_H2 = ('<h2 class="rv d1">The numbers behind<br><span class="grad">the bottleneck.</span></h2>',
+              '<h2 class="rv d1">Compute is no longer the limit.<br><span class="grad">Data movement is.</span></h2>')
+PROBLEM_LEAD = ('<p class="lead rv d2">Data movement, not compute, now limits performance, power, schedule and first&#8209;silicon success.</p>',
+                '<p class="lead rv d2">The fabric that connects compute, memory and chiplets now determines performance, power, schedule '
+                'and first&#8209;silicon success.</p>')
+PROBLEM_BRIDGE = ('<div class="prob-bridge rv"><h3>And the fabric is harder to get right:<br>'
+                  '<span class="grad">more protocols, less time, less room for error.</span></h3></div>\n')
+# The Platform lead that follows answers the two halves in the problem's own words (performance and power; protocols, time, risk)
+PLATFORM_LEAD = ('Silicon-proven, formally verified fabric IP optimized for each workload, floorplan and node. System software with an AI layer '
+                 'that shortens the path from specification to verified SoC.',
+                 'Fabric IP that moves data at the best performance per area across every protocol and chiplet, silicon-proven and formally '
+                 'verified. System software with an AI layer that takes each design from specification to verified SoC in a fraction of the time.')
+
+
+def home_problem(html):
+    w = ' [index problem]'
+    for o, n in (PROBLEM_H2, PROBLEM_LEAD,
+                 ('<span class="tag">Widening data-movement gap</span>', '<span class="tag">The memory wall</span>'),
+                 ('<h3>The paths to connect grow with the square</h3>', '<h3>Every chiplet multiplies the paths to connect</h3>'),
+                 ('<div class="prob3 mt-s">', PROBLEM_BRIDGE + '<div class="prob3">')):
+        html = rep(html, o, n, where=w)
+    return rep(html, *PLATFORM_LEAD, where=w)
+
+
 def final(page, html):
     """Last pass: product name and headline claims."""
     html = PERF_N.sub(lambda m: '<div class="n%s"%s data-count="2" data-suffix="×">2×</div><div class="l">higher performance per silicon area</div>'
@@ -1142,6 +1168,7 @@ def final(page, html):
         html = html.replace(old, new)
     if page == 'index':
         html = home_order(html)
+        html = home_problem(html)
     if page == 'resources' and GLOSSARY_ADD:
         html = glossary(html)
     for t in FINAL_PAGE.get(page, []):   # (old, new) or (old, new, count)
