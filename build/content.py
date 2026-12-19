@@ -930,7 +930,7 @@ FORMAL = [
  ('<h4><i></i>Your flow</h4><p>Synthesis, floorplan, power, clock, DFT and place-route-timing in your backend flow.</p>',
   "<h4><i></i>Customer flow</h4><p>Synthesis through place-route-timing and signoff, in the customer's design flow and methodology.</p>"),
  ('<h4><i></i>Frees your PD team</h4><p>Focus your engineers on the logic that differentiates.</p>',
-  '<h4><i></i>Physical design resources freed</h4><p>Customer engineering teams stay focused on differentiating logic.</p>'),
+  '<h4><i></i>Faster TTM, better PPA</h4><p>The expert recipe has demonstrated higher utilization, smaller area, better timing and faster design closure.</p>'),
  ('<h4 style="margin-bottom:12px">You get</h4>', '<h4 style="margin-bottom:12px">Deliverables</h4>'),
  ('</i>Your physical-design team</span>', '</i>Customer physical-design team</span>'),
  ('AI-assisted in your IDE', 'AI-assisted in the IDE'),
