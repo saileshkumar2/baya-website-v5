@@ -1158,6 +1158,48 @@ def home_problem(html):
     return rep(html, *PLATFORM_LEAD, where=w)
 
 
+# r19 (site owner): the technology section states why the platform can be trusted: proprietary technology built over decades by the
+# most experienced interconnect architects, and proven. Its four cards answer the problem section in order (experience, the
+# chiplet and protocol paths, data-movement PPA, the protocol clock); the strip lists the four proofs; the AI layer then sits on top
+TECH = (
+    ('<h2 class="rv d1">Interconnect technology,<br><span class="grad">proven in silicon.</span></h2>',
+     '<h2 class="rv d1">Decades of expertise.<br><span class="grad">Proven in silicon.</span></h2>'),
+    ("Baya's fabric technology comes from a team that has designed many generations of on-chip interconnects. It is proven on customer "
+     "silicon, test chips and emulation, its key algorithms are formally verified, and each design receives dedicated support from "
+     "concept to deployment.",
+     "Behind the platform is proprietary interconnect technology, built over decades of on-chip interconnect design and proven in "
+     "customer tape-outs, test chips, emulation and formal verification."),
+    ('<h3>End-to-end connectivity</h3><p>WeaverPro software and WeaveIP system IP on one platform, for any scale, protocol and topology.</p>',
+     '<h3>The deepest expertise</h3><p>Architected by some of the most experienced engineers in the field, who have defined generations '
+     'of on-chip interconnect for high-performance SoCs.</p>'),
+    ('<h3>Shorter time to market</h3><p>Software-driven design with an AI layer on top, and WeaveIP delivered as a hardened fabric solution.</p>',
+     '<h3>Proprietary, unified architecture</h3><p>One software-defined transport carries coherent, non-coherent and custom protocols, '
+     'from a single die to multi-chiplet systems, deadlock-free by construction.</p>'),
+    ('<h3>Performance, power and area</h3><p>Fabric optimized for each workload, floorplan and protocol set, then hardened for the target node.</p>',
+     '<h3>Best performance per area</h3><p>2× higher performance per silicon area, from a floorplan-accurate flow that optimizes each '
+     'fabric for its workload, protocols and node.</p>'),
+    ('<h3>Verified and proven</h3><p>Proven on customer silicon and test chips and across emulation platforms. Every key algorithm is '
+     'formally verified, and the fabric is deadlock-free by construction.</p>',
+     '<h3>Built for what comes next</h3><p>New protocols and standards are added by configuring one transport rather than redesigning '
+     'the fabric, so each generation builds on proven silicon.</p>'),
+    ('<span class="tag">How it is validated</span><ul><li>Proven on customer silicon and test chips</li><li>Fully proven in emulation</li>'
+     '<li>Key algorithms formally verified</li><li>Generations of interconnect design</li>',
+     '<span class="tag">Backed by</span><ul><li>Customer tape-outs</li><li>Test chips</li><li>Full emulation</li>'
+     '<li>Formal verification of key algorithms</li>'),
+    ("<p>An AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then through integration "
+     "with every system IP in AI-native SystemStudio, on Baya's proven fabric technology.</p>",
+     "<p>On this foundation, an AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then "
+     "through integration with every system IP in AI-native SystemStudio.</p>"),
+    ('The same silicon-proven transport scales from', 'The same proven technology scales from'),
+)
+
+
+def home_technology(html):
+    for o, n in TECH:
+        html = rep(html, o, n, where=' [index technology]')
+    return html
+
+
 def final(page, html):
     """Last pass: product name and headline claims."""
     html = PERF_N.sub(lambda m: '<div class="n%s"%s data-count="2" data-suffix="×">2×</div><div class="l">higher performance per silicon area</div>'
@@ -1173,6 +1215,8 @@ def final(page, html):
         html = glossary(html)
     for t in FINAL_PAGE.get(page, []):   # (old, new) or (old, new, count)
         html = rep(html, t[0], t[1], n=t[2] if len(t) > 2 else 1, where=' [final:%s]' % page)
+    if page == 'index':
+        html = home_technology(html)   # r19: after FINAL_PAGE, which settles the strip wording
     return html
 
 
