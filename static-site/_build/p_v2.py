@@ -43,6 +43,9 @@ def home():
     wp = '<div style="display:flex;align-items:center;gap:16px;margin:44px 0 18px" class="rv"><img src="assets/img/weaverpro.webp"'
     s = rep(s, wp, '<p class="pillar-note rv">Delivered as soft IP or as a hardened fabric solution.</p>' + wp)
     s = s.replace('<div style="display:flex;align-items:center;gap:16px;margin:', '<div class="pillar-row" style="display:flex;align-items:center;gap:16px;margin:')
+    # the extra NeuraScale feature under the product grid: the grid already lists NeuraScale
+    i = s.index('<section style="padding-top:20px"><div class="wrap"><a href="products.html#neurascale" class="card rv"'); j = s.index('</section>', i) + 10
+    s = s[:i] + s[j:]
     # credibility: point to the sources
     i, j = section_bounds(s, '<section id="problem"')
     sec = s[i:j]
@@ -52,14 +55,16 @@ def home():
     i = s.index('Datacenter to edge'); i = s.rfind('<section', 0, i); j = s.index('</section>', i) + 10
     sec = s[i:j]
     icons = dict(re.findall(r'<a href="markets.html#([a-z-]+)"[^>]*>.*?<div class="ico"[^>]*>(<svg.*?</svg>)', sec, re.S))
+    GFX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>'
     tiles = [('ai-networking', 'AI Scale-up Networking', 'Switch silicon for UALink, ESUN and Ultra Ethernet pods.', ico('network')),
+             ('data-center', 'Data Center', 'Coherent CPUs, memory and chiplets at scale.', icons['data-center']),
              ('ai-acceleration', 'AI Acceleration', 'Keep accelerators fed at any scale.', icons['ai-acceleration']),
-             ('data-center', 'Data Center', 'Coherent CPUs, DPUs and memory at scale.', icons['data-center']),
-             ('infrastructure', 'Infrastructure', 'Networking, 5G and packet processing.', icons['infrastructure']),
-             ('automotive', 'Automotive &amp; Physical AI', 'Zonal compute, robotics and functional safety.', icons['automotive']),
+             ('graphics', 'Graphics &amp; Visual Computing', 'Every pixel, fed on time.', GFX),
+             ('infrastructure', 'Networking &amp; Telecom', '5G and 6G, switching, SmartNICs and packet processing.', icons['infrastructure']),
+             ('automotive', 'Automotive &amp; Physical AI', 'Zonal compute, robotics, safety and security.', icons['automotive']),
              ('iot', 'IoT &amp; Edge', 'Lowest power and area for intelligent devices.', icons['iot'])]
     grid = '<div class="g2" style="gap:14px">' + ''.join(
-        f'<a href="markets.html#{k}" class="card prod rv d{n%3}" style="padding:24px{";border-color:rgba(255,158,94,.45)" if k=="ai-networking" else ""}"><div class="feat" style="padding:0;overflow:visible"><div class="ico" style="margin-bottom:10px">{sv}</div></div><h3 style="font-size:18px">{t}{" <span class=\"pill-new\">New</span>" if k=="ai-networking" else ""}</h3><p style="font-size:13.5px">{d}</p></a>'
+        f'<a href="markets.html#{k}" class="card prod rv d{n%3}" style="padding:24px{";border-color:rgba(255,158,94,.45);grid-column:1/-1" if k=="ai-networking" else ""}"><div class="feat" style="padding:0;overflow:visible"><div class="ico" style="margin-bottom:10px">{sv}</div></div><h3 style="font-size:18px">{t}{" <span class=\"pill-new\">New</span>" if k=="ai-networking" else ""}</h3><p style="font-size:13.5px">{d}</p></a>'
         for n, (k, t, d, sv) in enumerate(tiles)) + '</div>'
     a = sec.index('<div class="g2" style="gap:14px">'); b = sec.rindex('</div>\n</div></div></section>')
     sec = sec[:a] + grid + sec[b + 6:]
@@ -77,6 +82,26 @@ def products():
     a = s.index('<div class="kpis" style="--n:4">'); b = s.index('</div></div></div></div>', a) + len('</div></div></div></div>') - 6
     s = s[:a] + kpis([('WeaveIP','5','IP families, one transport'),('Up to','256','chiplets, one fabric'),('Up to','2×','performance per silicon area'),('Delivered','2','ways: soft or hardened')]) + s[b:]
     s = rep(s, 'Use either on its own, or both, from concept to silicon.', 'Every WeaveIP fabric is configured and generated in FabricStudio, so IP and software work as one flow from concept to silicon.')
+    # segment table and per-fabric rows: Graphics added, Infrastructure -> Networking & telecom (17 Dec content round)
+    SEG = {'calico': 'High-bandwidth frame and texture traffic', 'cashmere': 'Coherent CPU-GPU memory',
+           'chiffon-ai': 'Multicast to shader cores', 'neurascale': 'Multi-die GPU switching'}
+    s = rep(s, '<table class="spec fam" style="min-width:880px"><thead><tr><th>Fabric</th><th>Datacenter</th><th>AI acceleration</th><th>Infrastructure</th><th>Automotive</th><th>Edge IoT</th></tr></thead>',
+            '<table class="spec fam" style="min-width:1030px"><thead><tr><th>Fabric</th><th>Datacenter</th><th>AI acceleration</th><th>Graphics</th><th>Networking &amp; telecom</th><th>Automotive</th><th>Edge IoT</th></tr></thead>')
+    a = s.index('<table class="spec fam"'); b = s.index('</table>', a); table = s[a:b]
+    def row(m):
+        cells = re.findall(r'<td>(.*?)</td>', m.group(2)); assert len(cells) == 5
+        return m.group(0).replace(m.group(2), ''.join('<td>%s</td>' % c for c in cells[:2] + [SEG[m.group(1)]] + cells[2:]))
+    table, n = re.subn(r'<tr><td><a href="products\.html#([a-z0-9-]+)">.*?</div></td>((?:<td>.*?</td>){5})</tr>', row, table, flags=re.S)
+    assert n == 4, n
+    s = s[:a] + table + s[b:]
+    def segrow(m):
+        sec = s.rfind('<section id="', 0, m.start()); fam = re.match(r'<section id="([a-z0-9-]+)"', s[sec:]).group(1)
+        items = re.findall(r'<div><span>(.*?)</span><b>(.*?)</b></div>', m.group(1))
+        items[2] = ('Networking &amp; telecom', items[2][1])
+        if fam in SEG: items = items[:2] + [('Graphics', SEG[fam])] + items[2:]
+        return '<div class="segrow rv' + (' seg6' if fam in SEG else '') + '">' + ''.join('<div><span>%s</span><b>%s</b></div>' % i for i in items) + '</div>'
+    s, n = re.subn(r'<div class="segrow rv">((?:<div><span>.*?</span><b>.*?</b></div>){5})</div>', segrow, s)
+    assert n == 3, n
     return ('products', 'Products: WeaveIP and WeaverPro', 'WeaveIP system IP (Calico, Cashmere, Chiffon-AI, NeuraScale, Unified D2D, hardened fabric solution) and WeaverPro system software (FabricStudio, CacheStudio, SystemStudio).', 'products', s)
 
 # ---------------- markets ----------------
@@ -100,15 +125,24 @@ def ai_networking():
 </div></section>'''
 
 def markets():
+    import p_mk
     s = body('markets')
-    s = rep(s, '<span class="lbl">Markets</span>', '<span class="lbl">Markets</span><a href="markets.html#overview">At a glance</a><a href="markets.html#ai-networking">AI Scale-up Networking</a>')
-    overview = f'''<section id="overview" style="padding-bottom:20px"><div class="wrap">
-  {section_head('At a glance', 'What each market needs<br><span class="grad">from the fabric.</span>', 'Six requirements, six markets. Select a market to jump to it.')}
-  <div class="mt-m">{M.matrix()}</div>
-</div></section>'''
-    s = rep(s, '<section id="data-center"', overview + ai_networking() + '<section id="data-center"')
-    s = s.replace('<span class="chip">AI scale-up infrastructure</span><span class="chip">AI scale-out infrastructure</span><span class="chip">High-radix switch fabrics</span>', '<span class="chip">AI scale-out infrastructure</span><span class="chip">CXL memory expansion</span>')
-    return ('markets', 'Markets: AI Scale-up Networking, Data Center, AI Acceleration, Infrastructure, Automotive, IoT', 'Baya Systems fabric IP and design software for AI scale-up networking switches, data center, AI accelerators, networking infrastructure, automotive and physical AI, and edge devices.', 'markets', s)
+    s = rep(s, 'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment.</p>',
+            'becomes the defining design problem. Silicon-proven fabric IP and AI-first design software for every segment, from AI pods and telecom networks to vehicles and the edge.</p>')
+    old = ('<a href="markets.html#data-center">Data Center</a><a href="markets.html#ai-acceleration">AI Acceleration</a>'
+           '<a href="markets.html#infrastructure">Infrastructure</a><a href="markets.html#automotive">Automotive &amp; Physical AI</a>'
+           '<a href="markets.html#iot">IoT &amp; Edge</a>')
+    s = rep(s, '<span class="lbl">Markets</span>' + old,
+            '<span class="lbl">Markets</span><a href="markets.html#overview">At a glance</a><a href="markets.html#ai-networking">AI Scale-up Networking</a>'
+            '<a href="markets.html#data-center">Data Center</a><a href="markets.html#ai-acceleration">AI Acceleration</a><a href="markets.html#graphics">Graphics</a>'
+            '<a href="markets.html#infrastructure">Networking &amp; Telecom</a><a href="markets.html#automotive">Automotive &amp; Physical AI</a><a href="markets.html#iot">IoT &amp; Edge</a>')
+    overview = ('<section id="overview" style="padding-bottom:20px"><div class="wrap">\n  '
+                + section_head('At a glance', 'Seven markets.<br><span class="grad">What each needs from the fabric.</span>', 'Six requirements across seven markets. Select a market to jump to it.')
+                + '\n  <div class="mt-m">' + M.matrix() + '</div>\n</div></section>')
+    i = s.index('<section id="data-center"'); j = s.index('<section class="cta-band">')
+    s = s[:i] + overview + ai_networking() + p_mk.sections(body('index')) + s[j:]
+    return ('markets', 'Markets: AI Scale-up Networking, Data Center, AI Acceleration, Graphics, Networking and Telecom, Automotive, IoT',
+            'Baya Systems fabric IP and design software for AI scale-up networking, data center, AI acceleration, graphics and visual computing, networking and telecom, automotive and physical AI, and IoT and edge.', 'markets', s)
 
 # ---------------- resources ----------------
 def resources():

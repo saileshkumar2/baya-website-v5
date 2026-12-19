@@ -9,6 +9,9 @@ The approved design and copy are unchanged. On top of them:
 - **Learn pages under Resources** (for engineers and AI search): NoC history, 12 fundamentals chapters, FAQ, an 80-term glossary, five reference designs and an evidence page with sources. The home-page problem section links to the evidence page.
 - **One header per section.** No label, icon or number above headings. Every heading follows one pattern: a plain first part and a gradient finish, at one size across the site. Sections that a menu item jumps to (markets, library, news, company) name themselves in the first part, for example "Data Center. Coherent at any scale." The rules and wording live in `_build/headers.py`.
 - **The home-page film** is titled "Our story in 30 seconds".
+- **Seven markets:** AI Scale-up Networking (new), Data Center, AI Acceleration, Graphics & Visual Computing, Networking & Telecom (anchor `#infrastructure` kept), Automotive & Physical AI and IoT & Edge. Each market has three points and its recommended products (`_build/p_mk.py`). The Products segment table has Graphics and Networking & telecom columns.
+- **Unified D2D** is the new name for D2D IP (anchor `#d2d-ip` kept).
+- **Real post artwork and award logos** from the v5 repo on news, library and award cards (`_build/media.py`). The "2025 was the year…" newsletter image is left out because it shows funding and win counts.
 - **Films** play once when scrolled into view, with a replay button, instead of looping.
 - **Search and AI discovery:** structured data on every page, `llms.txt`, `robots.txt` and an updated `sitemap.xml`.
 

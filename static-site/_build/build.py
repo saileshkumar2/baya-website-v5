@@ -119,7 +119,7 @@ Key facts:
 - WeaveIP fabric families: Calico (non-coherent, AMBA AXI/ACE-Lite), Cashmere (cache-coherent, Arm CHI-E/F/G compatible, multi-level coherency), Chiffon-AI (custom-protocol AI fabric), NeuraScale (non-blocking scale-up/out switch fabric for UALink, Ethernet/ESUN, Ultra Ethernet, UCIe and AMBA ports), Unified D2D (die-to-die over UCIe). Delivered as soft IP or as a hardened fabric solution.
 - WeaverPro design software: CacheStudio (memory hierarchy), FabricStudio (fabric architecture and generation), SystemStudio (AI-first SoC integration).
 - Proven in tape-outs, test chips and emulation of every customer design. ISO 9001 certified; ISO 26262 ASIL-B targeted Q1 2027, ASIL-D Q2 2027.
-- Markets: AI scale-up networking, AI acceleration, data center (CPUs, DPUs, CXL memory), infrastructure, automotive and physical AI, IoT and edge.
+- Markets: AI scale-up networking, data center, AI acceleration, graphics and visual computing, networking and telecom, automotive and physical AI, IoT and edge.
 
 ## Learn
 - [NoC fundamentals](https://bayasystems.com/learn/#fundamentals): topology, routing, flow control, deadlock, QoS, protocols, coherency, physical design, chiplets, scale-up switching, verification.

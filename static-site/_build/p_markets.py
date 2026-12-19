@@ -5,9 +5,10 @@ from visuals import emblem
 NEEDS = ['Bandwidth', 'Latency &amp; determinism', 'Coherency', 'Multi-die scale', 'Safety &amp; security', 'Power &amp; area']
 MATRIX = [
     ('ai-networking', 'AI Scale-up Networking', [3, 3, 1, 3, 2, 2]),
-    ('ai-acceleration', 'AI Acceleration', [3, 2, 2, 3, 1, 2]),
     ('data-center', 'Data Center', [3, 2, 3, 3, 2, 2]),
-    ('infrastructure', 'Infrastructure', [2, 3, 2, 2, 2, 2]),
+    ('ai-acceleration', 'AI Acceleration', [3, 2, 2, 3, 1, 2]),
+    ('graphics', 'Graphics &amp; Visual Computing', [3, 2, 2, 2, 1, 2]),
+    ('infrastructure', 'Networking &amp; Telecom', [3, 3, 1, 2, 2, 2]),
     ('automotive', 'Automotive &amp; Physical AI', [2, 3, 2, 2, 3, 2]),
     ('iot', 'IoT &amp; Edge', [1, 2, 1, 1, 2, 3]),
 ]
