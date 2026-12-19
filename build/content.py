@@ -678,7 +678,12 @@ VOICE = {
         ('Proven, not promised', 'Verified and proven'),
         ('Why you can depend on it', 'How it is validated'),
         ('Generations of interconnect expertise', 'Generations of interconnect design'),
-        ('Experts with you from concept to tape-out', 'Engineering support from concept to tape-out'),
+        ('Experts with you from concept to tape-out', 'Dedicated support from concept to deployment'),
+        ('ISO 9001 certified · ISO 26262 development', 'ISO 9001 · ISO 26262 certified'),
+        ('Bandwidth, energy, scale, schedule and risk now all hinge on how data moves. Drag the slider to watch the paths multiply.',
+         'Compute outpaces memory, so accelerators stall waiting for data, and moving that data now costs more energy than '
+         'computing on it. Every agent and chiplet multiplies the paths to connect, protocols change faster than chips are '
+         'designed, and silicon ships on a yearly clock while first-time-right silicon has become the exception.'),
         ('Datacenter to edge, / one fabric foundation.', 'From data center<br><span class="grad">to edge.</span>'),
     ],
     'products': [
