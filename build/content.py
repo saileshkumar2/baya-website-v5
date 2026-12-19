@@ -681,9 +681,7 @@ VOICE = {
         ('Experts with you from concept to tape-out', 'Dedicated support from concept to deployment'),
         ('ISO 9001 certified · ISO 26262 development', 'ISO 9001 · ISO 26262 certified'),
         ('Bandwidth, energy, scale, schedule and risk now all hinge on how data moves. Drag the slider to watch the paths multiply.',
-         'Compute outpaces memory, so accelerators stall waiting for data, and moving that data now costs more energy than '
-         'computing on it. Every agent and chiplet multiplies the paths to connect, protocols change faster than chips are '
-         'designed, and silicon ships on a yearly clock while first-time-right silicon has become the exception.'),
+         'Data movement, not compute, now limits performance, power, schedule and first&#8209;silicon success.'),
         ('Datacenter to edge, / one fabric foundation.', 'From data center<br><span class="grad">to edge.</span>'),
     ],
     'products': [
