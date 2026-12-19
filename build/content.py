@@ -166,8 +166,9 @@ def home(html):
     html = html[:a] + html[b:].lstrip('\n')
     # B: hero lead
     html = rep(html, 'Silicon-proven fabric IP and AI-first system software that take SoC and chiplet connectivity from concept to design to deployment.</p>',
-               'Silicon-proven fabric IP and AI-first system software that move data between compute, memory and accelerators, '
-               'for next-generation AI and every SoC and chiplet design, from concept to deployment.</p>', where=w)
+               # r26 (site owner): one crisp claim; "every silicon" is in the h1 and support is in the technology strip
+               'Silicon-proven fabric IP and AI-first system software that connect compute, memory and accelerators '
+               'in any SoC or chiplet design.</p>', where=w)
     # E: Why Baya (vision, 19 Dec 2026): proven fabric for efficient, scalable data connectivity; generations of interconnect
     # expertise; proven on customer silicon, test chips and emulation, key algorithms formally verified; experts concept to tape-out
     html = rep(html, '<div class="center"><div class="eyebrow rv">Why Baya</div><h2 class="rv d1">One focus: connectivity.<br><span class="grad">End to end.</span></h2></div>',
