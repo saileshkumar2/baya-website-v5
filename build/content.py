@@ -127,9 +127,9 @@ ASSURE = ('<div class="assure rv"><span class="tag">Why you can depend on it</sp
 
 # Why Baya, closing band: AI is the interface and the accelerator, never the engine (19 Dec 2026, user)
 AI_LAYER = ('<div class="ai-layer mt-s">'
-            '<div class="ai-layer-head rv"><div><span class="tag">The AI layer</span><h3>An acceleration layer<br>on deep technology.</h3></div>'
-            '<p>AI is the interface, not the engine. It speeds up how you design, deploy and get support, while Baya\'s proven fabric '
-            'technology and FabricStudio\'s engines do the engineering.</p></div>'
+            '<div class="ai-layer-head rv"><div><h3>AI layer for accelerated<br><span class="grad">design and integration.</span></h3></div>'
+            '<p>An AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then through '
+            'integration with every system IP in AI-native SystemStudio, on Baya\'s proven fabric technology.</p></div>'
             '<div class="cell-grid card rv">'
             '<a class="cell" href="products.html#spec-to-fabric"><span class="cell-n">01</span><div class="cell-ico">' + ICO['spark'] + '</div>'
             '<h3>Spec to Python</h3><p>Describe your system in plain language. AI assistants, guided by Baya skills, write the FabricStudio Python.</p>'
@@ -137,9 +137,10 @@ AI_LAYER = ('<div class="ai-layer mt-s">'
             '<a class="cell" href="products.html#fabricstudio"><span class="cell-n">02</span><div class="cell-ico">' + ICO['scale'] + '</div>'
             '<h3>Python to verified design</h3><p>FabricStudio\'s proven engines elaborate, check deadlock freedom and simulate every result. You review each step.</p>'
             '<span class="link">FabricStudio</span></a>'
-            '<a class="cell" href="contact.html"><span class="cell-n">03</span><div class="cell-ico">' + ICO['feed'] + '</div>'
-            '<h3>Faster deployment and support</h3><p>AI in your IDE diagnoses configurations and finds answers in Baya documentation and reference designs, with our engineers alongside.</p>'
-            '<span class="link">Talk to an expert</span></a>'
+            '<a class="cell" href="products.html#systemstudio"><span class="cell-n">03</span><div class="cell-ico">' + ICO['feed'] + '</div>'
+            '<h3>Verified fabric to integrated SoC</h3><p>AI-native SystemStudio integrates the fabric IP with all your system IP, through '
+            'simulation, physical design, verification, system verification, emulation and signoff.</p>'
+            '<span class="link">SystemStudio</span></a>'
             '</div></div>')
 
 
@@ -678,7 +679,6 @@ VOICE = {
         ('Why you can depend on it', 'How it is validated'),
         ('Generations of interconnect expertise', 'Generations of interconnect design'),
         ('Experts with you from concept to tape-out', 'Engineering support from concept to tape-out'),
-        ('An acceleration layer / on deep technology.', 'AI as the interface<br>to proven technology.'),
         ('Datacenter to edge, / one fabric foundation.', 'From data center<br><span class="grad">to edge.</span>'),
     ],
     'products': [
