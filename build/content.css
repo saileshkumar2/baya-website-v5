@@ -230,3 +230,9 @@
 
 /* r24: in the four-column technology cards every title holds two lines, so all four descriptions start on one line */
 @media (min-width:1101px){#technology .g4 .feat h3{min-height:2.4em}}
+
+/* r27: the hero lead is four short lines, each starting on its own line */
+.hero .hero-lines b,.hero .hero-lines span{display:block}
+.hero .hero-lines b{color:var(--text);font-weight:500}
+.hero .hero-lines span b{display:inline}
+.hero .hero-lines span+span{margin-top:2px}
