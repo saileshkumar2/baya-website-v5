@@ -642,11 +642,15 @@ def js(src):
             # smoother: half-second fades in and out of every scene instead of 0.2 s cuts
             ("const en=cl(lt/.2),ex=cl((sc.d/1000-lt)/.18);", "const en=cl(lt/.4),ex=cl((sc.d/1000-lt)/.35);"),
             ("c.globalAlpha=Math.min(1,ex);const z=1+(1-ex)*.04;", "c.globalAlpha=Math.min(1,ex,eo(en));const z=1+(1-ex)*.025;"),
-            # NeuraScale grows 4 -> 16 -> 64 chiplets (site owner), each step held long enough to read; no jolt between steps
-            ("const steps=[[1,'100 Tb/s'],[2,'200 Tb/s'],[4,'400 Tb/s'],[16,'1.6 Pb/s']],si=Math.min(3,Math.floor(t/.62)),n=steps[si][0],LAY={1:[1,1],2:[2,1],4:[2,2],16:[4,4]}",
-             "const steps=[[4,'400 Tb/s'],[16,'1.6 Pb/s'],[64,'6.4 Pb/s']],si=Math.min(2,Math.floor(t/.85)),n=steps[si][0],LAY={4:[2,2],16:[4,4],64:[8,8]}"),
+            # NeuraScale keeps its 1 -> 16 chiplet steps (site owner), without a jolt between steps
             ("if(st.si!==si){st.si=si;st.shake=4*u}", "st.si=si;"),
-            ("if(!st.ch)st.ch=[...Array(16)].map(", "if(!st.ch)st.ch=[...Array(64)].map("),
+            # r25 (site owner): the bandwidth gap is about data movement, not memory alone
+            ("'Memory crawls. The gap widens *50% a year.*'", "'Data movement crawls. The gap widens *50% a year.*'"),
+            # r25 (site owner): the chiplet paths scene grows from 4 to 64 chiplets, counted as chiplets like its title, and holds the result
+            ("const n=Math.round(4*Math.pow(8,eio(cl((t-.2)/2.2)))),sh=n", "const n=Math.round(4*Math.pow(16,eio(cl((t-.2)/1.8)))),sh=n"),
+            ("lab(c,n.toLocaleString()+' agents → paths to keep coherent'", "lab(c,n.toLocaleString()+' chiplets → paths to keep coherent'"),
+            ("c.globalAlpha=Math.max(.1,Math.min(.55,8/sh));", "c.globalAlpha=Math.max(.06,Math.min(.55,6/sh));"),
+            ("cx+R,['#0086FF','#09DEAB']);c.lineWidth=.8*u;c.beginPath();for(let i=0;i<sh;i++)", "cx+R,['#0086FF','#09DEAB']);c.lineWidth=(sh>32?.55:.8)*u;c.beginPath();for(let i=0;i<sh;i++)"),
             # WeaverPro: the code finishes typing by ~1.8 s and holds; the fabric and badge follow it
             ("let chars=Math.floor((t-.2)*95);", "let chars=Math.floor((t-.2)*165);"),
             # Hardened Fabric: the product name as everywhere else; tiles settle without a jolt
@@ -1243,8 +1247,7 @@ TECH = (
      '<h3>Best-in-class PPA</h3><p>Fabric optimized for your workload, floorplan and protocols, then hardened for your node.</p>'),
     ('<h3>Verified and proven</h3><p>Proven on customer silicon and test chips and across emulation platforms. Every key algorithm is '
      'formally verified, and the fabric is deadlock-free by construction.</p>',
-     '<h3>Reduced risk</h3><p>Proven in multiple tape-outs and test chips, and emulated with every customer design. Correct by '
-     'construction and deadlock-free.</p>'),
+     '<h3>Reduced risk</h3><p>Proven in multiple tape-outs and test chips. Correct by construction design flow and deadlock-free.</p>'),
     ('<span class="tag">How it is validated</span><ul><li>Proven on customer silicon and test chips</li><li>Fully proven in emulation</li>'
      '<li>Key algorithms formally verified</li><li>Generations of interconnect design</li>',
      # r24: tape-outs, test chips and emulation are in the Reduced risk card; the strip keeps what the cards do not say
@@ -1253,6 +1256,11 @@ TECH = (
      "with every system IP in AI-native SystemStudio, on Baya's proven fabric technology.</p>",
      "<p>An AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then "
      "through integration with every system IP in AI-native SystemStudio.</p>"),
+    # r25 (site owner): the strip adds emulation signoff and says each item in fewer words
+    ('<span class="tag">Backed by</span><ul><li>Formal verification of key algorithms</li><li>Dedicated support from concept to deployment</li>'
+     '<li>ISO 9001 · ISO 26262 certified</li></ul>',
+     '<span class="tag">Backed by</span><ul><li>Emulation signoff of every design</li><li>Formally verified key algorithms</li>'
+     '<li>Dedicated support, concept to deployment</li><li>ISO 9001 · ISO 26262 certified</li></ul>'),
     # r20 (site owner): the markets section names market segments and the adoption by leading teams in each
     ('<h2 class="rv d1">From data center<br><span class="grad">to edge.</span></h2><p class="lead rv d2">The same silicon-proven transport '
      'scales from rack-scale AI switching to GPUs, telecom networks, vehicles and the lowest-power edge SoC.</p>',
