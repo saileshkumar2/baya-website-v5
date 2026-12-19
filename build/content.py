@@ -579,6 +579,19 @@ def js(src):
     old = "words:['Fastest TTM.','Best PPA.','Reduced risk.']"
     assert src.count(old) == 1, 'content.js: film closing words moved'
     src = src.replace(old, "words:['Fastest TTM.','Best PPA.','Zero risk.']")   # the closing banner's words
+    # r22 (site owner: labels ran off the frame on macOS): the film's mono is the brand mono, and its letter-spacing is drawn
+    # letter by letter instead of with hair spaces, whose width depends on the fallback font (a full cell in SF Mono / Menlo);
+    # every label is also kept inside the frame (4% margin), shrinking only if a label is wider than the frame
+    old = "const HF='Poppins, system-ui, sans-serif',MF='\"JetBrains Mono\", ui-monospace, monospace';"
+    assert src.count(old) == 1, 'content.js: film fonts moved'
+    src = src.replace(old, "const HF='Poppins, system-ui, sans-serif',MF='\"IBM Plex Mono\", ui-monospace, monospace';")
+    old = "function lab(c,s,x,y,size,col,align='left',a=1){c.save();c.globalAlpha*=a;c.font=`500 ${size}px ${MF}`;c.fillStyle=col;c.textAlign=align;c.fillText(s.toUpperCase().split('').join(String.fromCharCode(8202)),x,y);c.restore()}"
+    assert src.count(old) == 1, 'content.js: film lab() moved'
+    src = src.replace(old, "function lab(c,s,x,y,size,col,align='left',a=1,mw=1e9){if(!s||a<=0)return;c.save();c.globalAlpha*=a;s=s.toUpperCase();"
+        "const CW=c.canvas.clientWidth,m=CW*.04,L=Math.min(CW-2*m,mw);c.font=`500 ${size}px ${MF}`;let ws=[...s].map(ch=>c.measureText(ch).width),tr=size*.12,w=ws.reduce((p,q)=>p+q,0)+tr*(ws.length-1);"
+        "if(w>L){const k=L/w;size*=k;tr*=k;c.font=`500 ${size}px ${MF}`;ws=[...s].map(ch=>c.measureText(ch).width);w=ws.reduce((p,q)=>p+q,0)+tr*(ws.length-1)}"
+        "let x0=align==='center'?x-w/2:align==='right'?x-w:x;x0=Math.max(m,Math.min(CW-m-w,x0));"
+        "c.fillStyle=col;c.textAlign='left';[...s].forEach((ch,i)=>{c.fillText(ch,x0,y);x0+=ws[i]+tr});c.restore()}")
     for a, b in (("words:['One fabric.','+66% performance.','−33% area.']", "words:['One fabric.','2× performance','per silicon area.']"),
                  ("'D2D IP'", "'Unified D2D'"),
                  ("'Hardened fabric'", "'Hardened Fabric'"),
@@ -624,7 +637,25 @@ def js(src):
                  ("'WeaverPro: *Python in. Fabric out.*'", "'WeaverPro: *from Python to verified fabric.*'")]:
         assert src.count(o) == 1, 'content.js: %s moved' % o
         src = src.replace(o, n)
-    # r20 (site owner): the 30-second overview film is rebuilt around the Home story (build/film.js)
+    # r23 (site owner): the original film stays; refined in place
+    for o, n in [
+            # smoother: half-second fades in and out of every scene instead of 0.2 s cuts
+            ("const en=cl(lt/.2),ex=cl((sc.d/1000-lt)/.18);", "const en=cl(lt/.4),ex=cl((sc.d/1000-lt)/.35);"),
+            ("c.globalAlpha=Math.min(1,ex);const z=1+(1-ex)*.04;", "c.globalAlpha=Math.min(1,ex,eo(en));const z=1+(1-ex)*.025;"),
+            # NeuraScale grows 4 -> 16 -> 64 chiplets (site owner), each step held long enough to read; no jolt between steps
+            ("const steps=[[1,'100 Tb/s'],[2,'200 Tb/s'],[4,'400 Tb/s'],[16,'1.6 Pb/s']],si=Math.min(3,Math.floor(t/.62)),n=steps[si][0],LAY={1:[1,1],2:[2,1],4:[2,2],16:[4,4]}",
+             "const steps=[[4,'400 Tb/s'],[16,'1.6 Pb/s'],[64,'6.4 Pb/s']],si=Math.min(2,Math.floor(t/.85)),n=steps[si][0],LAY={4:[2,2],16:[4,4],64:[8,8]}"),
+            ("if(st.si!==si){st.si=si;st.shake=4*u}", "st.si=si;"),
+            ("if(!st.ch)st.ch=[...Array(16)].map(", "if(!st.ch)st.ch=[...Array(64)].map("),
+            # WeaverPro: the code finishes typing by ~1.8 s and holds; the fabric and badge follow it
+            ("let chars=Math.floor((t-.2)*95);", "let chars=Math.floor((t-.2)*165);"),
+            # Hardened Fabric: the product name as everywhere else; tiles settle without a jolt
+            ("'Hardened fabric solution. *Tape-out ready.*'", "'Hardened Fabric: *tape-out ready.*'"),
+            ("if(i===nx*ny-1&&p>=1&&!st.sh){st.sh=1;st.shake=8*u}", ""),
+        ]:
+        assert src.count(o) == 1, 'content.js r23: %s' % o[:60]
+        src = src.replace(o, n)
+    # r20 (site owner): the 30-second overview film refinements and font preload (build/film.js)
     a = '\nfunction mountFilm(el){'
     assert src.count(a) == 1, 'content.js: film mount moved'
     src = src.replace(a, '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film.js')).read() + a, 1)
@@ -1192,35 +1223,32 @@ def home_problem(html):
     return rep(html, *PLATFORM_LEAD, where=w)
 
 
-# r19 (site owner): the technology section states why the platform can be trusted: proprietary technology built over decades by the
+# r19 (site owner): the technology section states why the platform can be trusted: technology built over decades by the
 # most experienced interconnect architects, and proven. Its four cards answer the problem section in order (experience, the
 # chiplet and protocol paths, data-movement PPA, the protocol clock); the strip lists the four proofs; the AI layer then sits on top
 TECH = (
     ('<h2 class="rv d1">Interconnect technology,<br><span class="grad">proven in silicon.</span></h2>',
-     '<h2 class="rv d1">Deep technology, decades in the making.<br><span class="grad">Built by experts. Proven in silicon.</span></h2>'),
+     # r24 (site owner): the expertise is decades deep; the heading no longer reads as a product decades in the making
+     '<h2 class="rv d1">Deep technology, built on decades of expertise.<br><span class="grad">Proven in silicon.</span></h2>'),
     ("Baya's fabric technology comes from a team that has designed many generations of on-chip interconnects. It is proven on customer "
      "silicon, test chips and emulation, its key algorithms are formally verified, and each design receives dedicated support from "
      "concept to deployment.",
-     "Behind the platform is proprietary interconnect technology and know-how, refined over decades across many leading products and "
-     "silicon by some of the most experienced architects in the field. Every fabric is built with deep attention to quality and "
-     "verification rigor: proven in customer tape-outs and test chips, fully emulated, with every key algorithm formally verified."),
+     "Know-how from generations of interconnect in leading SoCs, proven in customer silicon."),
+    # r24 (site owner): four short cards, in the site owner's words; no "proprietary" (it can read as non-standard)
     ('<h3>End-to-end connectivity</h3><p>WeaverPro software and WeaveIP system IP on one platform, for any scale, protocol and topology.</p>',
-     '<h3>The deepest expertise</h3><p>The team behind generations of on-chip interconnect in leading SoCs and silicon, from bus '
-     'fabrics to coherent, multi-die networks.</p>'),
+     '<h3>End-to-end connectivity</h3><p>WeaverPro software and WeaveIP system IP on one platform, for any scale, protocol and topology.</p>'),
     ('<h3>Shorter time to market</h3><p>Software-driven design with an AI layer on top, and WeaveIP delivered as a hardened fabric solution.</p>',
-     '<h3>Proprietary, unified architecture</h3><p>One software-defined transport carries coherent, non-coherent and custom protocols, '
-     'from a single die to multi-chiplet systems, deadlock-free by construction.</p>'),
+     '<h3>Fastest time to market</h3><p>Software-driven design and AI-first integration, with WeaveIP delivered as a hardened fabric solution.</p>'),
     ('<h3>Performance, power and area</h3><p>Fabric optimized for each workload, floorplan and protocol set, then hardened for the target node.</p>',
-     '<h3>Best performance, lowest area</h3><p>2× higher performance per silicon area: a floorplan-accurate flow optimizes each '
-     'fabric for its workload, protocols and node, with shared wires and buffers across every protocol.</p>'),
+     '<h3>Best-in-class PPA</h3><p>Fabric optimized for your workload, floorplan and protocols, then hardened for your node.</p>'),
     ('<h3>Verified and proven</h3><p>Proven on customer silicon and test chips and across emulation platforms. Every key algorithm is '
      'formally verified, and the fabric is deadlock-free by construction.</p>',
-     '<h3>Built for what comes next</h3><p>New protocols and standards are added by configuring one transport rather than redesigning '
-     'the fabric, so each generation builds on proven silicon.</p>'),
+     '<h3>Reduced risk</h3><p>Proven in multiple tape-outs and test chips, and emulated with every customer design. Correct by '
+     'construction and deadlock-free.</p>'),
     ('<span class="tag">How it is validated</span><ul><li>Proven on customer silicon and test chips</li><li>Fully proven in emulation</li>'
      '<li>Key algorithms formally verified</li><li>Generations of interconnect design</li>',
-     '<span class="tag">Backed by</span><ul><li>Customer tape-outs</li><li>Test chips</li><li>Full emulation</li>'
-     '<li>Formal verification of key algorithms</li>'),
+     # r24: tape-outs, test chips and emulation are in the Reduced risk card; the strip keeps what the cards do not say
+     '<span class="tag">Backed by</span><ul><li>Formal verification of key algorithms</li>'),
     ("<p>An AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then through integration "
      "with every system IP in AI-native SystemStudio, on Baya's proven fabric technology.</p>",
      "<p>An AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then "

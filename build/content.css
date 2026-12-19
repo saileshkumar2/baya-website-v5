@@ -225,3 +225,6 @@
 .subnav-in{gap:2px}
 .subnav .subnav-in a{font-size:14px;padding:7px 11px}
 @media (min-width:1025px){.subnav-in:has(a[href$="#weaveip"]) .lbl{display:none}}
+
+/* r24: in the four-column technology cards every title holds two lines, so all four descriptions start on one line */
+@media (min-width:1101px){#technology .g4 .feat h3{min-height:2.4em}}
