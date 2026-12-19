@@ -1113,6 +1113,25 @@ def glossary(html):
 _seen = set()
 
 
+def home_order(html):
+    """r17 (site owner): Home order is The Baya Platform, then "Interconnect technology, proven in silicon." with the AI layer,
+    then "From data center to edge."."""
+    w = ' [index order]'
+    head = '<h2 class="rv d1">Interconnect technology,<br><span class="grad">proven in silicon.</span></h2>'
+    assert html.count(head) == 1, 'content.py%s: technology heading moved' % w
+    i = html.index(head)
+    a = html.rindex('<section', 0, i)
+    b = html.index('</section>', i) + len('</section>')
+    block = html[a:b]
+    assert 'ai-layer-head' in block, 'content.py%s: AI layer no longer inside the technology section' % w
+    html = html[:a] + html[b:].lstrip('\n')
+    dest = html.index('From data center')
+    d = html.rindex('<section', 0, dest)
+    assert html.index('id="products"') < d, 'content.py%s: platform section not before markets' % w
+    block = block.replace('<section style="padding-top:30px">', '<section id="technology">', 1)
+    return html[:d] + block + '\n\n' + html[d:]
+
+
 def final(page, html):
     """Last pass: product name and headline claims."""
     html = PERF_N.sub(lambda m: '<div class="n%s"%s data-count="2" data-suffix="×">2×</div><div class="l">higher performance per silicon area</div>'
@@ -1121,6 +1140,8 @@ def final(page, html):
         if old in html:
             _seen.add(old)
         html = html.replace(old, new)
+    if page == 'index':
+        html = home_order(html)
     if page == 'resources' and GLOSSARY_ADD:
         html = glossary(html)
     for t in FINAL_PAGE.get(page, []):   # (old, new) or (old, new, count)
