@@ -20,6 +20,7 @@ import re
 
 import os
 import trends
+import nochistory
 
 SHELL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src', 'technology.html')
 
@@ -283,7 +284,7 @@ MARKET_PAGE = [
     ('automotive', 'teal', 'Automotive &amp; Physical AI', 'Deterministic compute<br><span class="grad">for vehicles and robots.</span>',
      'Software-defined vehicles and robots centralize compute, AI perception and sensors. '
      'Data movement now governs responsiveness and safety.',
-     [('Functional safety', 'ISO 26262 development, with the safety-case evidence to match.'),
+     [('Functional safety', 'ISO 26262 certified, with the safety-case evidence to match.'),
       ('Mixed criticality', 'isolated channels keep safety-critical traffic deterministic.'),
       ('Zonal to central', 'one fabric from zonal controllers to central compute.')],
      ['calico', 'cashmere', 'weaverpro']),
@@ -476,7 +477,7 @@ SHIFT_COLS = [
     ('Zero risk', 'Deadlock analysis for every fabric, and again for every bridge',
      'Correct by construction', 'Deadlock-free · key algorithms formally verified'),
     ('Fastest TTM', 'An integration per fabric, and a new fabric per new standard',
-     'One fabric, every protocol', 'One SystemStudio flow · PD-aware · hardened option'),
+     'One fabric, every protocol', 'One SystemStudio flow · floorplan-accurate · hardened option'),
 ]
 SHIFT = ('<div class="card shift mt-s rv" aria-label="What one fabric changes">'
          '<div class="shift-col shift-key"><span class="tag">What one fabric changes</span>'
@@ -507,15 +508,30 @@ def company(html):
 
 
 # ---------- F: the trend pages (data: trends.py) ----------
-PAGES = [t[0] for t in TRENDS]
+PAGES = [t[0] for t in TRENDS] + [nochistory.SLUG]
+TRENDS_ONLY = [t[0] for t in TRENDS]
+
+
+def noc_source():
+    """r13: the history of network-on-chip, in the Resources page shell (nav with Resources active)."""
+    shell = open(os.path.join(os.path.dirname(SHELL), 'resources.html')).read()
+    a, b = shell.index('<main>') + 6, shell.index('</main>')
+    html = shell[:a] + nochistory.page() + shell[b:]
+    w = ' [%s]' % nochistory.SLUG
+    html = rep(html, '<title>Resources | Baya Systems</title>', '<title>%s</title>' % nochistory.TITLE, where=w)
+    html = re.sub(r'(<meta property="og:title" content=")[^"]*(">)', lambda m: m.group(1) + nochistory.TITLE + m.group(2), html)
+    html = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*(">)', lambda m: m.group(1) + nochistory.DESC + m.group(2), html)
+    return rep(html, '<body data-page="resources">', '<body data-page="%s">' % nochistory.SLUG, where=w)
 
 
 def source(slug):
     """A trend page as the zip would have shipped it: the Technology page's shell (head, nav with Technology active, footer)
     around the page's own <main>, title and description."""
+    if slug == nochistory.SLUG:
+        return noc_source()
     shell = open(SHELL).read()
     d = trends.PAGES[slug]
-    others = [(s, trends.PAGES[s]['card'][0], trends.PAGES[s]['card'][1]) for s in PAGES if s != slug]
+    others = [(s, trends.PAGES[s]['card'][0], trends.PAGES[s]['card'][1]) for s in TRENDS_ONLY if s != slug]
     a, b = shell.index('<main>') + 6, shell.index('</main>')
     html = shell[:a] + trends.page(d, others) + shell[b:]
     html = rep(html, '<title>Technology: Unified Fabric | Baya Systems</title>', '<title>%s</title>' % d['title'], where=' [%s]' % slug)
@@ -565,7 +581,8 @@ def js(src):
     src = src.replace(old, "words:['Fastest TTM.','Best PPA.','Zero risk.']")   # the closing banner's words
     for a, b in (("words:['One fabric.','+66% performance.','−33% area.']", "words:['One fabric.','2× performance','per silicon area.']"),
                  ("'D2D IP'", "'Unified D2D'"),
-                 ("kt(c,'One transport. *Every protocol rides it.*'", "kt(c,'Unified *architecture.*'")):
+                 ("kt(c,'One transport. *Every protocol rides it.*'", "kt(c,'Unified *architecture.*'"),
+                 ("kt(c,'Many fabrics, many protocols. *One unified fabric.*'", "kt(c,'Many endpoints, many protocols. *One unified fabric.*'")):
         assert src.count(a) == 1, 'content.js: ' + a
         src = src.replace(a, b)
     # r11: every film scene's chapter label and title share one centred layout (03 Energy was the only centred one)
@@ -581,9 +598,29 @@ def js(src):
     n1 = len(re.findall(r"kt\(c,('[^']*'),W\*\.07,(H\*\.\d+),(\d+\*u),(t-\.\d+),\{align:'left'\}\)", src))
     assert n1 == 6, 'content.js: left-aligned film titles moved (%d)' % n1
     src = re.sub(r"kt\(c,('[^']*'),W\*\.07,(H\*\.\d+),(\d+\*u),(t-\.\d+),\{align:'left'\}\)", r"kt(c,\1,W*.5,\2,\3,\4)", src)
+    # r12: the Soft IP / Hardened panel keeps one height in both states: measure each state once, lock the tallest
+    a = "  const schedule=()=>{clearTimeout(auto);"
+    assert src.count(a) == 1, 'content.js: PPI schedule moved'
+    src = src.replace(a, "  const lock=()=>{const best=$('[data-best]',w),ul=$('[data-list]',w);if(!best||!ul)return;const row=best.parentElement;"
+                         "row.style.minHeight='';ul.style.minHeight='';const keep=[best.textContent,ul.innerHTML];let hr=0,hu=0;"
+                         "Object.values(data).forEach(d=>{best.textContent=d.best;ul.innerHTML=d.list.map(x=>`<li>${x}</li>`).join('');"
+                         "hr=Math.max(hr,Math.ceil(row.getBoundingClientRect().height));hu=Math.max(hu,Math.ceil(ul.getBoundingClientRect().height))});best.textContent=keep[0];ul.innerHTML=keep[1];"
+                         "row.style.minHeight=hr+'px';ul.style.minHeight=hu+'px'};\n" + a, 1)
+    a = "set('soft',true);"
+    assert src.count(a) == 1, 'content.js: PPI first set moved'
+    src = src.replace(a, "set('soft',true);lock();addEventListener('resize',lock);document.fonts&&document.fonts.ready.then(lock);", 1)
     old = "best:'Best for fastest time to market and best PPA, with your team focused on differentiating logic.'"
     assert src.count(old) == 1, 'content.js: hardened-fabric chooser text moved'
-    return src.replace(old, "best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.'")
+    src = src.replace(old, "best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.'")
+    # r13: formal voice in the chooser lists, the who-does-what label and two film titles
+    for o, n in [("'Everything in soft IP, plus a fully hardened fabric in your node and libraries'", "'Everything in soft IP, plus a fully hardened fabric in the target node and libraries'"),
+                 ("'Customized to your process and backend flow, ready to integrate'", "'Customized to the target process and backend flow, ready to integrate'"),
+                 ("f.textContent=b?'Baya':'Your team'", "f.textContent=b?'Baya':'Customer'"),
+                 ("'NeuraScale: *just add chiplets.*'", "'NeuraScale: *scales with every chiplet.*'"),
+                 ("'WeaverPro: *Python in. Fabric out.*'", "'WeaverPro: *from Python to verified fabric.*'")]:
+        assert src.count(o) == 1, 'content.js: %s moved' % o
+        src = src.replace(o, n)
+    return src
 
 
 # ---------- r9: no eyebrows. The small label above each title goes; where it carried meaning, the title says it ----------
@@ -712,10 +749,9 @@ VOICE = {
         ('Software-based analysis and optimization guarantee performance on target workloads, with headroom for future ones.',
          'Software-based analysis and optimization check performance on target workloads, with headroom for future ones.'),
         ('Industry-first multi-level coherent fabric IP for UMA, NUMA or sub-NUMA systems.', 'Multi-level coherent fabric IP for UMA, NUMA or sub-NUMA systems.'),
-        ('Functional safety, certified', 'Functional safety'),
-        ('Experts on your team', 'Engineering support'),
+        ('Experts on your team', 'Dedicated support'),
         ('A passionate team with generations of interconnect technology behind it, with you from concept to tape-out.',
-         'Engineers with generations of interconnect design experience support each design from concept to tape-out.'),
+         'Engineers with generations of interconnect design experience support each design from concept to deployment.'),
         ('See what one fabric can do for your system.', CLOSE_H2),
         ("Bring your workloads, protocols and floorplan. We'll show you the fabric.",
          'Share your workloads, protocols and floorplan, and we will walk through a fabric for them.'),
@@ -800,9 +836,9 @@ VOICE = {
         ('Make the fabric / the part you can trust.', 'Reducing risk<br><span class="grad">in the fabric.</span>'),
         ("The on-chip fabric touches every block on the die, so it is the one piece of the design you most need to be right. Baya's fabric is built and delivered so you can depend on it.",
          'The on-chip fabric touches every block on the die, so it is a part of the design that must be right. Here is how Baya builds and validates its fabric.'),
-        ('Experts behind you', 'Engineering support'),
+        ('Experts behind you', 'Dedicated support'),
         ('A passionate team of architects and applications engineers customizes and supports your fabric from concept to tape-out.',
-         'Architects and applications engineers customize and support each fabric from concept to tape-out.'),
+         'Architects and applications engineers customize and support each fabric from concept to deployment.'),
         ('Bet your tape-out on a proven fabric.', CLOSE_H2),
         ('Tell us your protocols, scale and node. Our architects will show you WeaveIP on your design, emulated with your traffic.',
          'Tell us about your protocols, scale and process node, and our architects will walk through WeaveIP on your design, emulated with your traffic.'),
@@ -842,12 +878,140 @@ FINAL_RAW = [  # every page, in order; each must match at least once somewhere (
     ('<b>D2D</b><span> IP</span>', '<b>Unified</b><span> D2D</span>'),
     ('D2D IP', 'Unified D2D'),
     ('66% higher performance · 33% lower area · soft or hardened', '2× higher performance per silicon area · soft or hardened'),
+    # r12 (site owner): ISO 26262 certified everywhere; "many endpoints, many protocols, one unified fabric"; emulation, tightened
+    ('ISO 26262 development with TÜV Rheinland:', 'ISO 26262 certified with TÜV Rheinland:'),
+    ('Proven on customer silicon and test chips, with ISO 9001 quality and ISO 26262 development.',
+     'Proven on customer silicon and test chips, ISO 9001 and ISO 26262 certified.'),
+    (' Use either, or both together.', ''),
+    # r12 (site owner): "physically aware" means a floorplan-accurate design flow, then tiling and hierarchy
+    ('<h4><i></i>Physically aware</h4><p>Advanced tiling, hierarchical generation, RAS, security, debug, trace and performance monitoring.</p>',
+     '<h4><i></i>Physically aware</h4><p>Floorplan-accurate design flow, with advanced tiling and hierarchical generation.</p>'),
+    ('<h4><i></i>Physically aware from day one</h4><p>A tile-based, floorplan-aware fabric, built to be hardened.</p>',
+     '<h4><i></i>Physically aware from day one</h4><p>Floorplan-accurate design flow and tile-based hierarchy, built to be hardened.</p>'),
+    ('into a correct-by-construction, physically aware fabric.', 'into a correct-by-construction fabric, through a floorplan-accurate design flow.'),
+    ('Physically aware tiling and modular components simplify implementation, integration and signoff.',
+     'A floorplan-accurate design flow, with tiling and modular components that simplify implementation, integration and signoff.'),
+    ('>Modular, physically aware<', '>Floorplan-accurate, modular<'),
+    ('PD-aware tiling', 'Floorplan-accurate tiling'),
+    ('<small>Many fabrics, one transport</small>', '<small>Many endpoints, many protocols, one unified fabric</small>'),
+    ('<h2 class="rv d1">Many fabrics. Many protocols.<br><span class="grad">One unified fabric.</span></h2>',
+     '<h2 class="rv d1">Many endpoints, many protocols.<br><span class="grad">One unified fabric.</span></h2>'),
+    ('Validated across emulation platforms, and every customer configuration runs with your traffic before silicon.',
+     'The core technology is fully proven in emulation. Every customer configuration is also emulated before tape-out.'),
 ]
-FINAL_PAGE = {'index': [
+# r13 (site owner): formal, third-person website voice; not a tutorial
+FORMAL = [
+ # index
+ ('and our engineers support each design from concept to tape-out.', 'and each design receives dedicated support from concept to deployment.'),
+ ('Fabric optimized for your workload, floorplan and protocols, then hardened for your node.', 'Fabric optimized for each workload, floorplan and protocol set, then hardened for the target node.'),
+ ('Describe your system in plain language. AI assistants, guided by Baya skills, write the FabricStudio Python.', 'Systems are described in plain language; AI assistants, guided by Baya skills, generate the FabricStudio Python.'),
+ ("FabricStudio's proven engines elaborate, check deadlock freedom and simulate every result. You review each step.", "FabricStudio's proven engines elaborate the design, check deadlock freedom and simulate every result, with each step open to engineering review."),
+ ('with all your system IP,', 'with all system IP,'),
+ ('optimized for your workload, floorplan and node. System software with an AI layer that takes you from spec to verified SoC in a fraction of the time.', 'optimized for each workload, floorplan and node. System software with an AI layer that shortens the path from specification to verified SoC.'),
+ ('Your protocol, AI multicast built in.', 'Custom protocols, with AI multicast built in.'),
+ ('Hardened in your node and flow.', "Hardened in the customer's node and flow."),
+ ("WeaverPro + WeaveIP: the connectivity platform for every system, at every design step, with our experts beside you from concept to tape-out. Tell us what you're building.",
+  'WeaverPro and WeaveIP: the connectivity platform for every system and every design step, with dedicated support from concept to deployment.'),
+ # products
+ ('against your traffic and floorplan', 'against the target traffic and floorplan'),
+ ('<h2 class="rv d1">Your protocol.<br><span class="grad">Our fabric.</span></h2>', '<h2 class="rv d1">Custom protocols.<br><span class="grad">One fabric.</span></h2>'),
+ ('Define your own message-passing protocol, with its own interface and ordering semantics, and run it on the same transport',
+  'Custom message-passing protocols, each with its own interface and ordering semantics, run on the same transport'),
+ ('You define header, payload and response channels, widths and VCs per interface.', 'Header, payload and response channels, widths and VCs are defined per interface.'),
+ ('The hardened fabric solution is how WeaveIP ships hard IP. The team that designed the fabric implements it in your process node and backend flow, through a productized flow with the same proven steps and deliverables on every engagement, ready for tape-out.',
+  "The hardened fabric solution delivers WeaveIP as hard IP. The engineering team that designed the fabric implements it in the customer's process node and backend flow, using a productized methodology with consistent steps and deliverables, to a tape-out-ready result."),
+ ('PPA uplift, customized to your process', 'PPA uplift, customized to the target process'),
+ ('<h4><i></i>Your node</h4>', '<h4><i></i>Process node</h4>'),
+ ('<h4><i></i>Your flow</h4><p>Synthesis, floorplan, power, clock, DFT and place-route-timing in your backend flow.</p>',
+  "<h4><i></i>Backend flow</h4><p>Synthesis, floorplan, power, clock, DFT and place-route-timing in the customer's backend flow.</p>"),
+ ('<h4><i></i>Frees your PD team</h4><p>Focus your engineers on the logic that differentiates.</p>',
+  '<h4><i></i>Physical design resources freed</h4><p>Customer engineering teams stay focused on differentiating logic.</p>'),
+ ('<h4 style="margin-bottom:12px">You get</h4>', '<h4 style="margin-bottom:12px">Deliverables</h4>'),
+ ('</i>Your physical-design team</span>', '</i>Customer physical-design team</span>'),
+ ('AI-assisted in your IDE', 'AI-assisted in the IDE'),
+ ('Fits your EDA flow', 'Fits existing EDA flows'),
+ ('HANDS OFF → Your EDA flow:', 'HANDS OFF → Existing EDA flow:'),
+ ('fixes in your IDE', 'fixes in the IDE'),
+ ('Go from specifications, design documents and requirements to a verified NoC configuration in plain language. An AI coding agent such as Claude Code, guided by Baya skills, writes the FabricStudio Python for you. FabricStudio checks and simulates every result, and you review each step.',
+  'Specifications, design documents and requirements become a verified NoC configuration, described in plain language. An AI coding agent such as Claude Code, guided by Baya skills, writes the FabricStudio Python. FabricStudio checks and simulates every result, and every step remains open to engineering review.'),
+ ('A design studio in your browser.', 'A design studio in the browser.'),
+ ('AI agents and your IDE', 'AI agents and the IDE'),
+ ('fabric: WeaveIP or your own', 'fabric: WeaveIP or third-party'),
+ ('Connect interfaces and maps, validated as you edit.', 'Interfaces and maps connected and validated continuously.'),
+ ('<h4><i></i>Your AI, on-premise</h4><p>Your models, approval levels and undo; no data leaves.</p>',
+  '<h4><i></i>On-premise AI</h4><p>Customer-selected models, approval levels and undo; no data leaves the site.</p>'),
+ ('with your own models.', 'with customer-selected models.'),
+ ('Final signoff runs in your existing EDA tools.', 'Final signoff runs in existing EDA tools.'),
+ ('Architect the hierarchy in CacheStudio; hand bandwidth needs straight to Cashmere.', 'The cache hierarchy is architected in CacheStudio, with bandwidth requirements passed directly to Cashmere.'),
+ ('Turn specs and PRDs into a verified SoC, then drive verification,', 'Specs and PRDs become a verified SoC that then drives verification,'),
+ ('find issues and propose fixes. Explore topologies, analyze traffic statically, simulate cycle-accurately and generate deadlock-free WeaveIP',
+  'find issues and propose fixes. FabricStudio explores topologies, analyzes traffic statically, simulates cycle-accurately and generates deadlock-free WeaveIP'),
+ ('Capture and qualify every IP once; reuse everywhere.', 'Every IP is captured and qualified once, then reused everywhere.'),
+ ('Describe the fabric in plain language or Python:', 'Fabrics are described in plain language or Python:'),
+ ('Describe the fabric in plain language. AI-assisted FabricStudio produces a verified configuration.', 'The fabric is described in plain language; AI-assisted FabricStudio produces a verified configuration.'),
+ ('Vary topologies and channels; token, Poisson or trace-driven injection.', 'Topology and channel sweeps, with token, Poisson or trace-driven injection.'),
+ # technology
+ ('Any topology fitted to your floorplan,', 'Any topology fitted to the floorplan,'),
+ ('<span class="tag">How we stand behind every design</span>', '<span class="tag">How every design is validated</span>'),
+ ('That is what delivers higher performance', 'This delivers higher performance'),
+ # trend pages
+ ('and our team keeps your design current as the specifications move.', 'and Baya keeps each design current as the specifications evolve.'),
+ ('models protocols and topologies with your traffic before you commit.', 'models protocols and topologies with representative traffic before design commitment.'),
+ ('and proven IP that you do not have to re-verify from scratch.', 'and proven IP that does not need to be re-verified from scratch.'),
+ ('WeaverPro takes you from spec to verified SoC', 'WeaverPro goes from spec to verified SoC'),
+ ('as a hardened fabric solution in your node and flow.', "as a hardened fabric solution in the customer's node and flow."),
+ # resources / news / company
+ ('Our films play inline as you scroll.', 'Films play inline while scrolling.'),
+ ('Quality management for our software-defined unified fabric.', "Quality management for Baya's software-defined unified fabric."),
+ # CTA leads
+ ('Share your workloads, protocols and floorplan, and we will walk through a fabric for them.', "Baya's architects can review workloads, protocols and floorplans and present a fabric tailored to them."),
+ ('Tell us about your protocols, scale and process node, and we will walk through WeaveIP and WeaverPro on your architecture.', "Baya's architects can review protocol, scale and process-node requirements and present WeaveIP and WeaverPro on a specific architecture."),
+ ('Tell us about your protocols, scale and process node, and our architects will walk through WeaveIP on your design, emulated with your traffic.', "Baya's architects can review protocol, scale and process-node requirements and present WeaveIP on a specific design, emulated with representative traffic."),
+ ('Tell us which standards your design must carry, now and in future versions, and our architects will walk through one fabric for all of them.', "Baya's architects can review the standards a design must carry, now and in future versions, and present one fabric for all of them."),
+ ('Tell us your next tape-out date, and our architects will walk through where WeaverPro and WeaveIP can shorten the schedule.', "Baya's architects can review a tape-out schedule and identify where WeaverPro and WeaveIP shorten it."),
+]
+FORMAL += [
+ ('Keep accelerators fed at any scale.', 'Sustained data flow to accelerators at any scale.'),
+ ('Share specs, design docs and requirements, or just describe the system in a prompt.', 'Specs, design documents and requirements are supplied, or the system is described in a prompt.'),
+ ('simulates. Ask the agent to diagnose and fix.', 'simulates; the agent diagnoses and resolves any findings.'),
+ ('Generate WeaveIP: RTL, SystemC, DEF and integration collateral, as before.', 'WeaveIP is generated: RTL, SystemC, DEF and integration collateral, as before.'),
+ ('Define custom protocols; multiple protocol domains', 'Custom protocols supported; multiple protocol domains'),
+ ('Model, simulate and optimize cache hierarchies and memory systems with real workloads and chiplet-aware exploration. Define systems in Python, simulate at millions of instructions per second, and read results drawn on the structure of the system.',
+  'CacheStudio models, simulates and optimizes cache hierarchies and memory systems with real workloads and chiplet-aware exploration. Systems are defined in Python and simulated at millions of instructions per second, with results drawn on the structure of the system.'),
+]
+FINAL_RAW += FORMAL
+FINAL_PAGE = {'products': [
+    ('<p class="lead rv d2">WeaveIP delivers the best PPA with zero risk: silicon-proven, formally verified system IP. WeaverPro delivers '
+     'the fastest TTM at AI speed: system software with an AI layer, from spec to verified SoC. Use either on its own, or both, from concept to silicon.</p>',
+     '<p class="lead rv d2" style="max-width:900px;margin-left:auto;margin-right:auto"><b style="color:var(--text)">WeaveIP:</b> best PPA, zero risk. Silicon-proven, formally verified system IP.<br>'
+     '<b style="color:var(--text)">WeaverPro:</b> fastest TTM at AI speed. AI-native system software, from spec to verified SoC.</p>'),
+], 'technology': [
+    ('<h2 class="rv d1">Defined once.<br><span class="grad">Repeated anywhere.</span></h2><p class="lead rv d2">Physical design is built in from day one. '
+     'Define a tile once, then repeat and rotate it across the fabric: simpler implementation, full control over RTL hierarchy, '
+     'and floorplan guidance straight from FabricStudio.</p>',
+     '<h2 class="rv d1">Built for rapid<br><span class="grad">physical design.</span></h2><p class="lead rv d2">The fabric is composed '
+     'of a few common design tiles. Each is defined once, then repeated and rotated across the floorplan: simpler implementation, '
+     'faster closure, full control over RTL hierarchy, and floorplan guidance straight from FabricStudio.</p>'),
+], 'index': [
+    ('<li>Validated across emulation platforms</li>', '<li>Fully proven in emulation</li>'),
     ('<div class="l">chiplets on one coherent fabric</div>', '<div class="l">chiplet scalability</div>'),
     ('<div class="l">in tape-outs, test chips and emulation of every customer design</div>',
      '<div class="l">tape-outs · test chips<br>emulation · formal</div>'),
 ]}
+# r13 (site owner): every page hero centred like Technology/Products/Markets; only Home stays left-aligned
+for _p in ('resources', 'news', 'customer-support', 'contact'):
+    FINAL_PAGE.setdefault(_p, []).append(('<section class="hero short"><canvas class="fx" data-fx="dots" aria-hidden="true"></canvas><div class="wrap"><div style="max-width:880px">',
+        '<section class="hero short centered"><canvas class="fx" data-fx="dots" aria-hidden="true"></canvas><div class="wrap"><div class="center" style="max-width:880px;margin:0 auto">'))
+FINAL_PAGE.setdefault('careers', []).append(('<section class="hero photo-hero" data-heroshow>', '<section class="hero photo-hero centered" data-heroshow>'))
+FINAL_PAGE['careers'].append(('<div class="ph-shade"></div><div class="wrap"><div style="max-width:860px">',
+                              '<div class="ph-shade"></div><div class="wrap"><div class="center" style="max-width:860px;margin:0 auto">'))
+# r13 (site owner): Resources, before the Glossary: a short history of network-on-chip, with "Read more" to the full page
+FINAL_PAGE['resources'].append(('<section id="glossary" class="psec">', nochistory.teaser() + '<section id="glossary" class="psec">'))
+FINAL_PAGE['resources'].append(('<a href="resources.html#podcasts">Podcasts</a><a href="resources.html#glossary">Glossary</a>',
+                                '<a href="resources.html#podcasts">Podcasts</a><a href="resources.html#noc-history">NoC history</a><a href="resources.html#glossary">Glossary</a>', 2))
+# the Resources dropdown on every page links the new page
+FINAL_RAW.append(('<a href="resources.html#glossary"><span class="mi">Glossary</span></a>',
+                  '<a href="noc-history.html"><span class="mi">History of NoC</span></a><a href="resources.html#glossary"><span class="mi">Glossary</span></a>'))
 _seen = set()
 
 
@@ -859,8 +1023,8 @@ def final(page, html):
         if old in html:
             _seen.add(old)
         html = html.replace(old, new)
-    for old, new in FINAL_PAGE.get(page, []):
-        html = rep(html, old, new, where=' [final:%s]' % page)
+    for t in FINAL_PAGE.get(page, []):   # (old, new) or (old, new, count)
+        html = rep(html, t[0], t[1], n=t[2] if len(t) > 2 else 1, where=' [final:%s]' % page)
     return html
 
 
