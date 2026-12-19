@@ -564,7 +564,8 @@ def js(src):
     assert src.count(old) == 1, 'content.js: film closing words moved'
     src = src.replace(old, "words:['Fastest TTM.','Best PPA.','Zero risk.']")   # the closing banner's words
     for a, b in (("words:['One fabric.','+66% performance.','−33% area.']", "words:['One fabric.','2× performance','per silicon area.']"),
-                 ("'D2D IP'", "'Unified D2D'")):
+                 ("'D2D IP'", "'Unified D2D'"),
+                 ("kt(c,'One transport. *Every protocol rides it.*'", "kt(c,'Unified *architecture.*'")):
         assert src.count(a) == 1, 'content.js: ' + a
         src = src.replace(a, b)
     # r11: every film scene's chapter label and title share one centred layout (03 Energy was the only centred one)
@@ -706,6 +707,7 @@ VOICE = {
     'technology': [
         ('One software-defined fabric for coherent, non-coherent and custom traffic, from a single die to 256 chiplets: the data movement that next-generation AI architectures depend on. Less guesswork, less risk, less silicon.',
          'One software-defined fabric for coherent, non-coherent and custom traffic, from a single die to 256 chiplets.'),
+        ('One transport. / Every protocol rides on it.', 'Unified <span class="grad">architecture.</span>'),
         ('Built for the hardest systems in silicon.', 'The technology behind the fabric.'),
         ('Software-based analysis and optimization guarantee performance on target workloads, with headroom for future ones.',
          'Software-based analysis and optimization check performance on target workloads, with headroom for future ones.'),
