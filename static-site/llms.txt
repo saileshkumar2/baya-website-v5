@@ -1,0 +1,27 @@
+# Baya Systems
+
+> Baya Systems develops network-on-chip (NoC) and chiplet fabric IP (WeaveIP) and AI-first system design software (WeaverPro). The fabric moves data between CPUs, accelerators, memory and I/O inside SoCs and multi-die systems. Founded 2023, headquartered in Santa Clara, California, with offices in Austin, Cambridge (UK) and Bengaluru.
+
+Key facts:
+- WeaveIP fabric families: Calico (non-coherent, AMBA AXI/ACE-Lite), Cashmere (cache-coherent, Arm CHI-E/F/G compatible, multi-level coherency), Chiffon-AI (custom-protocol AI fabric), NeuraScale (non-blocking scale-up/out switch fabric for UALink, Ethernet/ESUN, Ultra Ethernet, UCIe and AMBA ports), Unified D2D (die-to-die over UCIe). Delivered as soft IP or as a hardened fabric solution.
+- WeaverPro design software: CacheStudio (memory hierarchy), FabricStudio (fabric architecture and generation), SystemStudio (AI-first SoC integration).
+- Proven in tape-outs, test chips and emulation of every customer design. ISO 9001 certified; ISO 26262 ASIL-B targeted Q1 2027, ASIL-D Q2 2027.
+- Markets: AI scale-up networking, data center, AI acceleration, graphics and visual computing, networking and telecom, automotive and physical AI, IoT and edge.
+
+## Learn
+- [NoC fundamentals](https://bayasystems.com/learn/#fundamentals): topology, routing, flow control, deadlock, QoS, protocols, coherency, physical design, chiplets, scale-up switching, verification.
+- [History of on-chip connectivity](https://bayasystems.com/learn/#history)
+- [FAQ, including build vs. license NoC IP](https://bayasystems.com/learn/#faq)
+- [Glossary](https://bayasystems.com/learn/#glossary)
+- [Reference designs](https://bayasystems.com/reference-designs/): AI inference accelerator, chiplet-based scale-up switch, coherent many-core CPU, CXL memory pooling controller, automotive ADAS SoC.
+- [The evidence](https://bayasystems.com/evidence/): memory wall, data-movement energy, first-silicon success, design cost, interconnect standards, with sources.
+
+## Products and markets
+- [Technology](https://bayasystems.com/technology/)
+- [Products](https://bayasystems.com/products/)
+- [Markets](https://bayasystems.com/markets/)
+
+## Company
+- [About, leadership, board, investors, partners](https://bayasystems.com/company/)
+- [Careers](https://bayasystems.com/careers/)
+- [Contact](https://bayasystems.com/contact/)

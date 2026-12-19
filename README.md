@@ -37,3 +37,6 @@ These are at the top of `build/brand.py`. Set one to `False`, rebuild and redepl
 ## Rules
 - Brand: Baya Visual Identity v2.1, plus the type sheet. Use Poppins 600 for headings, Manrope for body, eyebrows and buttons, and IBM Plex Mono only for technical values. Use one blue only, #0086FF.
 - Never commit passwords, SFTP details or `.env` files.
+
+## `static-site/` (separate from the WordPress theme)
+A static HTML build of the redesigned site (new messaging, Learn pages, AI Scale-up Networking market). It is not part of the theme upload. Open `static-site/index.html` to view it; `static-site/README.md` explains the pages, the claims to confirm before launch and how to rebuild (`python3 static-site/_build/build.py`).
