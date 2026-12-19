@@ -623,6 +623,10 @@ def js(src):
                  ("'WeaverPro: *Python in. Fabric out.*'", "'WeaverPro: *from Python to verified fabric.*'")]:
         assert src.count(o) == 1, 'content.js: %s moved' % o
         src = src.replace(o, n)
+    # r20 (site owner): the 30-second overview film is rebuilt around the Home story (build/film.js)
+    a = '\nfunction mountFilm(el){'
+    assert src.count(a) == 1, 'content.js: film mount moved'
+    src = src.replace(a, '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film.js')).read() + a, 1)
     return src
 
 
@@ -1144,7 +1148,7 @@ PROBLEM_BRIDGE = ('<div class="prob-bridge rv"><h3>And the fabric is harder to g
 # The Platform lead that follows answers the two halves in the problem's own words (performance and power; protocols, time, risk)
 PLATFORM_LEAD = ('Silicon-proven, formally verified fabric IP optimized for each workload, floorplan and node. System software with an AI layer '
                  'that shortens the path from specification to verified SoC.',
-                 'Fabric IP that moves data at the best performance per area across every protocol and chiplet, silicon-proven and formally '
+                 'Fabric IP that moves data at the best performance and lowest area across every protocol and chiplet, silicon-proven and formally '
                  'verified. System software with an AI layer that takes each design from specification to verified SoC in a fraction of the time.')
 
 
@@ -1163,21 +1167,22 @@ def home_problem(html):
 # chiplet and protocol paths, data-movement PPA, the protocol clock); the strip lists the four proofs; the AI layer then sits on top
 TECH = (
     ('<h2 class="rv d1">Interconnect technology,<br><span class="grad">proven in silicon.</span></h2>',
-     '<h2 class="rv d1">Decades of expertise.<br><span class="grad">Proven in silicon.</span></h2>'),
+     '<h2 class="rv d1">Deep technology, decades in the making.<br><span class="grad">Built by experts. Proven in silicon.</span></h2>'),
     ("Baya's fabric technology comes from a team that has designed many generations of on-chip interconnects. It is proven on customer "
      "silicon, test chips and emulation, its key algorithms are formally verified, and each design receives dedicated support from "
      "concept to deployment.",
-     "Behind the platform is proprietary interconnect technology, built over decades of on-chip interconnect design and proven in "
-     "customer tape-outs, test chips, emulation and formal verification."),
+     "Behind the platform is proprietary interconnect technology and know-how, refined over decades across many leading products and "
+     "silicon by some of the most experienced architects in the field. Every fabric is built with deep attention to quality and "
+     "verification rigor: proven in customer tape-outs and test chips, fully emulated, with every key algorithm formally verified."),
     ('<h3>End-to-end connectivity</h3><p>WeaverPro software and WeaveIP system IP on one platform, for any scale, protocol and topology.</p>',
-     '<h3>The deepest expertise</h3><p>Architected by some of the most experienced engineers in the field, who have defined generations '
-     'of on-chip interconnect for high-performance SoCs.</p>'),
+     '<h3>The deepest expertise</h3><p>The team behind generations of on-chip interconnect in leading SoCs and silicon, from bus '
+     'fabrics to coherent, multi-die networks.</p>'),
     ('<h3>Shorter time to market</h3><p>Software-driven design with an AI layer on top, and WeaveIP delivered as a hardened fabric solution.</p>',
      '<h3>Proprietary, unified architecture</h3><p>One software-defined transport carries coherent, non-coherent and custom protocols, '
      'from a single die to multi-chiplet systems, deadlock-free by construction.</p>'),
     ('<h3>Performance, power and area</h3><p>Fabric optimized for each workload, floorplan and protocol set, then hardened for the target node.</p>',
-     '<h3>Best performance per area</h3><p>2× higher performance per silicon area, from a floorplan-accurate flow that optimizes each '
-     'fabric for its workload, protocols and node.</p>'),
+     '<h3>Best performance, lowest area</h3><p>2× higher performance per silicon area: a floorplan-accurate flow optimizes each '
+     'fabric for its workload, protocols and node, with shared wires and buffers across every protocol.</p>'),
     ('<h3>Verified and proven</h3><p>Proven on customer silicon and test chips and across emulation platforms. Every key algorithm is '
      'formally verified, and the fabric is deadlock-free by construction.</p>',
      '<h3>Built for what comes next</h3><p>New protocols and standards are added by configuring one transport rather than redesigning '
@@ -1188,9 +1193,15 @@ TECH = (
      '<li>Formal verification of key algorithms</li>'),
     ("<p>An AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then through integration "
      "with every system IP in AI-native SystemStudio, on Baya's proven fabric technology.</p>",
-     "<p>On this foundation, an AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then "
+     "<p>An AI layer runs across the Baya Platform: from a specification to a verified fabric in FabricStudio, then "
      "through integration with every system IP in AI-native SystemStudio.</p>"),
-    ('The same silicon-proven transport scales from', 'The same proven technology scales from'),
+    # r20 (site owner): the markets section names market segments and the adoption by leading teams in each
+    ('<h2 class="rv d1">From data center<br><span class="grad">to edge.</span></h2><p class="lead rv d2">The same silicon-proven transport '
+     'scales from rack-scale AI switching to GPUs, telecom networks, vehicles and the lowest-power edge SoC.</p>',
+     '<h2 class="rv d1">Adopted by leaders<br><span class="grad">in every market.</span></h2><p class="lead rv d2">Leading silicon '
+     'teams in every segment, from rack-scale AI switching to GPUs, networks, vehicles and the lowest-power edge SoCs, build on '
+     "Baya's fabric: the most advanced and feature-rich fabric platform, yet efficient by design, with the best solution for any "
+     'requirement and any silicon.</p>'),
 )
 
 
