@@ -1262,6 +1262,13 @@ TECH = (
      '<li>ISO 9001 · ISO 26262 certified</li></ul>',
      '<span class="tag">Backed by</span><ul><li>Emulation signoff of every design</li><li>Formally verified key algorithms</li>'
      '<li>Dedicated support, concept to deployment</li><li>ISO 9001 · ISO 26262 certified</li></ul>'),
+    # r27 (site owner): the hero lead restarted as four short lines: the problem, Baya's answer, then each product in its own line
+    ('<p class="lead rv d2"><b style="color:var(--text);font-weight:500">Any requirement. One platform.</b> Silicon-proven fabric IP and '
+     'AI-first system software that connect compute, memory and accelerators in any SoC or chiplet design.</p>',
+     '<p class="lead hero-lines rv d2"><b>Data movement now defines every chip.</b>'
+     '<span>Baya delivers the fabric that moves it, from one die to many chiplets.</span>'
+     '<span><b>WeaveIP:</b> silicon-proven system IP for best PPA and zero risk.</span>'
+     '<span><b>WeaverPro:</b> AI-first system software for the fastest time to market.</span></p>'),
     # r20 (site owner): the markets section names market segments and the adoption by leading teams in each
     ('<h2 class="rv d1">From data center<br><span class="grad">to edge.</span></h2><p class="lead rv d2">The same silicon-proven transport '
      'scales from rack-scale AI switching to GPUs, telecom networks, vehicles and the lowest-power edge SoC.</p>',
