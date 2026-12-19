@@ -138,7 +138,7 @@ AI_LAYER = ('<div class="ai-layer mt-s">'
             '<h3>Python to verified design</h3><p>FabricStudio\'s proven engines elaborate, check deadlock freedom and simulate every result. You review each step.</p>'
             '<span class="link">FabricStudio</span></a>'
             '<a class="cell" href="products.html#systemstudio"><span class="cell-n">03</span><div class="cell-ico">' + ICO['feed'] + '</div>'
-            '<h3>Verified fabric to integrated SoC</h3><p>AI-native SystemStudio integrates the fabric IP with all your system IP, through '
+            '<h3>Verified design to SoC integration</h3><p>AI-native SystemStudio integrates the fabric IP with all your system IP, through '
             'simulation, physical design, verification, system verification, emulation and signoff.</p>'
             '<span class="link">SystemStudio</span></a>'
             '</div></div>')
