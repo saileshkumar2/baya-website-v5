@@ -296,7 +296,7 @@ PAGES['silicon-time-to-market'] = dict(
               'and proven IP that you do not have to re-verify from scratch.',
     help=[('Spec-to-Fabric', 'Describe the fabric in plain language. AI-assisted FabricStudio produces a verified configuration.', 'Spec-to-Fabric', 'products.html#spec-to-fabric'),
           ('Minutes per iteration', 'WeaverPro takes you from spec to verified SoC with every step handed to the next.', 'WeaverPro', 'products.html#weaverpro'),
-          ('Hardened, ready to place', 'WeaveIP delivered as a hardened fabric solution in your node and flow.', 'Hardened fabric', 'products.html#hardened'),
+          ('Hardened, ready to place', 'WeaveIP delivered as a hardened fabric solution in your node and flow.', 'Hardened Fabric', 'products.html#hardened'),
           ('Derivatives in days', 'SystemStudio builds derivatives as deltas, not from scratch.', 'SystemStudio', 'products.html#systemstudio')],
     sources=[('\u2018Accelerate Everything,\u2019 NVIDIA CEO Says Ahead of COMPUTEX', 'NVIDIA Blog, Jun 2024', 'https://blogs.nvidia.com/blog/temp-computex-2024-jensen-huang/'),
              ('Nvidia announces new GPUs at GTC 2025, including Rubin', 'TechCrunch, Mar 2025', 'https://techcrunch.com/2025/03/18/nvidia-announces-new-gpus-at-gtc-2025-including-rubin'),

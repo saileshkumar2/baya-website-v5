@@ -263,7 +263,7 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    const pop=bk(cl((t-1.25)/.45));if(pop>0){const bw=W*.5*pop,bh=H*.36*pop,nx=8,ny=4;c.save();c.strokeStyle=grad(c,cx-bw/2,cx+bw/2,['#0086FF','#09DEAB']);c.lineWidth=2.4*u;c.shadowColor='#0086FF';c.shadowBlur=14*u;
      for(let q=0;q<=ny;q++){c.beginPath();c.moveTo(cx-bw/2,cy-bh/2+q*bh/ny);c.lineTo(cx+bw/2,cy-bh/2+q*bh/ny);c.stroke()}for(let q=0;q<=nx;q++){c.beginPath();c.moveTo(cx-bw/2+q*bw/nx,cy-bh/2);c.lineTo(cx-bw/2+q*bw/nx,cy+bh/2);c.stroke()}c.restore();
      for(let q=0;q<14;q++){const tt=(t*.7+q*.13)%1;glowDot(c,cx-bw/2+tt*bw,cy-bh/2+(q%5)*bh/4,3.2*u,cols[q%10],12*u)}}
-   const names=['Calico','Cashmere','Chiffon-AI','NeuraScale','Unified D2D','Hardened fabric'],ni=Math.floor(cl((t-1.4)/1.4)*names.length);if(t>1.4){c.font=`600 ${15*u}px ${HF}`;c.textAlign='center';const s=names.join('   ·   ');c.fillStyle='rgba(151,167,200,.6)';c.fillText(s,cx,H*.92);
+   const names=['Calico','Cashmere','Chiffon-AI','NeuraScale','Unified D2D','Hardened Fabric'],ni=Math.floor(cl((t-1.4)/1.4)*names.length);if(t>1.4){c.font=`600 ${15*u}px ${HF}`;c.textAlign='center';const s=names.join('   ·   ');c.fillStyle='rgba(151,167,200,.6)';c.fillText(s,cx,H*.92);
      let acc=0;const full=c.measureText(s).width;names.forEach((nm,j)=>{const w=c.measureText(nm).width;if(j===Math.min(ni,5)){c.fillStyle='#fff';c.textAlign='left';c.fillText(nm,cx-full/2+acc,H*.92);c.textAlign='center'}acc+=w+c.measureText('   ·   ').width})}},
  scale(c,W,H,t,k,st,u){const steps=[[1,'100 Tb/s'],[2,'200 Tb/s'],[4,'400 Tb/s'],[16,'1.6 Pb/s']],si=Math.min(3,Math.floor(t/.62)),n=steps[si][0],LAY={1:[1,1],2:[2,1],4:[2,2],16:[4,4]},[cols,rows]=LAY[n];
    kt(c,'NeuraScale: *scales with every chiplet.*',W*.5,H*.17,44*u,t-.05);big(c,steps[si][1],W*.07,H*.58,64*u,'amber','left');lab(c,n+(n>1?' chiplets':' chiplet')+' · non-blocking',W*.07,H*.58+28*u,13*u,'#ffc9a6','left');
@@ -362,10 +362,10 @@ Object.assign(S,{
      cap(c,'2–3 years',bx,H*.37-10*u,u,a*(1-cl((t-1.2)/.3))*.9+.1,'rgba(151,167,200,.8)','left',10)}
    big(c,f>.6?'2–3 yrs':'9 months',X[1],ny,NS,'#ffc531','center',a);cap(c,mob(c)?'concept to tape-out':'fastest concept to tape-out',X[1],ny+28*u,u,a);if(!mob(c))cap(c,'silicon on a yearly clock',X[1],ny+46*u,u,a,'rgba(151,167,200,.7)');
    /* risk: first-silicon success falls */
-   a=cl((t-.8)/.3);const sx=X[2]-W*.09,sw=W*.18,sy=H*.33,sh=H*.17,pts=[[0,33],[.6,24],[1,14]],e=eio(cl((t-.9)/1));
-   if(a>0){c.save();c.globalAlpha=a;c.strokeStyle='#ff5d7a';c.lineWidth=3*u;c.shadowColor='#ff5d7a';c.shadowBlur=12*u;c.beginPath();const M=40;for(let i=0;i<=M*e;i++){const q=i/M,v=q<.6?lerp(33,24,q/.6):lerp(24,14,(q-.6)/.4);const yy=sy+sh*(1-(v-10)/25);i?c.lineTo(sx+q*sw,yy):c.moveTo(sx,yy)}c.stroke();c.restore();
-     pts.forEach(([q,v])=>{if(q<=e+.001)glowDot(c,sx+q*sw,sy+sh*(1-(v-10)/25),3.5*u,'#ffb3c0',8*u)})}
-   const v=Math.round(e<.6?lerp(33,24,e/.6):lerp(24,14,(e-.6)/.4));big(c,v+'%',X[2],ny,NS,'#ff8aa0','center',a);cap(c,'first-silicon success',X[2],ny+28*u,u,a);if(!mob(c))cap(c,'33% in 2016 · 14% in 2024',X[2],ny+46*u,u,a,'rgba(151,167,200,.7)')},
+   a=cl((t-.8)/.3);const sx=X[2]-W*.09,sw=W*.18,sy=H*.33,sh=H*.17,pts=[[0,33],[.6,24],[.8,14],[1,5]],e=eio(cl((t-.9)/1));
+   if(a>0){c.save();c.globalAlpha=a;c.strokeStyle='#ff5d7a';c.lineWidth=3*u;c.shadowColor='#ff5d7a';c.shadowBlur=12*u;c.beginPath();const M=40,f2=q=>q<.6?lerp(33,24,q/.6):q<.8?lerp(24,14,(q-.6)/.2):lerp(14,5,(q-.8)/.2);for(let i=0;i<=M*e;i++){const q=i/M,v=f2(q);const yy=sy+sh*(1-(v-3)/32);i?c.lineTo(sx+q*sw,yy):c.moveTo(sx,yy)}c.stroke();c.restore();
+     pts.forEach(([q,v])=>{if(q<=e+.001)glowDot(c,sx+q*sw,sy+sh*(1-(v-3)/32),3.5*u,'#ffb3c0',8*u)})}
+   const v=Math.round(e<.6?lerp(33,24,e/.6):e<.8?lerp(24,14,(e-.6)/.2):lerp(14,5,(e-.8)/.2));big(c,v+'%',X[2],ny,NS,'#ff8aa0','center',a);cap(c,'first-silicon success',X[2],ny+28*u,u,a);if(!mob(c))cap(c,'33% in 2016 · 5% in 2026',X[2],ny+46*u,u,a,'rgba(151,167,200,.7)')},
 
  /* 3 · The Baya Platform: WeaveIP and WeaverPro, in the Home pillar words */
  v4platform(c,W,H,t,k,st,u){ttl(c,W,H,'The Baya *Platform.*',t,u);
