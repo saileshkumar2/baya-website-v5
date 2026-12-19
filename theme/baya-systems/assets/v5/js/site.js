@@ -41,7 +41,7 @@ $$('[data-tabs]').forEach(g=>{const tabs=$$('[data-t]',g),root=g.closest('[data-
 
 /* PPI flow toggle */
 $$('[data-ppi]').forEach(w=>{const data={soft:{n:2,best:'Best for teams with physical-design capacity who want to own implementation.',list:['Configurable, human-readable RTL from the silicon-proven IP library','Integration and verification collateral, with simulation models and scripts','PD collateral: floorplan guidance, placement and DEF','Full control over implementation']},
-  ppi:{n:7,best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.',list:['Everything in soft IP, plus a fully hardened fabric in the target node and libraries','Power grid, clock tree and scan inserted; placed, routed and timing-closed','Customized to the target process and backend flow, ready to integrate','Hardened by the team that designed the micro-architecture']}};
+  ppi:{n:7,best:'Best for a shorter schedule and signed-off PPA in the customer\'s node, with customer engineers focused on differentiating logic.',list:['Everything in soft IP, plus the entire fabric hardened in the target node and libraries','Power grid, clock tree and scan inserted; placed, routed, timing-closed and signed off','Delivered in the customer\'s design flow and methodology, ready for tape-out','Hardened by a dedicated implementation team through one proven recipe']}};
   let cur='ppi',auto=null,tid=[];
   const set=(m,first)=>{cur=m;const d=data[m];$$('.pills button',w).forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.classList.remove('tick')});
     tid.forEach(clearTimeout);tid=[];const fbs=$$('.fb',w);

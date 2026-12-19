@@ -611,11 +611,14 @@ def js(src):
     src = src.replace(a, "set('soft',true);lock();addEventListener('resize',lock);document.fonts&&document.fonts.ready.then(lock);", 1)
     old = "best:'Best for fastest time to market and best PPA, with your team focused on differentiating logic.'"
     assert src.count(old) == 1, 'content.js: hardened-fabric chooser text moved'
-    src = src.replace(old, "best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.'")
+    src = src.replace(old, "best:'Best for a shorter schedule and signed-off PPA in the customer\\'s node, with customer engineers focused on differentiating logic.'")
     # r13: formal voice in the chooser lists, the who-does-what label and two film titles
-    for o, n in [("'Everything in soft IP, plus a fully hardened fabric in your node and libraries'", "'Everything in soft IP, plus a fully hardened fabric in the target node and libraries'"),
-                 ("'Customized to your process and backend flow, ready to integrate'", "'Customized to the target process and backend flow, ready to integrate'"),
+    for o, n in [("'Everything in soft IP, plus a fully hardened fabric in your node and libraries'", "'Everything in soft IP, plus the entire fabric hardened in the target node and libraries'"),
+                 ("'Customized to your process and backend flow, ready to integrate'", "'Delivered in the customer\\'s design flow and methodology, ready for tape-out'"),
                  ("f.textContent=b?'Baya':'Your team'", "f.textContent=b?'Baya':'Customer'"),
+                 # r15 (site owner): a dedicated implementation team hardens the fabric through one proven recipe
+                 ("'Hardened by the team that designed the micro-architecture'", "'Hardened by a dedicated implementation team through one proven recipe'"),
+                 ("'Power grid, clock tree and scan inserted; placed, routed and timing-closed'", "'Power grid, clock tree and scan inserted; placed, routed, timing-closed and signed off'"),
                  ("'NeuraScale: *just add chiplets.*'", "'NeuraScale: *scales with every chiplet.*'"),
                  ("'WeaverPro: *Python in. Fabric out.*'", "'WeaverPro: *from Python to verified fabric.*'")]:
         assert src.count(o) == 1, 'content.js: %s moved' % o
@@ -919,11 +922,13 @@ FORMAL = [
   'Custom message-passing protocols, each with its own interface and ordering semantics, run on the same transport'),
  ('You define header, payload and response channels, widths and VCs per interface.', 'Header, payload and response channels, widths and VCs are defined per interface.'),
  ('The hardened fabric solution is how WeaveIP ships hard IP. The team that designed the fabric implements it in your process node and backend flow, through a productized flow with the same proven steps and deliverables on every engagement, ready for tape-out.',
-  "The hardened fabric solution delivers WeaveIP as hard IP. The engineering team that designed the fabric implements it in the customer's process node and backend flow, using a productized methodology with consistent steps and deliverables, to a tape-out-ready result."),
+  "The hardened fabric solution delivers WeaveIP as hard IP. A dedicated implementation team, with dozens of tape-outs and signoffs of "
+  "high-performance designs at advanced nodes, hardens the entire fabric for each customer through Baya's proven recipe: consistent steps, "
+  "consistent results, signed off and ready for tape-out in the customer's process node, design flow and methodology."),
  ('PPA uplift, customized to your process', 'PPA uplift, customized to the target process'),
  ('<h4><i></i>Your node</h4>', '<h4><i></i>Process node</h4>'),
  ('<h4><i></i>Your flow</h4><p>Synthesis, floorplan, power, clock, DFT and place-route-timing in your backend flow.</p>',
-  "<h4><i></i>Backend flow</h4><p>Synthesis, floorplan, power, clock, DFT and place-route-timing in the customer's backend flow.</p>"),
+  "<h4><i></i>Customer flow</h4><p>Synthesis through place-route-timing and signoff, in the customer's design flow and methodology.</p>"),
  ('<h4><i></i>Frees your PD team</h4><p>Focus your engineers on the logic that differentiates.</p>',
   '<h4><i></i>Physical design resources freed</h4><p>Customer engineering teams stay focused on differentiating logic.</p>'),
  ('<h4 style="margin-bottom:12px">You get</h4>', '<h4 style="margin-bottom:12px">Deliverables</h4>'),
@@ -980,6 +985,23 @@ FORMAL += [
   'CacheStudio models, simulates and optimizes cache hierarchies and memory systems with real workloads and chiplet-aware exploration. Systems are defined in Python and simulated at millions of instructions per second, with results drawn on the structure of the system.'),
 ]
 FINAL_RAW += FORMAL
+# r15 (site owner): the hardened fabric solution, restated everywhere: a dedicated implementation team with dozens of tape-outs
+# hardens the entire fabric through one proven recipe and delivers signed-off, tape-out-ready hard IP in the customer's node and flow
+FINAL_RAW += [
+    ('<h2 class="rv d1">Every hardening step,<br><span class="grad">productized.</span></h2>',
+     '<h2 class="rv d1">One proven recipe.<br><span class="grad">Tape-out-ready hard IP.</span></h2>'),
+    ('<h4><i></i>Hardened by the designers</h4><p>The team that built the micro-architecture closes its timing.</p>',
+     '<h4><i></i>Dedicated team</h4><p>A seasoned implementation team, with dozens of tape-outs and signoffs at advanced nodes.</p>'),
+    ('<h4><i></i>Productized, not bespoke</h4><p>The same proven steps and deliverables on every engagement.</p>',
+     '<h4><i></i>One proven recipe</h4><p>Consistent steps and consistent results on every engagement.</p>'),
+    ('letter-spacing:.06em;text-transform:uppercase">07</b>Tape-out ready</div>', 'letter-spacing:.06em;text-transform:uppercase">07</b>Signoff + tape-out</div>'),
+    ('Baya · FabricStudio + WeaveIP + hardened fabric</span>', 'Baya · FabricStudio, WeaveIP and dedicated implementation team</span>'),
+    ("<p style=\"font-size:14px\">Hardened in the customer's node and flow.</p>", '<p style="font-size:14px">Signed-off hard IP, ready for tape-out.</p>'),
+    ("<h3>Hardened, ready to place</h3><p>WeaveIP delivered as a hardened fabric solution in the customer's node and flow.</p>",
+     "<h3>Hardened, ready for tape-out</h3><p>A dedicated implementation team hardens WeaveIP through a proven recipe, signed off in the customer's node and flow.</p>"),
+    ("<dd>WeaveIP delivered as hard IP: hardened by Baya in the customer's process node and backend flow, ready for tape-out.</dd>",
+     "<dd>WeaveIP delivered as hard IP: the entire fabric hardened by a dedicated Baya implementation team through a proven recipe, signed off and ready for tape-out in the customer's process node and design flow.</dd>"),
+]
 FINAL_PAGE = {'products': [
     ('<p class="lead rv d2">WeaveIP delivers the best PPA with zero risk: silicon-proven, formally verified system IP. WeaverPro delivers '
      'the fastest TTM at AI speed: system software with an AI layer, from spec to verified SoC. Use either on its own, or both, from concept to silicon.</p>',
