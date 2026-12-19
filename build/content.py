@@ -646,8 +646,8 @@ def js(src):
             ("if(st.si!==si){st.si=si;st.shake=4*u}", "st.si=si;"),
             # r25 (site owner): the bandwidth gap is about data movement, not memory alone
             ("'Memory crawls. The gap widens *50% a year.*'", "'Data movement crawls. The gap widens *50% a year.*'"),
-            # r25 (site owner): the chiplet paths scene grows from 4 to 64 chiplets, counted as chiplets like its title, and holds the result
-            ("const n=Math.round(4*Math.pow(8,eio(cl((t-.2)/2.2)))),sh=n", "const n=Math.round(4*Math.pow(16,eio(cl((t-.2)/1.8)))),sh=n"),
+            # r26 (site owner): the chiplet paths scene grows from 4 to 16 chiplets, counted as chiplets like its title, and holds the result
+            ("const n=Math.round(4*Math.pow(8,eio(cl((t-.2)/2.2)))),sh=n", "const n=Math.round(4*Math.pow(4,eio(cl((t-.2)/1.8)))),sh=n"),
             ("lab(c,n.toLocaleString()+' agents → paths to keep coherent'", "lab(c,n.toLocaleString()+' chiplets → paths to keep coherent'"),
             ("c.globalAlpha=Math.max(.1,Math.min(.55,8/sh));", "c.globalAlpha=Math.max(.06,Math.min(.55,6/sh));"),
             ("cx+R,['#0086FF','#09DEAB']);c.lineWidth=.8*u;c.beginPath();for(let i=0;i<sh;i++)", "cx+R,['#0086FF','#09DEAB']);c.lineWidth=(sh>32?.55:.8)*u;c.beginPath();for(let i=0;i<sh;i++)"),

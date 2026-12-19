@@ -242,7 +242,7 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    glowDot(c,W*.2,cy,4*u,'#0086FF',14*u);lab(c,'32-bit add · 0.1 pJ',W*.2,cy+34*u,12*u,'#7cc4ff','center',cl(t/.4));
    const n=Math.round(1+6399*eio(cl((t-.4)/1.4)));big(c,n.toLocaleString()+'×',cx,cy+30*u,92*u,'#fff','center',cl((t-.3)/.2));lab(c,'DRAM read · 640 pJ',cx,cy+64*u,12*u,'#ffb3c0','center',cl((t-.6)/.3))},
  paths(c,W,H,t,k,st,u){lab(c,'04 · Chiplets & scale',W*.5,H*.13,13*u,'#0086FF','center');kt(c,'Every chiplet *multiplies* the paths.',W*.5,H*.24,46*u,t-.1);
-   const n=Math.round(4*Math.pow(16,eio(cl((t-.2)/1.8)))),sh=n,cx=W*.73,cy=H*.64,R=H*.28,P=[];for(let i=0;i<sh;i++){const a=i/sh*TAU+t*.25;P.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}
+   const n=Math.round(4*Math.pow(4,eio(cl((t-.2)/1.8)))),sh=n,cx=W*.73,cy=H*.64,R=H*.28,P=[];for(let i=0;i<sh;i++){const a=i/sh*TAU+t*.25;P.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}
    c.save();c.globalAlpha=Math.max(.06,Math.min(.55,6/sh));c.strokeStyle=grad(c,cx-R,cx+R,['#0086FF','#09DEAB']);c.lineWidth=(sh>32?.55:.8)*u;c.beginPath();for(let i=0;i<sh;i++)for(let j=i+1;j<sh;j++){c.moveTo(...P[i]);c.lineTo(...P[j])}c.stroke();c.restore();
    P.forEach(q=>glowDot(c,q[0],q[1],Math.max(2.2,5.5-sh/18)*u,'#e9effc',6));
    big(c,(n*(n-1)/2).toLocaleString(),W*.07,H*.62,92*u,'grad');lab(c,n.toLocaleString()+' chiplets → paths to keep coherent',W*.07,H*.62+34*u,13*u,'#97a7c8')},
