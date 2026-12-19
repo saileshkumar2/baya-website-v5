@@ -1065,6 +1065,9 @@ FINAL_RAW += [
     ('<g fill="none" stroke-width="7" stroke-linecap="round"></div>', WEAVE_SVG + '</div>'),
     # one spelling of the product name, as on its product card and in the menu
     ('>Hardened fabric</a>', '>Hardened Fabric</a>'),
+    # r30 (site owner): the product marks under the Home and Products heroes read System Fabric IP and Design Software
+    ('alt="WeaveIP"><small>System IP</small>', 'alt="WeaveIP"><small>System Fabric IP</small>'),
+    ('alt="WeaverPro"><small>System software</small>', 'alt="WeaverPro"><small>Design Software</small>'),
     # one label for the partner call to action (Markets says "Become a partner")
     ('contact.html">Partner with us<', 'contact.html">Become a partner<'),
     # one line per partner name in the ecosystem grid
