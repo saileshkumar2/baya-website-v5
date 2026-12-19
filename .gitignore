@@ -6,3 +6,5 @@ build/.work/
 build/deploy/*.zip
 .env
 *.sql
+# rendered 30-second film (regenerated from build/film.js; sent separately)
+build/*.mp4
