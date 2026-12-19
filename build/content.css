@@ -175,3 +175,36 @@
   .psec.mk .mk-prods>.card.hov>div:first-child{display:block!important}}
 /* r10: the pillar row (logo · badge · facts) wraps on phones */
 @media (max-width:760px){div:has(>.pillar-badge){flex-wrap:wrap;row-gap:10px}div:has(>.pillar-badge)>.tag{flex-basis:100%;white-space:normal}}
+
+/* r13: History of network-on-chip: the era rail (page + Resources teaser), bus/mesh diagrams, nested network layers */
+.eras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.eras li{position:relative;padding:30px 18px 0;border-top:2px solid var(--line2);min-width:0;text-align:left}
+.eras li:before{content:'';position:absolute;top:-8px;left:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);box-shadow:0 0 0 4px rgba(0,134,255,.12)}
+.eras li:last-child:before{background:var(--blue)}
+.eras .y{display:block;font-family:var(--m);font-size:13px;letter-spacing:.04em;color:var(--cyan);margin-bottom:8px}
+.eras h3{font-size:18px;line-height:1.25;margin:0 0 10px}
+.eras p{font-size:14px;line-height:1.55;color:var(--muted);margin:0}
+.eras.compact li{text-align:center;padding-top:26px}
+.eras.compact li:before{left:50%;margin-left:-7px}
+.eras.compact h3{margin:0}
+.ncmp{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ncmp .tag{align-self:center}
+.ndiag{width:100%;max-width:420px;height:auto;margin:18px auto 14px;display:block}
+.ndiag .nbus{stroke:var(--blue);stroke-width:6;stroke-linecap:round}
+.ndiag .nl{stroke:var(--line2);stroke-width:2}
+.ndiag .nb{fill:var(--panel);stroke:var(--line2);stroke-width:1.5}
+.ndiag .nr{fill:var(--bg2);stroke:var(--blue);stroke-width:2}
+.ndiag .npk{fill:var(--blue)}
+.ncmp p{max-width:420px;margin:0 auto;color:var(--muted)}
+.nlayers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.nlayers>div{border:1px solid var(--line);border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:6px;text-align:center;
+  background:linear-gradient(180deg,rgba(0,134,255,calc(.16 - var(--i)*.035)),transparent)}
+.nlayers b{font-family:var(--h);font-weight:600;font-size:18px;color:var(--text)}
+#noc-history .eras{max-width:1120px;margin:0 auto}
+@media (max-width:980px){.eras{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.nlayers{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.eras,.eras.compact{grid-template-columns:1fr;row-gap:0}
+  .eras li,.eras.compact li{border-top:0;border-left:2px solid var(--line2);padding:0 0 26px 26px;text-align:left}
+  .eras li:before,.eras.compact li:before{top:2px;left:-8px;margin-left:0}.nlayers{grid-template-columns:1fr}}
+/* r13: Careers photo hero, centred like every other page hero: the shade darkens the centre instead of the left */
+.photo-hero.centered .ph-shade{background:radial-gradient(ellipse at center,rgba(2,8,24,.9) 25%,rgba(2,8,24,.6) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(2,8,24,0) 30%)}
+.ptab td,.ptab th{white-space:nowrap}.ptab td:last-child,.ptab th:last-child{white-space:normal;width:40%}

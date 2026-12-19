@@ -41,14 +41,15 @@ $$('[data-tabs]').forEach(g=>{const tabs=$$('[data-t]',g),root=g.closest('[data-
 
 /* PPI flow toggle */
 $$('[data-ppi]').forEach(w=>{const data={soft:{n:2,best:'Best for teams with physical-design capacity who want to own implementation.',list:['Configurable, human-readable RTL from the silicon-proven IP library','Integration and verification collateral, with simulation models and scripts','PD collateral: floorplan guidance, placement and DEF','Full control over implementation']},
-  ppi:{n:7,best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.',list:['Everything in soft IP, plus a fully hardened fabric in your node and libraries','Power grid, clock tree and scan inserted; placed, routed and timing-closed','Customized to your process and backend flow, ready to integrate','Hardened by the team that designed the micro-architecture']}};
+  ppi:{n:7,best:'Best for teams that want a shorter schedule and PPA hardened for their node, with the team focused on differentiating logic.',list:['Everything in soft IP, plus a fully hardened fabric in the target node and libraries','Power grid, clock tree and scan inserted; placed, routed and timing-closed','Customized to the target process and backend flow, ready to integrate','Hardened by the team that designed the micro-architecture']}};
   let cur='ppi',auto=null,tid=[];
   const set=(m,first)=>{cur=m;const d=data[m];$$('.pills button',w).forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.classList.remove('tick')});
     tid.forEach(clearTimeout);tid=[];const fbs=$$('.fb',w);
-    fbs.forEach((f,i)=>{const b=i<d.n,go=()=>{f.className='fb '+(b?'baya':'you')+' pop';f.textContent=b?'Baya':'Your team'};if(first||RM)go();else{f.classList.add('wipe');tid.push(setTimeout(go,120+i*150))}});
+    fbs.forEach((f,i)=>{const b=i<d.n,go=()=>{f.className='fb '+(b?'baya':'you')+' pop';f.textContent=b?'Baya':'Customer'};if(first||RM)go();else{f.classList.add('wipe');tid.push(setTimeout(go,120+i*150))}});
     const best=$('[data-best]',w);if(best)best.textContent=d.best;const ul=$('[data-list]',w);if(ul){ul.classList.remove('fadein');void ul.offsetWidth;ul.innerHTML=d.list.map(x=>`<li>${x}</li>`).join('');ul.classList.add('fadein')}};
+  const lock=()=>{const best=$('[data-best]',w),ul=$('[data-list]',w);if(!best||!ul)return;const row=best.parentElement;row.style.minHeight='';ul.style.minHeight='';const keep=[best.textContent,ul.innerHTML];let hr=0,hu=0;Object.values(data).forEach(d=>{best.textContent=d.best;ul.innerHTML=d.list.map(x=>`<li>${x}</li>`).join('');hr=Math.max(hr,Math.ceil(row.getBoundingClientRect().height));hu=Math.max(hu,Math.ceil(ul.getBoundingClientRect().height))});best.textContent=keep[0];ul.innerHTML=keep[1];row.style.minHeight=hr+'px';ul.style.minHeight=hu+'px'};
   const schedule=()=>{clearTimeout(auto);const on=$('.pills button.on',w);w.style.setProperty('--ud','5200ms');if(on){void on.offsetWidth;on.classList.add('tick')}auto=setTimeout(()=>{if(!w.isConnected)return;set(cur==='ppi'?'soft':'ppi');schedule()},5200)};
-  $$('.pills button',w).forEach(b=>b.onclick=()=>{set(b.dataset.m);if(!RM)schedule()});set('soft',true);
+  $$('.pills button',w).forEach(b=>b.onclick=()=>{set(b.dataset.m);if(!RM)schedule()});set('soft',true);lock();addEventListener('resize',lock);document.fonts&&document.fonts.ready.then(lock);
   onIn(w,()=>{if(RM){set('ppi',true);return}setTimeout(()=>{set('ppi');schedule()},700)})});
 
 /* screenshot carousels */
@@ -255,7 +256,7 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    else if(img.complete&&img.naturalWidth){const w=Math.min(W*.42,520),h=w*img.height/img.width,s=bk(cl(t/.8));c.save();c.globalAlpha=cl(t/.5);c.translate(cx,cy);c.scale(.6+.4*s,.6+.4*s);c.drawImage(img,-w/2,-h/2,w,h);c.restore()}
    const ring=cl((t-1.4)/.8);if(ring>0&&ring<1){c.strokeStyle=`rgba(0,134,255,${1-ring})`;c.lineWidth=2*u;c.beginPath();c.arc(cx,cy,ring*W*.5,0,TAU);c.stroke()}
    kt(c,'The connectivity platform *for every silicon.*',cx,H*.78,44*u,t-1.1)},
- unify(c,W,H,t,k,st,u){kt(c,'Many fabrics, many protocols. *One unified fabric.*',W*.5,H*.16,44*u,t-.05);const cols=['#7cc4ff','#09DEAB','#09DEAB','#0086FF','#9b7dff','#b49bff','#ffc531','#EE5023','#97a7c8','#EE5023'],m=eio(cl((t-.7)/.6)),cx=W*.5,cy=H*.56;
+ unify(c,W,H,t,k,st,u){kt(c,'Many endpoints, many protocols. *One unified fabric.*',W*.5,H*.16,44*u,t-.05);const cols=['#7cc4ff','#09DEAB','#09DEAB','#0086FF','#9b7dff','#b49bff','#ffc531','#EE5023','#97a7c8','#EE5023'],m=eio(cl((t-.7)/.6)),cx=W*.5,cy=H*.56;
    if(m>=1&&!st.sh){st.sh=1;st.shake=10*u}
    for(let i=0;i<10;i++){const a=i/10*TAU-Math.PI/2,rx=W*.36,ry=H*.28,gx=cx+Math.cos(a)*rx,gy=cy+Math.sin(a)*ry,s=lerp(56,10,m)*u,x=lerp(gx,cx,m),y=lerp(gy,cy,m);c.globalAlpha=(1-m*.95)*cl(t/.3);c.strokeStyle=cols[i];c.lineWidth=1.6*u;
      for(let q=0;q<3;q++){c.beginPath();c.moveTo(x-s/2,y-s/2+q*s/2);c.lineTo(x+s/2,y-s/2+q*s/2);c.stroke();c.beginPath();c.moveTo(x-s/2+q*s/2,y-s/2);c.lineTo(x-s/2+q*s/2,y+s/2);c.stroke()}}c.globalAlpha=1;
@@ -265,12 +266,12 @@ const S={ /* scene draw fns: (c,W,H,t,k,st,u) — t local seconds, u = W/1000 sc
    const names=['Calico','Cashmere','Chiffon-AI','NeuraScale','Unified D2D','Hardened fabric'],ni=Math.floor(cl((t-1.4)/1.4)*names.length);if(t>1.4){c.font=`600 ${15*u}px ${HF}`;c.textAlign='center';const s=names.join('   ·   ');c.fillStyle='rgba(151,167,200,.6)';c.fillText(s,cx,H*.92);
      let acc=0;const full=c.measureText(s).width;names.forEach((nm,j)=>{const w=c.measureText(nm).width;if(j===Math.min(ni,5)){c.fillStyle='#fff';c.textAlign='left';c.fillText(nm,cx-full/2+acc,H*.92);c.textAlign='center'}acc+=w+c.measureText('   ·   ').width})}},
  scale(c,W,H,t,k,st,u){const steps=[[1,'100 Tb/s'],[2,'200 Tb/s'],[4,'400 Tb/s'],[16,'1.6 Pb/s']],si=Math.min(3,Math.floor(t/.62)),n=steps[si][0],LAY={1:[1,1],2:[2,1],4:[2,2],16:[4,4]},[cols,rows]=LAY[n];
-   kt(c,'NeuraScale: *just add chiplets.*',W*.5,H*.17,44*u,t-.05);big(c,steps[si][1],W*.07,H*.58,64*u,'amber','left');lab(c,n+(n>1?' chiplets':' chiplet')+' · non-blocking',W*.07,H*.58+28*u,13*u,'#ffc9a6','left');
+   kt(c,'NeuraScale: *scales with every chiplet.*',W*.5,H*.17,44*u,t-.05);big(c,steps[si][1],W*.07,H*.58,64*u,'amber','left');lab(c,n+(n>1?' chiplets':' chiplet')+' · non-blocking',W*.07,H*.58+28*u,13*u,'#ffc9a6','left');
    if(st.si!==si){st.si=si;st.shake=4*u}
    const area={x:W*.47,y:H*.27,w:W*.47,h:H*.66},s=Math.min(area.w/(cols+(cols-1)*.22),area.h/(rows+(rows-1)*.22)),g=s*.22,tw=cols*s+(cols-1)*g,th=rows*s+(rows-1)*g,x0=area.x+(area.w-tw)/2,y0=area.y+(area.h-th)/2;
    if(!st.ch)st.ch=[...Array(16)].map(()=>({x:W/2,y:H*.6,s:0}));st.ch.forEach((q,i)=>{const on=i<n,cq=i%cols,cr=Math.floor(i/cols);const tx=on?x0+cq*(s+g):q.x,ty=on?y0+cr*(s+g):q.y,ts=on?s:0;q.x=lerp(q.x,tx,.3);q.y=lerp(q.y,ty,.3);q.s=lerp(q.s,ts,.3);
      if(q.s>2){chip(c,q.x,q.y,q.s,t);if(on&&cq<cols-1){c.fillStyle='#ffc531';c.fillRect(q.x+q.s,q.y+q.s*.32,g,Math.max(2,q.s*.035));c.fillRect(q.x+q.s,q.y+q.s*.64,g,Math.max(2,q.s*.035))}if(on&&cr<rows-1){c.fillStyle='#ffc531';c.fillRect(q.x+q.s*.32,q.y+q.s,Math.max(2,q.s*.035),g);c.fillRect(q.x+q.s*.64,q.y+q.s,Math.max(2,q.s*.035),g)}}})},
- code(c,W,H,t,k,st,u){kt(c,'WeaverPro: *Python in. Fabric out.*',W*.5,H*.15,44*u,t-.05);const px=W*.06,py=H*.26,pw=W*.42,ph=H*.64;c.fillStyle='rgba(8,18,44,.9)';c.strokeStyle='rgba(126,166,255,.25)';c.lineWidth=1;rr(c,px,py,pw,ph,12*u);c.fill();c.stroke();
+ code(c,W,H,t,k,st,u){kt(c,'WeaverPro: *from Python to verified fabric.*',W*.5,H*.15,44*u,t-.05);const px=W*.06,py=H*.26,pw=W*.42,ph=H*.64;c.fillStyle='rgba(8,18,44,.9)';c.strokeStyle='rgba(126,166,255,.25)';c.lineWidth=1;rr(c,px,py,pw,ph,12*u);c.fill();c.stroke();
    ['#ff5f57','#febc2e','#28c840'].forEach((cc,i)=>glowDot(c,px+18*u+i*16*u,py+16*u,4*u,cc,0));c.font=`${14*u}px ${MF}`;let chars=Math.floor((t-.2)*95);c.textAlign='left';
    CODE_LINES.forEach((ln,i)=>{if(chars<=0)return;const s=ln.slice(0,chars);chars-=ln.length;const y=py+50*u+i*25*u;c.fillStyle=s.includes('fsl.')?'#cfe0ff':'#9fb3d9';c.fillText(s,px+18*u,y);if(chars<0&&Math.floor(t*4)%2){c.fillStyle='#0086FF';c.fillRect(px+18*u+c.measureText(s).width+2,y-11*u,7*u,14*u)}});
    const gx=W*.56,gy=H*.28,gw=W*.38,gh=H*.48,nx=5,ny=4,N=[];for(let r=0;r<ny;r++)for(let q=0;q<nx;q++)N.push([gx+q*gw/(nx-1),gy+r*gh/(ny-1)]);

@@ -18,13 +18,14 @@ BASE = 'http://127.0.0.1:9401'
 PAGES = ['index', 'technology', 'products', 'markets', 'resources', 'news', 'company', 'careers', 'customer-support', 'contact']
 # change 18: the industry-data pages behind the Home trend cards (built by content.py; created by the setup screen)
 TREND_PAGES = {'interconnect-complexity': 'Protocol Complexity', 'silicon-time-to-market': 'Silicon Time to Market',
-               'first-silicon-success': 'First-Silicon Success'}
+               'first-silicon-success': 'First-Silicon Success',
+               'noc-history': 'History of Network-on-Chip'}   # r13: educational page, linked from Resources
 PAGES += list(TREND_PAGES)
 
 # proposal slug -> existing WP page id (None = create). index takes over the current front page.
 WP_PAGE = {'index': 2875, 'technology': 2168, 'products': 2808, 'markets': 1936, 'resources': 2615, 'news': None,
            'company': None, 'careers': 2840, 'customer-support': 2827, 'contact': 2592,
-           'interconnect-complexity': None, 'silicon-time-to-market': None, 'first-silicon-success': None}
+           'interconnect-complexity': None, 'silicon-time-to-market': None, 'first-silicon-success': None, 'noc-history': None}
 # 4.0 pages the proposal folds into sections: drafted, then 301 to the section (one hop).
 FOLD = {
     '/weaveip/': '/products/#weaveip', '/non-coherent-fabric/': '/products/#calico', '/coherent-fabric/': '/products/#cashmere',

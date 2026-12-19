@@ -28,6 +28,7 @@ These are at the top of `build/brand.py`. Set one to `False`, rebuild and redepl
   - **FabricStudio:** repositioned as an AI-assisted development environment, with the new Spec-to-Fabric workflow (`/products/#spec-to-fabric`).
   - **Dependability messaging:** Home "Why Baya" and its assurance strip, Technology "How we stand behind every design", Products and Company.
   - **Three industry-data pages:** `/interconnect-complexity/`, `/silicon-time-to-market/` and `/first-silicon-success/`, linked from the Home trend cards and the Technology dropdown. Sources and verification: `build/qa/TRENDS-SOURCES.md`.
+  - **History of network-on-chip:** `/noc-history/` (`build/nochistory.py`), an educational page linked from Resources (era rail before the Glossary, "Read more") and the Resources dropdown. Sources and verification: `build/qa/NOC-HISTORY-SOURCES.md`.
 
 ## How to contribute
 - **Comments and requests:** open an Issue. Include the page, the section, the screen width and a screenshot.

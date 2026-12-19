@@ -103,6 +103,14 @@
    "name": "First-Silicon Success",
    "seo_title": "First-Silicon Success: Industry Data | Baya Systems",
    "seo_desc": "Only 5% of IC/ASIC projects reached first-silicon success in 2026, down from about 30% over two decades. The data, the causes and what it means for chip design."
+  },
+  {
+   "slug": "noc-history",
+   "id": null,
+   "wp_slug": "noc-history",
+   "name": "History of Network-on-Chip",
+   "seo_title": "History of Network-on-Chip | Baya Systems",
+   "seo_desc": "How on-chip interconnect evolved from shared buses to packet-switched networks, coherent meshes, chiplets and scale-up fabrics: milestones, concepts and sources, 1984 to today."
   }
  ],
  "fold": [
