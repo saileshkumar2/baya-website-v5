@@ -1265,10 +1265,11 @@ TECH = (
     # r27 (site owner): the hero lead restarted as four short lines: the problem, Baya's answer, then each product in its own line
     ('<p class="lead rv d2"><b style="color:var(--text);font-weight:500">Any requirement. One platform.</b> Silicon-proven fabric IP and '
      'AI-first system software that connect compute, memory and accelerators in any SoC or chiplet design.</p>',
+     # r28 (site owner): no product names (the WeaveIP and WeaverPro marks sit right below); the essence of the solution
      '<p class="lead hero-lines rv d2"><b>Data movement now defines every chip.</b>'
-     '<span>Baya delivers the fabric that moves it, from one die to many chiplets.</span>'
-     '<span><b>WeaveIP:</b> silicon-proven system IP for best PPA and zero risk.</span>'
-     '<span><b>WeaverPro:</b> AI-first system software for the fastest time to market.</span></p>'),
+     '<span>Baya builds the fabric that moves it, for any protocol, topology and scale.</span>'
+     '<span>Designed at AI speed, proven in silicon, ready for tape-out.</span>'
+     '<span>Best PPA. Fastest time to market. Zero risk.</span></p>'),
     # r20 (site owner): the markets section names market segments and the adoption by leading teams in each
     ('<h2 class="rv d1">From data center<br><span class="grad">to edge.</span></h2><p class="lead rv d2">The same silicon-proven transport '
      'scales from rack-scale AI switching to GPUs, telecom networks, vehicles and the lowest-power edge SoC.</p>',

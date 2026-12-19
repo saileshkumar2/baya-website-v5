@@ -605,6 +605,8 @@ section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 72px)}
 .hero .hero-lines b{color:var(--text);font-weight:500}
 .hero .hero-lines span b{display:inline}
 .hero .hero-lines span+span{margin-top:2px}
+/* r28: wide enough on desktop for each of the four lines to sit on one line */
+@media (min-width:900px){.hero .hero-lines{max-width:720px}}
 
 
 /* ==========================================================================================================================
