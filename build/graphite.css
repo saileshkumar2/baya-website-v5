@@ -1,0 +1,112 @@
+
+/* ======================================================================
+   r36 graphite theme (build/graphite.css, appended last by brand.py while THEME == 'graphite')
+   Warm graphite pages, paper-white type in IBM Plex Sans, Baya blue for actions,
+   amber for data. Flat surfaces and hairlines: no gradient text, no glows, no glass.
+   graphite.py moves every navy colour in the CSS, canvas code and SVG art to graphite.
+   ====================================================================== */
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2')}
+:root{
+  --bg:#141311;--bg2:#1a1916;--bg3:#201e1b;--panel:#1c1b18;--panel2:#23211d;
+  --line:rgba(236,226,210,.09);--line2:rgba(236,226,210,.17);
+  --text:#efebe4;--muted:#b0a99d;--dim:#978f83;
+  --blue:#3d9bff;--cyan:#3d9bff;--brand:#0086FF;--teal:#2fd3a5;--amber:#f0b13a;--violet:#a68cff;--rose:#f06a43;--orange:#f06a43;--sky:#7ab8ff;
+  --acc:var(--blue);--hi:#7cbcff;
+  --h:"IBM Plex Sans",system-ui,sans-serif;--b:"IBM Plex Sans",system-ui,sans-serif;--font-body:var(--b);--font-display:var(--h);
+  --r:12px;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-feature-settings:"ss02" 0;-webkit-font-smoothing:antialiased}
+body:before{background:var(--bg)!important}
+.nav{--b:"IBM Plex Sans",system-ui,sans-serif}
+::selection{background:rgba(0,134,255,.35)}
+
+/* ---- type: one family, tight headings, solid emphasis ---- */
+h1,h2,h3,h4,h5,.big,.kpis .n,.stats .n,.pstats .n{font-family:var(--h);color:var(--text)}
+h1{font-weight:600;letter-spacing:-.028em}
+h2{font-weight:600;letter-spacing:-.022em}
+h3,h4{font-weight:600;letter-spacing:-.01em}
+.grad,.grad-amber{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important}
+.grad{color:var(--hi)!important}
+.grad-amber{color:var(--amber)!important}
+.lead{color:var(--muted)}
+p{color:var(--muted)}
+/* labels: Plex Sans small caps, not monospace; mono is kept for dates, code and chart ticks only */
+.tag,.eyebrow,.kind,.lbl,.mega h6,.crumbs,.prod .kind,.pkind,.res .type,.ann .type,.foot h5,.subnav .lbl,.segrow span,
+.person .more,.logo-wall>div small,.hero-brands small,.hire b,.todo-note,.rows .k,.spec th,.tab small{
+  font-family:var(--b)!important;font-weight:600!important;letter-spacing:.09em!important;text-transform:uppercase;font-size:11.5px!important}
+.tag{color:var(--dim)}
+.cell-n,.feat .num,.step b{font-family:var(--b)!important;font-weight:600!important;letter-spacing:.02em!important;font-variant-numeric:tabular-nums}
+.src,.srcs li{font-family:var(--b)!important;letter-spacing:0!important;font-size:12.5px!important;color:var(--dim)}
+.kpis .n,.stats .n,.pstats .n,.kpi-w,.big,.bnf-stats b,.ns-read,.paths .count,.cx-stats b,.c-radar .c-radar-kpi{font-family:var(--h)!important;font-weight:600!important;letter-spacing:-.02em!important;font-variant-numeric:tabular-nums}
+.link,a.link{color:var(--hi)}
+.hero .hero-lines b,.lead b,p b,li b{color:var(--text)}
+
+/* ---- surfaces: flat, hairline, no glass ---- */
+.card,#problem.fp .card,main .cell-grid.card>.cell,.pfeat,.segrow>div,.hire>div,.bnf-box,.bnf-stats>div{
+  background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:var(--r)}
+.card:hover{border-color:var(--line2)!important;transform:none!important}
+.feat:before,.cta-band .glow,.hero-visual img{background:none!important;filter:none!important}
+.feat .ico,.val .ico,.ben .ico{background:transparent!important;border:1px solid var(--line2)!important;border-radius:8px!important}
+.feat .ico svg,.val .ico svg,.ben .ico svg{stroke:var(--hi)!important}
+.kpis{background:var(--bg2)!important;border-color:var(--line)!important}
+.kpis>div{border-color:var(--line)!important}
+.kpis .l,.stats .l,.pstats .l{color:var(--muted)!important}
+.chip,.specs .chip{border-radius:6px!important;font-family:var(--b)!important;font-weight:500!important;font-size:13px!important;letter-spacing:0;text-transform:none!important;
+  color:var(--text)!important;background:var(--bg3)!important;border:1px solid var(--line2)!important}
+.specs .chip:last-child{color:var(--amber)!important;border-color:rgba(240,177,58,.4)!important;background:rgba(240,177,58,.06)!important}
+.pillar-badge{border-radius:6px!important;font-family:var(--b)!important;font-weight:600}
+
+/* ---- buttons: square-cornered, solid ---- */
+.btn{border-radius:8px!important;font-family:var(--b);font-weight:500;letter-spacing:0}
+.btn-primary,.newsletter button,.nav-cta{background:#0a6fd6!important;color:#fff!important;box-shadow:none!important;border:1px solid #0a6fd6!important}
+.btn-primary:hover,.newsletter button:hover,.nav-cta:hover{background:#0b78e6!important;border-color:#0b78e6!important;box-shadow:none!important}
+.btn-ghost{background:transparent!important;color:var(--text)!important;border:1px solid var(--line2)!important}
+.btn-ghost:hover{border-color:rgba(236,226,210,.35)!important;background:rgba(236,226,210,.04)!important}
+.play i{background:transparent!important;border:1px solid var(--line2)!important;box-shadow:none!important}
+.play i:after{display:none!important}
+.play i:before{border-left-color:var(--text)!important}
+input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(0,134,255,.25)!important}
+
+/* ---- header ---- */
+.nav::before{background:rgba(20,19,17,.88)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav.scrolled,.nav.open-menu,.nav.mobile-open,.nav .menu{background:#141311!important}
+.nav .mega{background:#1c1b18!important;border-color:var(--line2)!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)!important}
+.nav-cta{background:var(--brand)!important;color:#fff!important}
+.nav-cta:hover{background:var(--text)!important;color:var(--bg)!important}
+.mega .feature{background:var(--bg3)!important}
+
+/* ---- heroes: flat field, the canvas carries the texture ---- */
+.hero:after{background:linear-gradient(90deg,var(--bg) 14%,rgba(20,19,17,.6) 50%,rgba(20,19,17,0) 78%),linear-gradient(0deg,var(--bg),transparent 30%)!important}
+.hero.centered:after{background:radial-gradient(ellipse at center,rgba(20,19,17,.82) 20%,rgba(20,19,17,.3) 70%),linear-gradient(0deg,var(--bg),transparent 30%)!important}
+.photo-hero .ph-shade{background:linear-gradient(90deg,rgba(20,19,17,.94) 0%,rgba(20,19,17,.78) 42%,rgba(20,19,17,.35) 75%,rgba(20,19,17,.55) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(20,19,17,0) 30%)!important}
+.photo-hero.centered .ph-shade{background:radial-gradient(ellipse at center,rgba(20,19,17,.9) 25%,rgba(20,19,17,.6) 70%),linear-gradient(0deg,var(--bg) 0%,rgba(20,19,17,0) 30%)!important}
+.gridbg{opacity:.35}
+
+/* ---- screens (film, art) sit flush with the panels ---- */
+.film,.film-wrap,.reel{background:#0f0e0c!important}
+.film-wrap{box-shadow:none!important;border:1px solid var(--line)!important}
+.emblem-card{box-shadow:none!important}
+
+/* ---- bands ---- */
+.cta-band{background:var(--bg2)!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.logo-wall{background:var(--line)!important;border-color:var(--line)!important}
+.logo-wall>div{background:var(--bg)!important}
+.logo-wall>div:hover{background:var(--bg2)!important}
+footer{background:#100f0d!important;border-top:1px solid var(--line)}
+.social a{border-radius:8px!important}
+
+/* ---- phone rails, tabs ---- */
+.rail-dots .rd button:before{background:rgba(236,226,210,.18)!important}
+.rail-dots .rd i{background:var(--text)!important}
+.tl-tabs,#glossary.gl-tabs .az{background:rgba(20,19,17,.96)!important}
+.tl-tabs button,#glossary.gl-tabs .az a{border-radius:6px!important}
+.tl-tabs button.on,#glossary.gl-tabs .az a.on{background:var(--text)!important;border-color:var(--text)!important;color:var(--bg)!important}
+.newsletter input,input[type=email],input[type=text],textarea,select{border-radius:8px!important;background:var(--bg2)!important}
+.tline li.hot{background:transparent!important;box-shadow:inset 2px 0 0 var(--blue)!important}
+.pills button.on{background:#0a6fd6!important;color:#fff!important;border-color:#0a6fd6!important;box-shadow:none!important}
+main i[style*="--violet"]>b:not([style]),main i[style*="--amber"]>b:not([style]),main i[style*="--teal"]>b:not([style]){color:#141311!important}

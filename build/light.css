@@ -159,8 +159,8 @@ footer,.foot-wrap{background:var(--bg2)!important;border-top:1px solid var(--lin
 
 /* ---- phone tabs, rail dots ---- */
 .tl-tabs,#glossary.gl-tabs .az{background:rgba(255,255,255,.95)!important;border-bottom:1px solid var(--line)}
-.rail-dots button:before{background:rgba(14,32,72,.14)!important}
-.rail-dots i{background:var(--blue)!important}
+.rail-dots .rd button:before{background:rgba(14,32,72,.14)!important}
+.rail-dots .rd i{background:var(--blue)!important}
 .nlayers>div{background:linear-gradient(180deg,rgba(0,120,240,calc(.10 - var(--i)*.02)),transparent)!important}
 .nsc .ax,.nsc .ah{stroke:#7a88a6!important}
 .nsc .gr{stroke:rgba(14,32,72,.08)!important}
