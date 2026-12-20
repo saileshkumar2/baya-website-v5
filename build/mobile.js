@@ -69,7 +69,9 @@
   }
 
   // short gradient phrases in a hero heading never break mid-phrase; longer ones keep their last two words together when that adds no line
-  function nw(){document.querySelectorAll('.hero h1 .grad').forEach(g=>{const t=g.textContent.trim();if(t.length<=14){g.classList.add('nw');return}
+  function nw(){document.querySelectorAll('.hero h1 .grad').forEach(g=>{
+    if(MQ.matches&&!g.children.length)g.textContent=g.textContent.replace(/(^|\s)(\S{1,3}) (?=\S)/g,'$1$2\u00a0');   // a short word never sits alone on a line
+    const t=g.textContent.trim();if(t.length<=14){g.classList.add('nw');return}
     if(g.children.length||!MQ.matches)return;const m=t.match(/^(.*\s)(\S+\s\S+)$/);if(!m)return;const h=g.closest('h1'),h0=h.offsetHeight;
     g.innerHTML='';g.append(m[1]);const s=document.createElement('span');s.className='nw';s.textContent=m[2];g.append(s);
     if(s.getBoundingClientRect().width>h.clientWidth||h.offsetHeight>h0){g.textContent=t}})}

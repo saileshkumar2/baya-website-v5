@@ -25,6 +25,7 @@ FLOORPLAN_PROBLEM = True
 # stronger AI positioning, AI-assisted FabricStudio and the Spec-to-Fabric workflow. False = the zip's copy on the next build.
 # Copy: content.py; styles: content.css.
 CONTENT = True
+LIGHT = True        # r35: the light theme (light.css + light.js last, ink logo); False brings back the dark site
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import v5_art  # noqa: E402  (our Iso Line redraws of the proposal's hardware diagrams)
@@ -790,7 +791,8 @@ def build():
            + ('\n' + open(os.path.join(HERE, 'content.css')).read() if CONTENT else '')   # change 18 (switch)
            + '\n' + open(TYPE_CSS).read()
            + ('\n' + open(os.path.join(HERE, 'floorplan-problem.css')).read() if FLOORPLAN_PROBLEM else '')
-           + ('\n' + open(os.path.join(HERE, 'mobile.css')).read() if CONTENT else ''))   # r33: phones (mobile.css) last, so it wins; change 17 (switch); change 5: our type + eyebrow dot (last, so it wins over the zip and the radar tokens)
+           + ('\n' + open(os.path.join(HERE, 'mobile.css')).read() if CONTENT else '')
+           + ('\n' + open(os.path.join(HERE, 'light.css')).read() if LIGHT else ''))   # r35: light theme, after everything   # r33: phones (mobile.css) last, so it wins; change 17 (switch); change 5: our type + eyebrow dot (last, so it wins over the zip and the radar tokens)
     open(os.path.join(DIST, 'assets', 'css', 'baya-v5.css'), 'w').write(css)
     if RECOLOR:   # change 6: the zip's own site.css / site.js colours -> brand (only the BRAND_MAP colours)
         for rel in (('css', 'site.css'), ('js', 'site.js')):
@@ -803,6 +805,12 @@ def build():
         fp = os.path.join(DIST, 'assets', 'js', 'site.js')
         txt = open(fp).read()
         open(fp, 'w').write(content.js(txt))
+    if LIGHT:   # r35: light theme script (canvas colours) and the ink logo for light backgrounds
+        with open(os.path.join(DIST, 'assets', 'js', 'site.js'), 'a') as f:
+            f.write('\n' + open(os.path.join(HERE, 'light.js')).read())
+        svg = open(LOGO).read()
+        svg = re.sub(r'(\.cls-[23] \{\s*fill: )#fff', r'\1#0b1633', svg)
+        open(os.path.join(DIST, 'assets', 'img', 'baya-logo-ink.svg'), 'w').write(svg)
     for p in PAGES + (content.PAGES if CONTENT else []):
         # change 18: the trend pages have no zip source; content.source() builds them in the zip's own page shell
         html = content.source(p) if p in content.PAGES else open(os.path.join(SRC, p + '.html')).read()
@@ -834,6 +842,8 @@ def build():
             html = content.final(p, html)   # r11: Unified D2D, 2x perf per area, four proofs
         if RECOLOR:
             html = protect_data(html, brand_colours)   # change 6 (never inside data: URIs)
+        if LIGHT:                         # r35: ink logo in the header and footer
+            html = html.replace('assets/img/baya-logo-white.svg', 'assets/img/baya-logo-ink.svg')
         open(os.path.join(DIST, p + '.html'), 'w').write(html)
     if CONTENT:
         content.final_check()

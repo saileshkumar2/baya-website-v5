@@ -70,7 +70,8 @@
   main #problem{padding-top:44px!important}
   main .event{gap:16px!important;padding:20px!important}
   main .event>div{min-width:0}
-  main .event h3{overflow-wrap:anywhere}
+  main .event{grid-template-columns:70px 1fr!important}
+  main .event h3{overflow-wrap:break-word;font-size:17px!important}
   main .event>span:empty{display:none}
   /* closing band and split heads: tighter */
   main .cta-band{padding-top:80px!important;padding-bottom:84px!important}
