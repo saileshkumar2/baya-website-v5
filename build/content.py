@@ -156,7 +156,7 @@ def home(html):
     html = rep(html, '<span class="pillar-badge ppa">Best PPA</span>', '<span class="pillar-badge ppa">Best PPA · Zero risk</span>', where=w)
     html = rep(html, '<span class="pillar-badge ttm">Fastest TTM</span>', '<span class="pillar-badge ttm">Fastest TTM · AI speed</span>', where=w)
     html = rep(html, '<h2 class="rv">Fastest TTM. Best PPA. <span class="grad">Reduced risk.</span></h2>',
-               '<h2 class="rv">Fastest TTM. Best PPA. <span class="grad">Zero risk.</span></h2>', where=w)
+               '<h2 class="rv">Fastest TTM. Best PPA.<br class="mbr"> <span class="grad">Zero risk.</span></h2>', where=w)
     # 30-second story: the film is about what Baya brings (problem, Baya, unify, scale, software, hardened IP, outcomes)
     html = rep(html, '<h2 class="rv d1">Data movement decides<br><span class="grad">what your silicon can do.</span></h2>',
                '<h2 class="rv d1">What Baya brings<br><span class="grad">to your silicon.</span></h2>', where=w)
@@ -664,6 +664,8 @@ def js(src):
     a = '\nfunction mountFilm(el){'
     assert src.count(a) == 1, 'content.js: film mount moved'
     src = src.replace(a, '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film.js')).read() + a, 1)
+    # r33 (site owner): the mobile layer (build/mobile.js): rail dots and hero parallax on phones
+    src += open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mobile.js')).read()
     return src
 
 
