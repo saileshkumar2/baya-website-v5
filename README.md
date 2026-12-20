@@ -30,6 +30,7 @@ These are at the top of `build/brand.py`. Set one to `False`, rebuild and redepl
   - **Three industry-data pages:** `/interconnect-complexity/`, `/silicon-time-to-market/` and `/first-silicon-success/`, linked from the Home trend cards and the Technology dropdown. Sources and verification: `build/qa/TRENDS-SOURCES.md`.
   - **History of network-on-chip:** `/noc-history/` (`build/nochistory.py`), an educational page linked from Resources (era rail before the Glossary, "Read more") and the Resources dropdown. Sources and verification: `build/qa/NOC-HISTORY-SOURCES.md`.
   - **30-second film:** the Home and Resources overview film is written in `build/film.js` (scenes drawn on canvas); `content.js()` injects it into `site.js`. Edit the scenes and timings there, then rebuild.
+  - **Phones (≤640 px):** the mobile layout is the "r33 mobile system" block at the end of `build/content.css` (type scale, spacing, swipe rails) plus `build/mobile.js`, which `content.js()` appends to `site.js` (rail dots, hero parallax, folding footer, glossary letter tabs, NoC history era tabs, "Show all" for long lists). Desktop and tablet are unaffected.
 
 ## How to contribute
 - **Comments and requests:** open an Issue. Include the page, the section, the screen width and a screenshot.
