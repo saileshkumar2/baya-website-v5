@@ -7,7 +7,7 @@
   const MQ=matchMedia('(max-width:640px)'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ready=f=>{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()};
   const RAILS='main .g2,main .g3,main .g4,main .prob2,main .prob3,main .news-strip,main .cell-grid.card,main .pfeats,main .people,main .gal,footer .recog ul';
-  const AUTO=6500,HOLD=12000;
+  const AUTO=4200,HOLD=9000,NUDGE=900;
   const rails=[];
 
   function isRail(r){
@@ -31,6 +31,17 @@
     }
   }
 
+  // eased scroll of a rail, with snapping paused while it moves so the motion stays crisp on iOS
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function glide(r,to,dur,done){
+    if(r._g)cancelAnimationFrame(r._g);
+    const from=r.scrollLeft,d=to-from;if(RM||Math.abs(d)<1){r.scrollLeft=to;done&&done();return}
+    r.style.scrollSnapType='none';const t0=performance.now();
+    const step=now=>{const t=Math.min(1,(now-t0)/dur);r.scrollLeft=from+d*ease(t);
+      if(t<1)r._g=requestAnimationFrame(step);else{r._g=0;r.scrollLeft=to;r.style.scrollSnapType='';done&&done()}};
+    r._g=requestAnimationFrame(step);
+  }
+
   function mount(r){
     r.dataset.rail=1;r.classList.add('m-rail');
     if(r.matches('.people'))r.classList.add('m-people');
@@ -39,22 +50,31 @@
     const pages=()=>Math.ceil(slides().length/per());
     const off=i=>{const s=slides(),t=s[Math.min(s.length-1,i*per())];return t?t.offsetLeft-s[0].offsetLeft:0};
     const bar=document.createElement('div');bar.className='rail-dots';
+    const dots=document.createElement('div');dots.className='rd';
     for(let i=0;i<pages();i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+(i+1)+' of '+pages());
-      b.innerHTML='<i></i>';b.addEventListener('click',()=>{hold();go(i)});bar.appendChild(b)}
-    r.after(bar);
-    let cur=-1,until=0,vis=false,t=0;
+      b.innerHTML='<i></i>';b.addEventListener('click',()=>{hold();go(i)});dots.appendChild(b)}
+    const cnt=document.createElement('span');cnt.className='rc';
+    const nx=document.createElement('button');nx.type='button';nx.className='rn';nx.setAttribute('aria-label','Next');
+    nx.addEventListener('click',()=>{hold();go((page()+1)%pages())});
+    bar.append(dots,cnt,nx);r.after(bar);
+    let cur=-1,until=0,vis=false,t=0,seen=false;
     const page=()=>{let best=0,d=1e9;for(let i=0;i<pages();i++){const x=Math.abs(off(i)-r.scrollLeft);if(x<d){d=x;best=i}}return best};
-    const paint=p=>{[...bar.children].forEach((b,j)=>b.classList.toggle('on',j===p));const i=bar.children[p]&&bar.children[p].firstChild;
-      if(i){i.style.animation='none';void i.offsetWidth;i.style.animation=''}};
+    const paint=p=>{[...dots.children].forEach((b,j)=>b.classList.toggle('on',j===p));
+      cnt.textContent=String(p+1).padStart(2,'0')+' / '+String(pages()).padStart(2,'0');
+      const i=dots.children[p]&&dots.children[p].firstChild;if(i){i.style.animation='none';void i.offsetWidth;i.style.animation=''}};
     const mark=()=>{const p=page();if(p!==cur){cur=p;paint(p)}};
-    const go=i=>{r.scrollTo({left:off(i),behavior:RM?'auto':'smooth'});cur=i;paint(i);sched()};
+    const go=i=>{cur=i;paint(i);glide(r,off(i),560,()=>sched());sched()};
     const live=()=>MQ.matches&&!RM&&vis&&!document.hidden&&pages()>1&&Date.now()>=until;
-    const sched=()=>{clearTimeout(t);bar.classList.toggle('run',live());if(!live()){t=setTimeout(()=>{if(live()){paint(cur);sched()}else sched()},1000);return}
+    const sched=()=>{clearTimeout(t);bar.classList.toggle('run',live());
+      if(!live()){t=setTimeout(()=>{if(live()){paint(cur);sched()}else sched()},800);return}
       t=setTimeout(()=>{if(live())go((page()+1)%pages());else sched()},AUTO)};
-    const hold=()=>{until=Date.now()+HOLD;bar.classList.remove('run');sched()};
+    const hold=()=>{until=Date.now()+HOLD;if(r._g){cancelAnimationFrame(r._g);r._g=0;r.style.scrollSnapType=''}bar.classList.remove('run');sched()};
     ['pointerdown','touchstart','wheel'].forEach(e=>r.addEventListener(e,hold,{passive:true}));
-    let raf=0;r.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;mark()})},{passive:true});
-    new IntersectionObserver(es=>{const v=es[0].intersectionRatio>=.55;if(v&&!vis){vis=true;paint(page());sched()}else vis=v},{threshold:[0,.55,1]}).observe(r);
+    let raf=0;r.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!r._g)mark()})},{passive:true});
+    // first time the rail is on screen: a short nudge shows the next slide's edge, then the timer starts
+    const nudge=()=>{if(seen||RM||pages()<2)return;seen=true;setTimeout(()=>{if(!vis||Date.now()<until||page()!==0)return;
+      glide(r,Math.min(72,r.clientWidth*.2),420,()=>setTimeout(()=>glide(r,0,420),160))},NUDGE)};
+    new IntersectionObserver(es=>{const v=es[0].intersectionRatio>=.4;if(v&&!vis){vis=true;paint(page());nudge();sched()}else vis=v},{threshold:[0,.4,.7,1]}).observe(r);
     r.querySelectorAll('.rv').forEach(c=>c.classList.add('in'));
     mark();sched();
     rails.push({align:()=>align(r)});
@@ -126,7 +146,29 @@
     const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const ts=[];while(w.nextNode())ts.push(w.currentNode);
     ts.forEach(t=>{const n=t.nextSibling;const endsLine=!n||n.nodeName==='BR'||(!t.parentNode.nextSibling&&t.parentNode!==h&&!n);
       if(!(t===ts[ts.length-1]||(n&&n.nodeName==='BR')))return;
-      t.textContent=t.textContent.replace(/(\S{1,12}) (\S{1,6})(\s*)$/,'$1\u00a0$2$3')})})}
+      t.textContent=t.textContent.replace(/(\S{1,12}) (\S{1,6})(\s*)$/,'$1\u00a0$2$3')})
+    h.innerHTML=h.innerHTML.replace(/(^|[\s>])(RISC-V|AXI-Lite|IO-coherent|Die-to-die|scale-up\/out|Scale-up\/out)(?![^<]*>)/g,'$1<span style="white-space:nowrap">$2</span>')})}
 
-  ready(()=>{widows();nw();setup();parallax();footer();glossary();timelines()});
+  // cover art drawn as SVG fills its 16:9 frame like a photo would
+  /* wide tables: on phones a table wider than its box becomes stacked cards, each cell labelled by its column head */
+  function stackTables(){if(!MQ.matches)return;document.querySelectorAll('main .tablewrap table:not(.ptab)').forEach(t=>{const w=t.closest('.tablewrap');if(t.scrollWidth<=w.clientWidth+4)return;
+    const head=[...t.rows].find(r=>r.querySelector('th')&&!r.querySelector('td'));if(!head)return;const labels=[...head.cells].map(c=>c.innerText.replace(/\s+/g,' ').trim());
+    [...t.rows].forEach(r=>{if(r===head)return;[...r.cells].forEach((c,i)=>{if(i&&labels[i])c.setAttribute('data-label',labels[i])})});t.classList.add('stack');w.classList.add('stacked')})}
+  function wides(){document.querySelectorAll('main .cv>img').forEach(i=>{const f=()=>{if(i.naturalWidth/i.naturalHeight>2.2)i.parentElement.classList.add('wide')};i.complete?f():i.addEventListener('load',f,{once:true})})}
+  function covers(){if(MQ.matches)document.querySelectorAll('main .cv>svg').forEach(s=>s.setAttribute('preserveAspectRatio','xMidYMid slice'))}
+
+  /* unify graphic: the 1000x440 strip is unreadable on a phone, so re-flow its ten fabrics into a 3-column board */
+  function unifyM(){if(!matchMedia('(max-width:640px)').matches)return;
+    document.querySelectorAll('[data-unify] svg').forEach(svg=>{if(svg.dataset.mob)return;svg.dataset.mob=1;const NS='http://www.w3.org/2000/svg',W=584,H=824;
+      const short={'Multi-socket coherent':'Multi-socket','IO-coherent + cache':'IO-coherent','Custom protocol':'Custom','PCIe / CXL I/O':'PCIe / CXL'};
+      const gs=[...svg.children].filter(g=>g.tagName==='g'&&g.dataset&&g.dataset.x!==undefined);if(gs.length!==10)return;
+      const meshG=[...svg.children].find(g=>g.tagName==='g'&&g.dataset.x===undefined&&g.querySelector('rect'));
+      svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+      gs.forEach((g,i)=>{const r=Math.floor(i/3),c=i%3,n=r===3?1:3,x=(W-(n*176+(n-1)*14))/2+c*190,y=14+r*202;
+        const w=document.createElementNS(NS,'g');w.setAttribute('transform',`translate(${x-g.dataset.x},${y-g.dataset.y})`);g.before(w);w.appendChild(g);
+        const t=g.querySelector('text');if(t){t.textContent=short[t.textContent]||t.textContent;t.setAttribute('font-size',19);t.setAttribute('y',+t.getAttribute('y')+2)}});
+      if(meshG){const w=document.createElementNS(NS,'g');w.setAttribute('transform',`translate(${W/2} ${H/2-20}) scale(.9) translate(-500 -206)`);meshG.before(w);w.appendChild(meshG)}
+      const lab=[...svg.querySelectorAll('text')].find(t=>/^ONE UNIFIED/.test(t.textContent));
+      if(lab){lab.setAttribute('x',W/2);lab.setAttribute("y",H/2+160);lab.setAttribute("font-size",19);lab.textContent='ONE TRANSPORT · ONE INTEGRATION FLOW'}})}
+  ready(()=>{unifyM();wides();stackTables();covers();widows();nw();setup();parallax();footer();glossary();timelines()});
 })();

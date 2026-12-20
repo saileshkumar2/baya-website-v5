@@ -73,6 +73,70 @@
   main .event{grid-template-columns:70px 1fr!important}
   main .event h3{overflow-wrap:break-word;font-size:17px!important}
   main .event>span:empty{display:none}
+  /* media: one ratio per kind of picture */
+  main .cv{aspect-ratio:5/3;overflow:hidden;height:auto!important}
+  main .cv.wide>img{object-fit:contain!important;background:#0e0d0c}
+  main .cv>img,main .cv>svg{width:100%!important;height:100%!important;object-fit:cover;display:block}
+  main .list.covers .cv{aspect-ratio:4/3}
+  main .shots img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;height:auto!important}
+  #problem.fp .paths>canvas{max-width:270px!important}
+  /* hardened fabric 'who does what': the 7-step timeline becomes a step | owner list */
+  main div[style*="min-width:820px"]{min-width:0!important;display:grid!important;grid-template-columns:1fr 112px;column-gap:12px;row-gap:8px;align-items:center}
+  main div[style*="min-width:820px"]>.keep{display:contents!important}
+  main div[style*="min-width:820px"]>.keep:first-child>div{text-align:left!important;padding:0!important;font-size:14.5px!important;color:var(--text)!important;display:flex;align-items:baseline;gap:10px}
+  main div[style*="min-width:820px"]>.keep:first-child>div b{display:inline!important;margin:0!important;font-size:12px!important;flex:0 0 22px}
+  main div[style*="min-width:820px"]>.keep .fb{height:34px;margin:0!important;font-size:12px!important}
+  main div[style*="min-width:820px"]>div:not(.keep){grid-column:1/-1;order:99;flex-direction:column;gap:8px!important;min-height:0!important;margin-top:14px!important}
+  main div[style*="min-width:820px"] [data-best]{margin-left:0!important}
+  main div[style*="min-width:820px"]>.keep:first-child>div:nth-child(1){order:1}
+  main div[style*="min-width:820px"]>.keep:nth-child(2)>div:nth-child(1){order:2}
+  main div[style*="min-width:820px"]>.keep:first-child>div:nth-child(2){order:3}
+  main div[style*="min-width:820px"]>.keep:nth-child(2)>div:nth-child(2){order:4}
+  main div[style*="min-width:820px"]>.keep:first-child>div:nth-child(3){order:5}
+  main div[style*="min-width:820px"]>.keep:nth-child(2)>div:nth-child(3){order:6}
+  main div[style*="min-width:820px"]>.keep:first-child>div:nth-child(4){order:7}
+  main div[style*="min-width:820px"]>.keep:nth-child(2)>div:nth-child(4){order:8}
+  main div[style*="min-width:820px"]>.keep:first-child>div:nth-child(5){order:9}
+  main div[style*="min-width:820px"]>.keep:nth-child(2)>div:nth-child(5){order:10}
+  main div[style*="min-width:820px"]>.keep:first-child>div:nth-child(6){order:11}
+  main div[style*="min-width:820px"]>.keep:nth-child(2)>div:nth-child(6){order:12}
+  main div[style*="min-width:820px"]>.keep:first-child>div:nth-child(7){order:13}
+  main div[style*="min-width:820px"]>.keep:nth-child(2)>div:nth-child(7){order:14}
+  #cachestudio .spec th,#cachestudio .spec td{padding-left:5px!important;padding-right:5px!important;font-size:13px!important}
+  #cachestudio .spec .chip{padding:4px 6px!important;font-size:10.5px!important}
+  main .unify-stage{height:auto!important;aspect-ratio:584/824}
+  main .unify-stage svg{position:static!important;display:block}
+  /* wide diagrams: fill the card edge to edge, keep their own ratio */
+  main .card.figure{padding:12px!important}
+  main .figure img,main .card.figure img{width:100%!important;max-width:none!important;height:auto!important;margin-left:0!important;margin-right:0!important}
+  /* protocol landscape table: each row becomes a compact card (protocol | scope, then milestones, carries) */
+  main .tablewrap:has(.ptab){overflow:visible!important}
+  main table.ptab{min-width:0!important;width:100%!important;display:block}
+  main table.ptab tbody{display:block}
+  main table.ptab thead,main table.ptab tr:has(th){display:none}
+  main table.ptab tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:3px;padding:14px 0;border-bottom:1px solid var(--line)}
+  main table.ptab td{padding:0!important;border:0!important;font-size:14px;max-width:none!important;width:auto!important;white-space:normal!important}
+  main table.ptab td:nth-child(1){font-weight:600;color:var(--text)}
+  main table.ptab td:nth-child(2){text-align:right;color:var(--hi);font-size:12.5px;font-weight:500}
+  main table.ptab td:nth-child(3),main table.ptab td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:13.5px}
+  main table.ptab td:nth-child(3){color:var(--dim);font-variant-numeric:tabular-nums}
+  /* stacked tables (class added by mobile.js when a table is wider than the phone) */
+  main .tablewrap.stacked{overflow:visible!important}
+  main .card.tablewrap.stacked{padding:6px 18px!important}
+  main table.stack{min-width:0!important;width:100%!important;display:block}
+  main table.stack thead,main table.stack tr:has(th):not(:has(td)){display:none}
+  main table.stack tbody{display:block}
+  main table.stack tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+  main table.stack tr:last-child{border-bottom:0}
+  main table.stack :is(td,th){display:block;padding:0!important;border:0!important;width:auto!important;max-width:none!important;min-width:0!important;white-space:normal!important;text-align:left!important}
+  main table.stack tr>:first-child{font-weight:600;color:var(--text);font-size:16px;margin-bottom:8px}
+  main table.stack td[data-label]{display:grid;grid-template-columns:112px 1fr;gap:12px;font-size:14px;color:var(--muted);padding:5px 0!important}
+  main table.stack td[data-label]:before{content:attr(data-label);color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+  /* pill switches: a full-width segmented control with equal segments */
+  main .pills{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;border-radius:10px!important;padding:3px!important;gap:3px!important}
+  main .pills button{border-radius:8px!important;font-size:13.5px!important;padding:9px 8px!important;white-space:normal;line-height:1.25;text-align:center;min-width:0}
+  main div[style*="min-width:820px"]{grid-template-columns:1fr 96px!important}
+  main div[style*="min-width:820px"] .fb{font-family:var(--b)!important;letter-spacing:.04em!important;font-weight:600!important;font-size:11px!important}
   /* closing band and split heads: tighter */
   main .cta-band{padding-top:80px!important;padding-bottom:84px!important}
   main .split{gap:24px!important}
@@ -128,16 +192,20 @@
   main .m-rail > .card > :last-child:is(a,.link,.date,.src,span.link){margin-top:auto}
   main .gal > *{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/3;height:auto!important}
   main .gal > * img{width:100%;height:100%;object-fit:cover}
-  /* dots: tap to jump; the current one fills while it waits to advance */
-  .rail-dots{display:flex;justify-content:center;gap:4px;margin-top:14px}
-  .rail-dots button{position:relative;width:14px;height:24px;padding:0;border:0;background:none;cursor:pointer;transition:width .35s ease}
-  .rail-dots button:before,.rail-dots i{content:"";position:absolute;left:3px;right:3px;top:9px;height:6px;border-radius:6px}
-  .rail-dots button:before{background:rgba(255,255,255,.2)}
-  .rail-dots i{right:auto;width:0;background:var(--cyan,#09DEAB)}
-  .rail-dots button.on{width:38px}
-  .rail-dots button.on i{width:calc(100% - 6px)}
-  .rail-dots.run button.on i{animation:railFill 6.5s linear both}
-  @keyframes railFill{from{width:0}to{width:calc(100% - 6px)}}
+  /* rail bar: progress dots (tap to jump), a 01 / 06 counter and a next arrow */
+  .rail-dots{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .rail-dots .rd{display:flex;gap:2px;flex:1;min-width:0}
+  .rail-dots .rd button{position:relative;flex:1;max-width:44px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .rail-dots .rd button:before,.rail-dots .rd i{content:"";position:absolute;left:2px;right:2px;top:11px;height:2px;border-radius:2px}
+  .rail-dots .rd button:before{background:rgba(255,255,255,.18)}
+  .rail-dots .rd i{right:auto;width:0;background:var(--text,#fff)}
+  .rail-dots .rd button.on i{width:calc(100% - 4px)}
+  .rail-dots.run .rd button.on i{animation:railFill 4.2s linear both}
+  @keyframes railFill{from{width:0}to{width:calc(100% - 4px)}}
+  .rail-dots .rc{font:500 12px/1 var(--m);letter-spacing:.04em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rail-dots .rn{flex:0 0 36px;height:36px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;
+    display:grid;place-items:center;padding:0}
+  .rail-dots .rn:before{content:"";width:8px;height:8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateX(-2px) rotate(45deg)}
   /* cell grid (one card split into cells) becomes separate cards */
   main .cell-grid.card{background:none!important;border:0!important;border-radius:0!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none!important}
   main .cell-grid.card > .cell{border:1px solid var(--line)!important;border-radius:var(--r);padding:24px;background:linear-gradient(180deg,var(--panel),rgba(10,22,48,.5))}
