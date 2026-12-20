@@ -608,138 +608,6 @@ section[id],div[id]{scroll-margin-top:calc(var(--nav-h) + 72px)}
 /* r28: wide enough on desktop for each of the four lines to sit on one line */
 @media (min-width:900px){.hero .hero-lines{max-width:780px}}
 
-/* ======================================================================
-   r33 mobile system (site owner: "make a very impressive, nearly perfect mobile version")
-   phones only (<=640px): one type scale, one rhythm, left-aligned section heads,
-   card stacks become swipeable rails with dots, gentle parallax and reveals
-   ====================================================================== */
-@media (max-width:640px){
-  html{-webkit-text-size-adjust:100%}
-  .wrap{padding:0 20px}
-  main section{padding-top:60px;padding-bottom:60px}
-  main section.tight{padding-top:44px;padding-bottom:44px}
-  main section.psec{padding-top:60px;padding-bottom:60px}
-  main .hero{padding:108px 0 44px}
-  main .hero.short{padding:104px 0 36px}
-  /* type scale */
-  h1{font-size:34px!important;line-height:1.1!important;letter-spacing:-.025em}
-  main h2{font-size:26px!important;line-height:1.16!important;letter-spacing:-.02em}
-  main h3{font-size:18px!important;line-height:1.28!important}
-  main h4{font-size:16px!important;line-height:1.3!important}
-  main .lead{font-size:16px!important;line-height:1.55!important}
-  main p{font-size:15px;line-height:1.6}
-  main li{font-size:15px;line-height:1.55}
-  main .card p{font-size:14.5px}
-  main .card h3+p,main .card h4+p{margin-top:6px}
-  /* section heads: left aligned on phones (heroes keep their own alignment) */
-  main section:not(.hero) .center{text-align:left}
-  main section:not(.hero) .center .lead,main section:not(.hero) .center p{margin-left:0!important;margin-right:0!important}
-  main section:not(.hero) .center .btns,main section:not(.hero) .center .row{justify-content:flex-start}
-  /* cards: one padding */
-  main .pad,main .feat,main .card.prod,main .card.res .body{padding:22px}
-  main .feat .ico{width:40px;height:40px;margin-bottom:14px}
-  main .feat:before{width:150px;height:150px}
-
-  /* ---- swipe rails ---- */
-  main :is(:is(.g2,.g3,.g4,.prob2,.prob3,.news-strip):has(> .card:nth-child(2)),.pfeats){
-    display:flex!important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-    scroll-padding-left:20px;margin-left:-20px;margin-right:-20px;padding:4px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  main :is(:is(.g2,.g3,.g4,.prob2,.prob3,.news-strip):has(> .card:nth-child(2)),.pfeats)::-webkit-scrollbar{display:none}
-  main :is(:is(.g2,.g3,.g4,.prob2,.prob3,.news-strip):has(> .card:nth-child(2)),.pfeats) > *{flex:0 0 84%;max-width:84%;scroll-snap-align:start;margin:0!important}
-  main :is(:is(.g2,.g3,.g4,.prob2,.prob3,.news-strip):has(> .card:nth-child(2)),.pfeats) > .card{display:flex;flex-direction:column}
-  main :is(:is(.g2,.g3,.g4,.prob2,.prob3,.news-strip):has(> .card:nth-child(2)),.pfeats)::after{content:"";flex:0 0 8px}
-  .rail-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
-  .rail-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.22);transition:width .3s,background .3s}
-  .rail-dots i.on{width:20px;background:var(--cyan,#09DEAB)}
-  /* headings never leave a lone word */
-  h1,h2,h3,h4,.lead{text-wrap:balance}
-  .hero h1 .grad.nw,.hero h1 .grad .nw{white-space:nowrap}
-  main .pfeats > .pfeat{padding:20px 22px}
-  main p{text-wrap:pretty}
-  .prob-bridge{text-align:left!important}
-  /* cell grids (one card split into cells) become a rail of separate cards */
-  main .cell-grid.card{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;margin-left:-20px;margin-right:-20px;
-    padding:4px 20px 6px;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;scrollbar-width:none}
-  main .cell-grid.card::-webkit-scrollbar{display:none}
-  main .cell-grid.card::after{content:"";flex:0 0 8px}
-  main .cell-grid.card > .cell{flex:0 0 84%;scroll-snap-align:start;border:1px solid var(--line)!important;border-radius:var(--r);padding:22px;
-    background:linear-gradient(180deg,var(--panel),rgba(10,22,48,.5))}
-  main .cell-ico{margin:14px 0 10px}
-  /* benchmark tiles: number and label side by side */
-  main .bnf-stats{grid-template-columns:1fr!important;gap:8px}
-  main .bnf-stats>div{display:grid;grid-template-columns:92px 1fr;align-items:center;text-align:left;padding:14px 16px;gap:12px}
-  main .bnf-stats>div.on{transform:none}
-  main .bnf-stats b{font-size:26px}
-  main .bnf-stats p{margin:0;font-size:13.5px}
-  /* stat tiles */
-  main :is(.stats,.kpis,.pstats)>div{min-width:0;padding-left:12px;padding-right:12px}
-  main :is(.stats,.kpis,.pstats) .n{font-size:clamp(20px,6.4vw,26px)!important;white-space:nowrap}
-  main :is(.stats,.kpis,.pstats) .l{font-size:13px}
-  /* partner logos: a two-row swipe rail */
-  main .logo-wall{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:40%;
-    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  main .logo-wall::-webkit-scrollbar{display:none}
-  main .logo-wall>div{scroll-snap-align:start}
-  /* footer: brand, then each link group folds open on tap; awards swipe */
-  .foot{grid-template-columns:1fr!important;gap:0!important}
-  .foot .brand{margin-bottom:22px}
-  .foot .fgrp{border-top:1px solid var(--line)}
-  .foot .fgrp h5{display:flex;justify-content:space-between;align-items:center;margin:0!important;padding:16px 0;cursor:pointer;-webkit-user-select:none;user-select:none}
-  .foot .fgrp h5:after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
-  .foot .fgrp.open h5:after{transform:rotate(-135deg)}
-  .foot .fgrp .fl{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s}
-  .foot .fgrp:not(.open) .fl{visibility:hidden}
-  .foot .fgrp.open .fl{max-height:360px;padding-bottom:14px}
-  .foot .fgrp .fl a{padding:7px 0;margin:0}
-  .recog ul{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px}
-  .recog ul::-webkit-scrollbar{display:none}
-  .recog li{flex:0 0 62%;scroll-snap-align:start}
-  /* press releases: thumbnail beside date and title */
-  main .list.covers a{grid-template-columns:104px 1fr!important;grid-template-rows:auto 1fr;column-gap:14px;row-gap:4px;align-items:start;padding:14px 0}
-  main .list.covers .cv{grid-row:1/3;aspect-ratio:4/3;border-radius:8px}
-  main .list.covers .d{grid-column:2;font-size:12.5px}
-  main .list.covers a>div:not(.cv){grid-column:2}
-  main .list.covers h4{font-size:15px!important;line-height:1.35!important}
-  /* people and photo galleries: rails */
-  main :is(.people,.gal){display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;
-    margin-left:-20px;margin-right:-20px;padding:4px 20px 6px;scrollbar-width:none}
-  main :is(.people,.gal)::-webkit-scrollbar{display:none}
-  main :is(.people,.gal)::after{content:"";flex:0 0 8px}
-  main .people > *{flex:0 0 46%;scroll-snap-align:start;margin:0!important}
-  main .gal > *{flex:0 0 80%;scroll-snap-align:start;margin:0!important;grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/5;height:auto!important}
-  main .gal > * img{width:100%;height:100%;object-fit:cover}
-  /* small logo walls stay a plain 2x2 grid */
-  main .logo-wall:not(:has(> :nth-child(5))){grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr 1fr!important;overflow:visible}
-  /* timelines: era bar, one era at a time; long lists clipped to six */
-  .tl-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:8px 20px;scrollbar-width:none;position:sticky;top:64px;z-index:5;
-    background:rgba(4,10,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .tl-tabs::-webkit-scrollbar{display:none}
-  .tl-tabs button{flex:0 0 auto;font:500 13px/1 var(--m);letter-spacing:.02em;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:9px 14px;cursor:pointer}
-  .tl-tabs button.on{background:var(--blue,#0086FF);border-color:var(--blue,#0086FF);color:#fff}
-  main .trend-grid.tabbed{display:block!important}
-  main .trend-grid.tabbed > .tl-card{display:none}
-  main .trend-grid.tabbed > .tl-card.on{display:block;animation:glIn .45s ease}
-  main ol.clip:not(.open) > li:nth-child(n+7){display:none}
-  .clip-more{margin-top:14px}
-  /* films side by side become a rail */
-  main .g2:has(> .film-wrap:nth-child(2)){display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;
-    margin-left:-20px;margin-right:-20px;padding:4px 20px 6px;scrollbar-width:none}
-  main .g2:has(> .film-wrap:nth-child(2))::-webkit-scrollbar{display:none}
-  main .g2:has(> .film-wrap:nth-child(2)) > *{flex:0 0 84%;scroll-snap-align:start;margin:0!important}
-  /* glossary: one letter at a time behind a swipeable letter bar */
-  #glossary.gl-tabs .az{display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-left:-20px;margin-right:-20px;padding:6px 20px;scrollbar-width:none;
-    position:sticky;top:64px;z-index:5;background:rgba(4,10,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  #glossary.gl-tabs .az::-webkit-scrollbar{display:none}
-  #glossary.gl-tabs .az a{flex:0 0 auto}
-  #glossary.gl-tabs .az a.on{background:var(--blue,#0086FF);border-color:var(--blue,#0086FF);color:#fff}
-  #glossary.gl-tabs .glg{display:none}
-  #glossary.gl-tabs .glg.on{display:block;animation:glIn .45s ease}
-  @keyframes glIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-}
-@media (min-width:641px){.rail-dots{display:none}}
-@media (min-width:641px){br.mbr{display:none}}
-@media (min-width:641px){.tl-tabs,.clip-more{display:none!important}}
-
 
 /* ==========================================================================================================================
    change 5 (18 Dec 2026, user): our fonts and hierarchy on the zip, from Website/docs/Typography Rules.md (strict sheet, v1.0).
@@ -895,3 +763,165 @@ footer,.kpis .l,.stats .l,.pstats .l,.unify-meter .l,.bnf-stats p,.cx-stats span
 }
 /* the paths row is also a .card: keep its frame lines (the card reset above removes them) */
 #problem.fp .paths.card{border-left:1px solid var(--fl);border-right:1px solid var(--fl)}
+
+/* ======================================================================
+   r33/r34 mobile system (build/mobile.css, appended last to baya-v5.css by brand.py so it wins on phones)
+   phones only (<=640px): one type scale, one rhythm, left-aligned section heads; card groups become
+   full-width slides that advance on their own (mobile.js) with the parts of each slide lined up
+   ====================================================================== */
+@media (max-width:640px){
+  html{-webkit-text-size-adjust:100%}
+  .wrap{padding:0 20px}
+  main section{padding-top:60px;padding-bottom:60px}
+  main section.tight{padding-top:44px;padding-bottom:44px}
+  main section.psec{padding-top:60px;padding-bottom:60px}
+  main .hero{padding:108px 0 44px}
+  main .hero.short{padding:104px 0 36px}
+  /* type scale */
+  h1{font-size:34px!important;line-height:1.1!important;letter-spacing:-.025em}
+  main h2{font-size:26px!important;line-height:1.16!important;letter-spacing:-.02em}
+  main h3{font-size:18px!important;line-height:1.28!important}
+  main h4{font-size:16px!important;line-height:1.3!important}
+  main .lead{font-size:16px!important;line-height:1.55!important}
+  main p{font-size:15px;line-height:1.6}
+  main li{font-size:15px;line-height:1.55}
+  main .card p{font-size:14.5px}
+  main .card h3+p,main .card h4+p{margin-top:6px}
+  /* section heads: left aligned on phones (heroes keep their own alignment) */
+  main section:not(.hero) .center{text-align:left}
+  main section:not(.hero) .center .lead,main section:not(.hero) .center p{margin-left:0!important;margin-right:0!important}
+  main section:not(.hero) .center .btns,main section:not(.hero) .center .row{justify-content:flex-start}
+  /* cards: one padding */
+  main .pad,main .feat,main .card.prod,main .card.res .body{padding:22px}
+  main .feat .ico{width:40px;height:40px;margin-bottom:14px}
+  main .feat:before{width:150px;height:150px}
+
+  /* headings never leave a lone word */
+  h1,h2,h3,h4,.lead{text-wrap:balance}
+  .hero h1 .grad.nw,.hero h1 .grad .nw{white-space:nowrap}
+  main .pfeats > .pfeat{padding:20px 22px}
+  main p{text-wrap:pretty}
+  .prob-bridge{text-align:left!important}
+  main .cell-ico{margin:14px 0 10px}
+  /* benchmark tiles: number and label side by side */
+  main .bnf-stats{grid-template-columns:1fr!important;gap:8px}
+  main .bnf-stats>div{display:grid;grid-template-columns:92px 1fr;align-items:center;text-align:left;padding:14px 16px;gap:12px}
+  main .bnf-stats>div.on{transform:none}
+  main .bnf-stats b{font-size:26px}
+  main .bnf-stats p{margin:0;font-size:13.5px}
+  /* stat tiles */
+  main :is(.stats,.kpis,.pstats)>div{min-width:0;padding-left:12px;padding-right:12px}
+  main :is(.stats,.kpis,.pstats) .n{font-size:clamp(22px,7.4vw,30px)!important;white-space:nowrap}
+  main :is(.stats,.kpis,.pstats) .l{font-size:13px;line-height:1.4}
+  main .kpis>div{padding-top:24px;padding-bottom:24px;justify-content:flex-start}
+  main .kpis .l{margin-top:8px}
+  /* partner logos: a compact three-column wall, every logo whole */
+  main .logo-wall{grid-template-columns:repeat(3,1fr)!important}
+  main .logo-wall>div{padding:18px 6px!important;min-width:0}
+  main .logo-wall .lgc{height:30px}
+  main .logo-wall .lgc img{max-width:84%!important;max-height:26px!important;width:auto;height:auto}
+  main .logo-wall .wm{font-size:14.5px}
+  main .logo-wall>div small{font-size:9px;letter-spacing:.08em;margin-top:5px}
+  main .logo-wall:not(:has(> :nth-child(5))){grid-template-columns:1fr 1fr!important}
+  /* hero: the strong first line, then the rest as one flowing paragraph */
+  main .hero .hero-lines b{display:block;margin-bottom:10px}
+  main .hero .hero-lines span{display:inline;margin:0!important}
+  main .hero .hero-lines span:before{content:" "}
+  main .hero .hero-lines{text-wrap:pretty}
+  #problem.fp .prob2>.card>.big{font-size:34px}
+  main .hero .hero-brands{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:22px;row-gap:14px;margin-top:40px}
+  main .hero .hero-brands .sep{display:none}
+  main .hero .hero-brands img{height:22px}
+  main #film{padding-bottom:28px}
+  main #problem{padding-top:44px!important}
+  main .event{gap:16px!important;padding:20px!important}
+  main .event>div{min-width:0}
+  main .event h3{overflow-wrap:anywhere}
+  main .event>span:empty{display:none}
+  /* closing band and split heads: tighter */
+  main .cta-band{padding-top:80px!important;padding-bottom:84px!important}
+  main .split{gap:24px!important}
+  /* footer: brand, then each link group folds open on tap; awards swipe */
+  .foot{grid-template-columns:1fr!important;gap:0!important}
+  .foot .brand{margin-bottom:22px}
+  .foot .fgrp{border-top:1px solid var(--line)}
+  .foot .fgrp h5{display:flex;justify-content:space-between;align-items:center;margin:0!important;padding:16px 0;cursor:pointer;-webkit-user-select:none;user-select:none}
+  .foot .fgrp h5:after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+  .foot .fgrp.open h5:after{transform:rotate(-135deg)}
+  .foot .fgrp .fl{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s}
+  .foot .fgrp:not(.open) .fl{visibility:hidden}
+  .foot .fgrp.open .fl{max-height:360px;padding-bottom:14px}
+  .foot .fgrp .fl a{padding:7px 0;margin:0}
+  /* press releases: thumbnail beside date and title */
+  main .list.covers a{grid-template-columns:104px 1fr!important;grid-template-rows:auto 1fr;column-gap:14px;row-gap:4px;align-items:start;padding:14px 0}
+  main .list.covers .cv{grid-row:1/3;aspect-ratio:4/3;border-radius:8px}
+  main .list.covers .d{grid-column:2;font-size:12.5px}
+  main .list.covers a>div:not(.cv){grid-column:2}
+  main .list.covers h4{font-size:15px!important;line-height:1.35!important}
+  /* timelines: era bar, one era at a time; long lists clipped to six */
+  .tl-tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:8px 20px;scrollbar-width:none;position:sticky;top:64px;z-index:5;
+    background:rgba(4,10,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .tl-tabs::-webkit-scrollbar{display:none}
+  .tl-tabs button{flex:0 0 auto;font:500 13px/1 var(--m);letter-spacing:.02em;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:9px 14px;cursor:pointer}
+  .tl-tabs button.on{background:var(--blue,#0086FF);border-color:var(--blue,#0086FF);color:#fff}
+  main .trend-grid.tabbed{display:block!important}
+  main .trend-grid.tabbed > .tl-card{display:none}
+  main .trend-grid.tabbed > .tl-card.on{display:block;animation:glIn .45s ease}
+  main ol.clip:not(.open) > li:nth-child(n+7){display:none}
+  .clip-more{margin-top:14px}
+  /* glossary: one letter at a time behind a swipeable letter bar */
+  #glossary.gl-tabs .az{display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-left:-20px;margin-right:-20px;padding:6px 20px;scrollbar-width:none;
+    position:sticky;top:64px;z-index:5;background:rgba(4,10,24,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #glossary.gl-tabs .az::-webkit-scrollbar{display:none}
+  #glossary.gl-tabs .az a{flex:0 0 auto}
+  #glossary.gl-tabs .az a.on{background:var(--blue,#0086FF);border-color:var(--blue,#0086FF);color:#fff}
+  #glossary.gl-tabs .glg{display:none}
+  #glossary.gl-tabs .glg.on{display:block;animation:glIn .45s ease}
+  @keyframes glIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---- rails: one full-width slide at a time, no peeking neighbour ---- */
+  main :is(.g2,.g3,.g4,.prob2,.prob3,.news-strip):has(> .card:nth-child(2)),main .pfeats,main .cell-grid.card,main .people,main .gal,
+  main .g2:has(> .film-wrap:nth-child(2)),footer .recog ul{
+    display:flex!important;gap:16px!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    margin-left:0!important;margin-right:0!important;padding:1px 0!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch!important}
+  main :is(.g2,.g3,.g4,.prob2,.prob3,.news-strip,.pfeats,.cell-grid,.people,.gal)::-webkit-scrollbar,footer .recog ul::-webkit-scrollbar{display:none}
+  main :is(.g2,.g3,.g4,.prob2,.prob3,.news-strip):has(> .card:nth-child(2)) > *,main .pfeats > *,main .cell-grid.card > *,main .gal > *,
+  main .g2:has(> .film-wrap:nth-child(2)) > *,footer .recog li{
+    flex:0 0 100%!important;max-width:100%!important;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;margin:0!important}
+  main .people > *{flex:0 0 calc(50% - 8px)!important;scroll-snap-align:start;margin:0!important}
+  main .m-rail > .card,main .cell-grid.card > .cell{display:flex!important;flex-direction:column;justify-content:flex-start!important}
+  main .m-rail > .card > :last-child:is(a,.link,.date,.src,span.link){margin-top:auto}
+  main .gal > *{grid-column:auto!important;grid-row:auto!important;aspect-ratio:4/3;height:auto!important}
+  main .gal > * img{width:100%;height:100%;object-fit:cover}
+  /* dots: tap to jump; the current one fills while it waits to advance */
+  .rail-dots{display:flex;justify-content:center;gap:4px;margin-top:14px}
+  .rail-dots button{position:relative;width:14px;height:24px;padding:0;border:0;background:none;cursor:pointer;transition:width .35s ease}
+  .rail-dots button:before,.rail-dots i{content:"";position:absolute;left:3px;right:3px;top:9px;height:6px;border-radius:6px}
+  .rail-dots button:before{background:rgba(255,255,255,.2)}
+  .rail-dots i{right:auto;width:0;background:var(--cyan,#09DEAB)}
+  .rail-dots button.on{width:38px}
+  .rail-dots button.on i{width:calc(100% - 6px)}
+  .rail-dots.run button.on i{animation:railFill 6.5s linear both}
+  @keyframes railFill{from{width:0}to{width:calc(100% - 6px)}}
+  /* cell grid (one card split into cells) becomes separate cards */
+  main .cell-grid.card{background:none!important;border:0!important;border-radius:0!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none!important}
+  main .cell-grid.card > .cell{border:1px solid var(--line)!important;border-radius:var(--r);padding:24px;background:linear-gradient(180deg,var(--panel),rgba(10,22,48,.5))}
+
+  /* ---- problem section: the desktop floor plan (frame lines, flat dies) becomes ordinary rounded cards ---- */
+  #problem.fp .split-head,#problem.fp .prob2,#problem.fp .paths,#problem.fp .prob3,#problem.fp .paths.card{border-left:0!important;border-right:0!important}
+  #problem.fp :is(.split-head,.prob2,.paths,.prob3)::before,#problem.fp .prob3::after{display:none!important}
+  #problem.fp .split-head>div{padding:0!important}
+  #problem.fp .split-head .sh-r{border:0!important;padding-top:14px!important}
+  #problem.fp .card{border:1px solid var(--line)!important;border-radius:var(--r)!important;background:linear-gradient(180deg,var(--panel),rgba(10,22,48,.5))!important}
+  #problem.fp .card.pad,#problem.fp .paths>div{padding:24px!important}
+  #problem.fp .prob2>.card+.card,#problem.fp .prob3>.card+.card{border-top:1px solid var(--line)!important}
+  #problem.fp .paths{display:flex!important;flex-direction:column;padding:0!important}
+  #problem.fp .prob2{margin-top:32px!important}
+  #problem.fp .paths{margin-top:20px!important}
+  #problem.fp .prob-bridge{margin:52px 0 22px!important;padding:0!important}
+  #problem.fp .prob2>.card>.big{align-self:flex-start;margin-top:22px}
+  #problem.fp .paths .count{font-size:44px}
+  #problem.fp .paths>canvas{border:0!important;padding:0 24px 24px!important;max-width:320px;width:100%;margin:0 auto}
+
+}
+@media (min-width:641px){.rail-dots{display:none}br.mbr{display:none}.tl-tabs,.clip-more{display:none!important}}

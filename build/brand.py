@@ -789,7 +789,8 @@ def build():
            + (open(CHANGES_CSS).read() if os.path.exists(CHANGES_CSS) else '')
            + ('\n' + open(os.path.join(HERE, 'content.css')).read() if CONTENT else '')   # change 18 (switch)
            + '\n' + open(TYPE_CSS).read()
-           + ('\n' + open(os.path.join(HERE, 'floorplan-problem.css')).read() if FLOORPLAN_PROBLEM else ''))   # change 17 (switch); change 5: our type + eyebrow dot (last, so it wins over the zip and the radar tokens)
+           + ('\n' + open(os.path.join(HERE, 'floorplan-problem.css')).read() if FLOORPLAN_PROBLEM else '')
+           + ('\n' + open(os.path.join(HERE, 'mobile.css')).read() if CONTENT else ''))   # r33: phones (mobile.css) last, so it wins; change 17 (switch); change 5: our type + eyebrow dot (last, so it wins over the zip and the radar tokens)
     open(os.path.join(DIST, 'assets', 'css', 'baya-v5.css'), 'w').write(css)
     if RECOLOR:   # change 6: the zip's own site.css / site.js colours -> brand (only the BRAND_MAP colours)
         for rel in (('css', 'site.css'), ('js', 'site.js')):
